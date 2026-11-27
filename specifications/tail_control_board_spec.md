@@ -1,6 +1,6 @@
 # Tail Control Board Specification
 
-更新日: **2026-10-03**
+更新日: **2026-11-27**
 
 テール操舵基板の**現行仕様**を管理する文書です。
 
@@ -45,12 +45,18 @@
 |---|---|
 | Rudder servo | KRS-5034HV |
 | Elevator servo | KRS-5034HV |
-| Servo power | 3S LiPo direct |
+| Servo power | 3S LiPo direct（サーボ用DCDCなし） |
 | Control protocol | Kondo ICS |
 | Topology | 2 servos on same SIO bus, separate servo IDs |
 | Position feedback | ICS readback |
 | Board connector | JST XA 3pin per servo |
 | Harness | Star from board to each servo; VCC/GND/SIO all AWG20 |
+
+### Servo power design assumption（2026-11-27）
+
+- 基板上のICS変換回路が3S LiPo満充電時（12.6 V）の電源条件に耐え、正常動作することを前提とし、KRS-5034HV本体は12.6 Vに耐えるものとして設計を進める。
+- サーボ用DCDCは搭載せず、既存の3S LiPo直結・各枝のINA226電流監視を維持する。ICS信号用5 VはAP7387-50SA-7で生成し、12.6 VをSIOやロジック電源へ直接印加しない。
+- 12.6 Vはメーカー公称動作電圧範囲（9〜12 V）外であり、上記は設計仮定であってメーカー保証・試験合格を意味しない。代表負荷での実機試験は残す。
 
 ### ICS interface
 
@@ -524,7 +530,8 @@ External connectors should generally be placed at board edges. Exact edge assign
 - Main power switch exact part
 - JST VH board-header orientation / exact MPN
 - JST VH actual current / temperature / voltage-drop validation
-- KRS-5034HV operation at full 3S 12.6 V under representative load
+- ICS変換回路の12.6 V入力条件における耐圧・5V_ICS安定性・SIO電圧・GND電位変動・電源OFF時の逆給電確認
+- KRS-5034HV operation at full 3S 12.6 V under representative load（設計仮定の検証）
 - Watchdog kick condition in firmware
 
 ---
@@ -564,7 +571,7 @@ External connectors should generally be placed at board edges. Exact edge assign
 
 ### Before flight
 
-- 12.6 V full-charge test
+- 12.6 V full-charge test（5V_ICS、SIO波形、電源過渡・回生時の電圧上昇、発熱を確認）
 - Two-servo representative high-load test
 - Servo connector / VH temperature and voltage-drop test
 - CAN long-harness test

@@ -17,12 +17,12 @@
 - CockpitとTailを物理端とし、各120 Ω終端
 - MeasurementはCockpit付近から目標0.3 m以下の短いスタブ、終端なし
 - CANH / CANLはAWG24ツイストペア、GNDを併走
-- コネクタはJST XA 4極
+- コネクタはJST XA 4極。3極コネクタとの誤挿入防止はハウジングの極数差による
   - Pin 1: CANH
   - Pin 2: CANL
   - Pin 3: CAN_GND
-  - Pin 4: NC（誤挿入防止用キー極）
-- TailトランシーバはSN65HVD230へ変更（2026-11-29本人決定）。Cockpit/Measurementは従来のTCAN3413DR方針を維持。混在バスの実機互換性は未検証。
+  - Pin 4: NC
+- TailはSN65HVD230を採用する方針。Cockpit/Measurementの設計案はTCAN3413DR。Cockpitの作業シートにはSN65HVD230が載っているため、[回路図照合](schematic_review.md#cockpit) を参照。混在バスは実機未検証。
 - TVSは従来PESD2CANFD24V-T。TailのSN65HVD230への変更に伴い、クランプ電圧とCAN端子耐圧の整合を再評価する（Tailの最終選定は未確定）。
 - CMCはフットプリントのみ、初期DNI・0 Ωバイパス
 - CockpitとTailはGPIO4=TX、GPIO5=RX。GPIO40=STBはTCAN3413使用ノードの従来方針。
@@ -82,9 +82,6 @@
 
 ## 7. BBM検証
 
-SSCI-110044 TCAN3413モジュールを3枚購入済み。まず2ノードで検証し、その後Measurementを追加する。
-配線・終端スイッチ・SJ1/SJ2・試験順序・コード管理方針は [BBM試験計画](../tests/steering_bbm_test_plan.md) を参照する。
-使用するフレームはClassic CAN。ESP32-S3内蔵TWAIでCAN FDフレームを使用しない。
+操舵BBM基板は2026-11-29に発注しない方針を決定。SSCI-110044 TCAN3413モジュール3枚は購入済みで、配線・終端・従来の段階試験は [BBM試験計画（履歴）](../tests/steering_bbm_test_plan.md) に残す。
 
-
-2026-11-29追記：SSCI-110044での従来BBM計画は履歴として維持するが、Tail実装予定SN65HVD230も含む混在バス・長配線・電源断・サーボ負荷時の試験を追加する。CAN物理層の変更以外に通信プロトコルの確定・変更はしていない。
+今後の試験ではTailのSN65HVD230を含む混在バス、長配線、電源断、サーボ負荷時を対象とする。代替の治具と手順は未確定。ESP32-S3内蔵TWAIではClassic CANフレームを使用する。全体の参照先は [試験資料の目次](../tests/README.md) を参照。

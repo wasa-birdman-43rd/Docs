@@ -1,6 +1,6 @@
 # CAN ID List
 
-CAN ID の正本です。
+正式なCAN ID割当の台帳です。現在は未凍結で、操舵軸ごとの台帳行は用途を示します。両軸を同一フレームに載せる案を含め、具体値とpayloadは [Cockpitのメッセージ案](../specifications/cockpit_control_board_spec.md#9-canメッセージ初版未凍結)、共通の決定範囲は [操舵CAN共通仕様](../specifications/steering_can_interface.md) を参照してください。
 
 > 未決定のIDを実装側だけで先に固定しないこと。IDを追加・変更した場合は、この表とファームウェア側の共通プロトコル定義を同時に更新します。
 

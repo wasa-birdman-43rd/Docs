@@ -55,7 +55,7 @@
 ### Servo power design assumption（2026-11-27）
 
 - 基板上のICS変換回路が3S LiPo満充電時（12.6 V）の電源条件に耐え、正常動作することを前提とし、KRS-5034HV本体は12.6 Vに耐えるものとして設計を進める。
-- サーボ用DCDCは搭載せず、既存の3S LiPo直結・各枝のINA226電流監視を維持する。ICS信号用5 VはAP7387-50SA-7で生成し、12.6 VをSIOやロジック電源へ直接印加しない。
+- サーボ用DCDCは搭載せず、既存の3S LiPo直結・各枝のINA226電流監視を維持する。ICS信号用5 VはTPS7B6950DBVRで生成（2026-11-29変更）し、12.6 VをSIOやロジック電源へ直接印加しない。
 - 12.6 Vはメーカー公称動作電圧範囲（9〜12 V）外であり、上記は設計仮定であってメーカー保証・試験合格を意味しない。代表負荷での実機試験は残す。
 
 ### ICS interface
@@ -66,7 +66,7 @@
 - ICS_SIG pull-up: 2.2 kΩ to 5V_ICS
 - EN_INで送受信方向を制御
 - 各ロジックICに0.1 µF decoupling
-- 送受信バッファは TI SN74LV1T125DBVR ×2 を維持（代替品への変更なし）。送信側5V_ICS、受信側3.3V_LOGIC。
+- 送受信バッファは TI SN74LV1T125系 ×2。SN74LV1T125QDBVRQ1を調達代替候補とする（実装型番の最終確認は未実施）。送信側5V_ICS、受信側3.3V_LOGIC。
 - 反転ゲートの購入型番は SN74LVC1G04DBVR を基本とし、KiCadではピン互換の SN74LVC1G14DBV シンボルを流用した作業図を作成済み。Value/BOMを実装型番へ修正すること。実際に1G14を採用するかは未決定。全IC SOT-23-5。
 - MCU視点の信号名を使用する：ICS_TX = MCU出力、ICS_RX = MCU入力、ICS_EN = MCU出力（作業図では TX / RX / END）。階層シート視点ではTX/ENはInput、RXはOutput。
 - ICS_EN = LOW：送信バッファHi-Z、受信バッファ有効。HIGH：送信有効、受信Hi-Z。
@@ -132,11 +132,9 @@ Tail側でnormalized commandへtrim / clamp / asymmetric rangeを適用し、ICS
 
 ### Transceiver startup
 
-- TCAN3413 TXD: GPIO4
-- TCAN3413 RXD: GPIO5
-- TCAN3413 STB: GPIO40
-- STBは10 kΩ pull-upで起動時Standby
-- TWAI初期化と受信キュー準備完了後にGPIO40をLowとしてNormalへ移行
+- TailはSN65HVD230へ変更（本人決定、2026-11-29）。3.3 V、Classic CAN 500 kbps。
+- TXD: GPIO4、RXD: GPIO5（従来候補維持）。RsはGND、VrefはNC、100 nFデカップリングの作業図。
+- 旧TCAN3413のSTB制御はTailに適用しない。GPIO40の再割当は未決定。TXDの起動時レセシブ確保、CAN保護素子との耐圧整合、BBM・実機検証は未完了。
 
 ### Protection
 
@@ -175,119 +173,45 @@ Distribution at battery input:
 Main power switchは基板外ハーネス側に置く。
 
 Servo high-current pathへ制御枝用逆接MOSFET / TVSを直列挿入しない。
-Rudder / Elevator各枝に個別ヒューズは搭載しない。
+最新作業図では基板上主ヒューズを省略。個別サーボ枝のヒューズの採否・本番実装は未確定（旧仕様は個別なし）。LiPo直近のハーネス用溶断ヒューズを推奨し、短絡遮断容量・配線定格で評価する。
 
 ---
 
 ## 6. Control branch protection
 
-```text
-3S
- |
-1812L110/33MR PTC
- |
-TSM2309CX RFG PMOS reverse protection
- |  Gate pull-down: 10 kΩ
- |  Gate-Source Zener: 15 V
- |
-CONTROL_BAT
- |
- +-- SMAJ15A -> GND
- |
- +-- AP63200 -> 3.3V_MAIN
- |
- +-- AP7387-50SA-7 -> 5V_ICS
-```
+2026-11-29作業図：
 
-### PTC
-
-**Littelfuse 1812L110/33MR**
-
-- Hold: 1.1 A
-- Trip: approximately 1.95 A
-- Max voltage: 33 V
-- Package: 1812
-- Control branch only
-
-### Reverse-polarity PMOS
-
-**Taiwan Semiconductor TSM2309CX RFG**
-
-- P-channel
-- VDS: -60 V
-- VGS absolute max: ±20 V
-- ID: -3.1 A class
-- RDS(on): 190 mΩ max @ VGS=-10 V
-- Package: SOT-23
-
-Connection:
-
-- Drain: upstream / battery side
-- Source: downstream / CONTROL_BAT side
-- Gate pull-down: 10 kΩ to GND
-- Gate-Source clamp: 15 V Zener, Cathode=Source / Anode=Gate
-- Zener family: BZT52C15 class
-
-### TVS
-
-**SMAJ15A**, unidirectional
-
-- VRWM: 15 V
-- VBR: approximately 16.7–18.5 V
-- VC: approximately 24.4 V class
-- Placement: CONTROL_BAT to GND, downstream of PTC and PMOS
-
-### Input bulk
-
-- 220 µF / 25 V
-- ceramic bulk/local decoupling in parallel
+- +BATT → F1（保持電流1.5 AのPTC、具体候補1812L150/24MR）→ +BATT_CTRL。
+- +BATT_CTRLから3.3 V Buckと5 V ICS LDOへ並列給電。F1はサーボ電流を通さない。
+- 基板上の15 A主PTCは作業図から削除。初回通電保護を主目的とする本人方針。初回はサーボ未接続、電流制限付き安定化電源を用いる。
+- 旧案のTSM2309CX RFG PMOS、15 V G-Sクランプ、SMAJ15A TVS、220 µF入力バルクは最新画像に未実装。採否・定格の最終判断は未確定。保護が省略済み・不要と確定した意味ではない。
+- PTCの故障電流定格・高温ディレーティング、LiPo短絡遮断、逆接、サージ、主シャントより上流の未保護区間を確認する。
 
 ---
 
 ## 7. 3.3V MAIN Buck
 
-Buck:
-
-**AP63200WU-7**
-
-| Parameter | Value |
+| Parameter | Current work-in-progress |
 |---|---|
-| Input | CONTROL_BAT |
-| Output | 3.3 V |
-| Switching frequency | 500 kHz |
-| Inductor | **TDK SPM6530T-6R8M, 6.8 µH** |
-| Inductor Isat | 4 A class |
-| Inductor DCR | approximately 53 mΩ |
-| FB upper | 196 kΩ, 1% |
-| FB lower | 62 kΩ, 1% |
-| Cff | 100 pF |
-| Cbst | 100 nF |
-| Local Cin | 10 µF ceramic + 0.1 µF |
-| Cout | 22 µF ×2 ceramic |
-| EN | Autostart |
+| IC | TI LMR51420YDDCR（採用決定、旧AP63200系から変更） |
+| Input | +BATT_CTRL |
+| Output | 公称3.315 V、R16前段 |
+| Switching frequency | 1.1 MHz |
+| Inductor | Bourns SRP5030TA-3R3M、3.3 µH（作業図） |
+| FB upper / lower | R11 100 kΩ / R12 22.1 kΩ |
+| CB | C10 100 nF、CB-SW間 |
+| Local Cin | 10 µF + 100 nF（10 µFの表示・定格は原図/BOMで確認） |
+| Cout | C11/C12 10 µF ×2 |
+| EN | VIN直結 |
+| Output shunt | R16 10 mΩ → VDD_LiPo |
 
-Inductorはshielded type。採用品は **TDK SPM6530T-6R8M**。
+DCバイアス・実装定格・高温・負荷過渡を確認する。KiCadのLMR51430シンボル流用時はValue/BOMをLMR51420YDDCRとする。
 
 ---
 
 ## 8. ICS 5V supply
 
-Adopted LDO:
-
-**Diodes Incorporated AP7387-50SA-7**
-
-- Fixed 5.0 V
-- SOT-23
-- Vin: 5–60 V class
-- Iout: 150 mA class
-- Source: CONTROL_BAT
-
-Local capacitors:
-
-- Cin: **1 µF ceramic**
-- Cout: **10 µF ceramic, X5R/X7R**
-
-用途はICS interfaceのみ。Servo本体電源には使用しない。
+TI TPS7B6950DBVR、5 V固定、入力40 V級、150 mA級。+BATT_CTRLから供給。C13/C14は各10 µF。出力ネットは作業図で+5V（USB VBUSとは独立。+5V_ICSへの改名を推奨）。DBVのGND pin 3/4は両方接続、pin 2 NC。pin 4のネットリスト確認が必要。熱設計上の実負荷は未測定。サーボ本体の電源ではない。
 
 ---
 
@@ -318,8 +242,8 @@ Power:
 
 ```text
 USB 5V
-  -> AP7361C-33E-13
-  -> 3.3V_USB
+  -> AMS1117-3.3（本人採用予定）
+  -> VDD_USB
 ```
 
 USB only powers logic. Servo power is never sourced from USB.
@@ -330,77 +254,26 @@ USB Type-C shell / shieldは **330 Ω ∥ 0.1 µF** でPCB GNDへ接続する。
 
 ## 10. Power MUX
 
-Main:
-
-```text
-3S -> AP63200 -> 3.3V_MAIN
-```
-
-Backup:
-
-```text
-USB 5V -> AP7361C-33E-13 -> 3.3V_USB
-```
-
-MUX:
-
-**TPS2116**
-
-Priority:
-
-- 3.3V_MAIN preferred
-- 3.3V_USB backup
-
-Output:
-
-**3.3V_LOGIC**
-
-TPS2116 ST outputはESPで取得する方向。GPIO9をcurrent candidateとする。
+TPS2116DRLR、VIN1=VDD_LiPo、VIN2=VDD_USB、MODE=VIN1、PR1=R13 180 kΩ / R14 100 kΩ。VIN1優先、切替公称2.8 V（無瞬断保証なし）。C19/C20各1 µF、VOUT側C15–C18各47 µF MLCC（公称188 µF）。VOUT pin 2/7は本人接続確認済み、実ネットリスト未確認。R17 10 mΩ後段をVDDとする。STはGPIO9候補、オープンドレインのためVDDへのプルアップ要確認。USB単独・同時接続、実効容量、突入電流、AMS1117の実メーカーESR・ドロップアウト・熱を検証する。
 
 ---
 
 ## 11. Current monitoring
 
-INA226 ×3:
+最新電源シートではINA226 ×3を追加・配置変更した。既存のサーボ枝各1個を維持する場合は合計5個となるため、全体台数・アドレスの最終割当を確認する。
 
-| Channel | Address | Shunt |
-|---|---:|---:|
-| Rudder | 0x40 | 10 mΩ |
-| Elevator | 0x41 | 10 mΩ |
-| 3.3V Logic | 0x44 | 50 mΩ |
+| Channel | IC | Shunt | 作業図のA1/A0 | 7-bit address |
+|---|---|---:|---|---|
+| Battery total | U107 | R15 5 mΩ | GND / VDD | 0x41 |
+| Buck output | U106 | R16 10 mΩ | VDD / VDD | 0x45 |
+| Logic after MUX | U108 | R17 10 mΩ | SCL / SCL | 0x4F |
 
-Shunt値は上記で確定。Shunt抵抗の具体MPNは固定せず、必要な抵抗値・定格・精度・サイズを満たすものを実装時に選定する。
-
-### Placement
-
-Servo:
-
-```text
-Battery / branch protection
-  -> shunt
-  -> servo
-```
-
-Logic:
-
-```text
-3.3V_MAIN --\
-             > TPS2116 -> 50mΩ shunt -> 3.3V_LOGIC loads
-3.3V_USB  --/
-```
-
-Logic INA226 therefore measures actual 3.3V logic current regardless of selected source.
-
-ICS 5V current is not included in the Logic current value.
-
-### Interface
-
-- INA226 VS: 3.3V_LOGIC
-- SDA/SCL shared
-- SDA pull-up: 4.7 kΩ to 3.3V_LOGIC
-- SCL pull-up: 4.7 kΩ to 3.3V_LOGIC
-- ALERT: unused in first revision
-- Shunt sense routing: Kelvin
+- R15はバッテリー→+BATTの共通経路、IN+をバッテリー側、IN−およびVBUSを負荷側へ修正済み（画像上）。
+- R16/R17は旧50 mΩから10 mΩへ変更。電圧降下を抑制。R17より上流からU108のVSを供給しているため、その自己消費はR17計測外。U106/U107のVSはVDD。
+- U107 0x41は旧Elevator確定アドレスと衝突する。全体のアドレス割当を再確定するまで発注不可。作業図の他シートの設定とも照合する。
+- INA226のシャント入力レンジ±81.92 mV、5 mΩで約16.38 A、10 mΩで約8.19 A。R15の15 A時損失1.125 W。ケルビン配線、定格・熱・共通経路電流・サージを確認。
+- SDA/SCL shared、プルアップ各4.7 kΩ to VDD（従来方針、バス全体で確認）、ALERT未使用、100 nFデカップリング。
+- 3.3 V電源停止時にバッテリー側入力が残る条件と逆給電を検証する。
 
 ### Servo interface schematic progress（2026-11-29）
 
@@ -456,7 +329,7 @@ Current assignment / candidate:
 | 17 | I2C_SDA | WOBC-aligned |
 | 19 | USB_D- | Native USB |
 | 20 | USB_D+ | Native USB |
-| 40 | TCAN_STB | Shared core; boot-time Standby |
+| 40 | 旧TCAN_STB | Tailでは未割当候補（SN65HVD230変更） |
 | 41 | ERROR LED | WOBC-aligned |
 | 42 | STAT LED | WOBC-aligned |
 | 43 | Debug UART TX reserve | Reserved |
@@ -643,3 +516,8 @@ USBでCockpitが起動し、CAN接続・Tailサーボ電源ONの場合にサー�
 - [ ] ERC・BBM・代表負荷試験
 
 専用信号TP追加や個別ヒューズ追加は今回のレビュー提案に留まり、既存の不採用方針を上書きしない。
+
+
+## 22. 2026-11-29 — 電源シート作業図レビュー（最新）
+
+画像レビュー段階。KiCad原本・ERC・PCB・実機未確認。R15極性修正、R16/R17 10 mΩ、制御用F1でBuck/LDO共通保護、主PTC削除、TPS2116の入力1 µF×2・出力47 µF×4を確認。未決事項は上記各節。回路図配置案：左上にJ4/R15/U107、左中段にF1、中央上段にBuck/R16/U106、中央中段に5 V LDO、下段左からUSB電源入力・TPS2116・R17/U108・VDDを並べ、電源方向を左→右へ統一。各INA226は対応シャント直下、共通I2Cはラベルで接続。設計凍結・本番安全の承認ではない。

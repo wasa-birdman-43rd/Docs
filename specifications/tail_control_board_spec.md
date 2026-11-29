@@ -1,6 +1,6 @@
 # Tail Control Board Specification
 
-更新日: **2026-11-29**
+更新日: **2026-11-30**
 
 テール操舵基板の**現行仕様**を管理する文書です。
 
@@ -61,59 +61,57 @@
 - サーボ用DCDCは搭載せず、既存の3S LiPo直結・各枝のINA226電流監視を維持する。ICS信号用5 VはTPS7B6950DBVRで生成（2026-11-29変更）し、12.6 VをSIOやロジック電源へ直接印加しない。
 - 12.6 Vはメーカー公称動作電圧範囲（9〜12 V）外であり、上記は設計仮定であってメーカー保証・試験合格を意味しない。代表負荷での実機試験は残す。
 
-### ICS interface — 2026-11-29 再レビュー（旧LV1T125構成を置換）
+### ICS interface
 
-設計採用案：送信 TXU0101DBVR、受信 SN74LVC1G125DBVR。データシート上の定常電圧・ピン配置・論理極性を確認済み。受信入力エッジ、外部逆給電、実機動作は未検証のため回路図凍結・発注承認ではない。旧SN74LV1T125系（Q1含む）およびNOTゲート構成は採用しない。
+2026-11-30の設計方針として、Tailの受信側U4を **TI SN74LVC1G97DBVR** へ変更する。送信側U10はTXU0101DBVRとし、受信側はシュミット入力で `ICS_RX = ICS_SIG OR ICS_EN` を構成する。KiCad原本、PCBおよび実機への反映は未確認。
 
-| 項目 | 現行設計案 |
+| 項目 | 設計方針 |
 |---|---|
-| TX U10 | TI TXU0101DBVR, SOT-23-6 |
-| RX U5 | TI SN74LVC1G125DBVR, SOT-23-5 |
+| TX U10 | TI TXU0101DBVR、SOT-23-6 |
+| RX U4 | TI SN74LVC1G97DBVR、SOT-23-6 |
 | TX VCCA / VCCB | 3.3V_LOGIC / 5V_ICS |
-| RX VCC | 3.3V_LOGIC |
-| R8 | ICS_EN → GND, 10 kΩ |
-| R9 | ICS_SIG → 5V_ICS, 2.2 kΩ（逆給電検証条件付き） |
-| R10 | ICS_RX → 3.3V_LOGIC, 10 kΩ |
-| TX pull-up | ICS_TX → 3.3V_LOGIC, 10 kΩを追加する設計案（UART idle HIGH、TXU内蔵弱プルダウン対策、反映未確認） |
-| Bypass | TX VCCA/VCCB各100 nF、RX VCC 100 nF、計3個、各ピン直近 |
-| UART | 115200 bps、8E1、非反転、実サーボ設定と照合 |
-| NOT gate | 不要 |
+| RX VCC | 3.3V_LOGIC（回路図のVDD） |
+| R8 | ICS_EN → GND、10 kΩ |
+| R9 | ICS_SIG → 5V_ICS、2.2 kΩ |
+| R20 | ICS_TX → 3.3V_LOGIC、10 kΩ |
+| R21 | ICS_RX → 3.3V_LOGIC、10 kΩ。U4がRXを駆動するため省略可 |
+| Bypass | U10のVCCA/VCCBにC24/C25、U4のVCC–GNDにC26。各100 nFを対応する電源ピンの近くに配置 |
+| UART | 115200 bps、8E1、非反転。実サーボ設定と照合 |
 
-MCU視点でICS_TX=MCU出力、ICS_RX=MCU入力、ICS_EN=MCU出力。階層シートではTX/EN=Input、RX=Output。作業図の名称は TX/RX/EN と ICS_SIG。
+MCU視点でICS_TXは出力、ICS_RXは入力、ICS_ENは出力。ICSシートの階層ラベルはTX、RX、EN。GPIO割り当ては TX=GPIO6、RX=GPIO7、EN=GPIO8。
 
-| Pin | TXU0101DBVR (U10) | SN74LVC1G125DBVR (U5) |
+| Pin | TXU0101DBVR (U10) | SN74LVC1G97DBVR (U4) |
 |---:|---|---|
-| 1 | VCCA = 3.3V_LOGIC | /OE = ICS_EN |
-| 2 | GND | A = ICS_SIG |
-| 3 | A = ICS_TX | GND |
+| 1 | VCCA = 3.3V_LOGIC | B（IN1）= ICS_SIG |
+| 2 | GND | GND |
+| 3 | A = ICS_TX | A（IN0）= 3.3V_LOGIC |
 | 4 | BY = ICS_SIG | Y = ICS_RX |
 | 5 | OE = ICS_EN | VCC = 3.3V_LOGIC |
-| 6 | VCCB = 5V_ICS | — |
+| 6 | VCCB = 5V_ICS | C（IN2）= ICS_EN |
 
-フットプリント：`Package_TO_SOT_SMD:SOT-23-6` / `Package_TO_SOT_SMD:SOT-23-5`。
+U4のKiCadシンボルは `74xGxx:74LVC1G97`、フットプリントは `Package_TO_SOT_SMD:SOT-23-6`。C26はU4のpin 5とpin 2の近くに置く。
 
 | EN（両電源正常時） | TX BY | RX Y |
 |---|---|---|
-| LOW | Hi-Z | SIO受信 |
-| HIGH | SIO送信 | Hi-Z（R10でRXをHIGH保持） |
+| LOW | Hi-Z | ICS_SIGをESP32のRXに出力 |
+| HIGH | ICS_SIGを駆動 | HIGHを出力 |
 
-#### データシート確認・残存リスク
+#### 変更理由と確認項目
 
-- 旧SN74LV1T125-Q1のHi-Z/OFF時Y絶対最大4.6 V（§5.1）に対しSIOは5 V。クランプ電流注記は通常動作保証でない。旧回路の継続使用は不可と判断。
+- 旧U4のSN74LVC1G125には3.3 V動作時の入力遷移条件10 ns/Vがある。R9だけで5 Vへ立ち上がる一次RCモデルでは、2.0 V付近でこの条件を満たす総容量は約14 pF以下。KRS-5034HVの応答時のHigh駆動方式と実機の総容量は未確認。
+- SN74LVC1G97は3.3 V給電で5 VのSIO信号を受けられる。シュミット入力のヒステリシスで緩やかな波形を受ける設計とする。実ハーネスとサーボ2台を接続し、返信中のICS_SIGとU4出力、ENによる切替、UARTの受信結果を確認する。
 - TXU0101はHi-Z時出力推奨0–5.5 V、Hi-Z/OFF時絶対最大6.5 V。片方の電源が100 mV未満または規定上の切断状態で他方が推奨範囲内なら出力Hi-Z。Ioff・電源分離機能あり（§5.1,5.3,7.1,7.3）。OEはHIGH有効で直接ENに接続。3.3 V→5 Vの定格試験条件ではA→B伝搬最大9 ns、B出力無効化最大36 ns（−40～125°C、§5.10）。R9によるLOW時負荷は約2.27 mAで、5 V系の推奨出力電流12 mA以内（他の負荷・過渡は別途検証）。
-- SN74LVC1G125は3.0–3.6 V電源でVIH≥2 V、VIL≤0.8 V、入力推奨0–5.5 V。VCC=0、VI/VO=5.5 VでIoff最大±10 µA（§7.3,7.5）。受信側はMCUのRX専用でSIOを駆動しない。ENのプルダウンは受信待機を意図したものであり、RX出力の電源過渡中Hi-Zを保証しない（メーカーの/OEプルアップ推奨とは用途が異なる）。
-- **RX入力エッジは設計凍結前の確認条件**：SN74LVC1G125は3.3 V±0.3 Vで入力遷移時間/電圧最大10 ns/V（§7.3）。R9のみで立ち上がる場合、例えばC=100 pFならRC=220 ns、10–90%約483 nsとなり、単純なUARTボーレート比較だけでは適合といえない。2台・実ハーネスでSIOの立上り/立下り、閾値付近の傾き、リンギングを測定。満たせない場合はシュミット受信段を追加するか、5V入力許容・Ioff付きSchmitt buffer（例SN74LVC1G17、常時受信なら自送信エコーをソフト処理）を再検討。代替の閾値/ピン/ファームウェアは別途確認。
 - R9はICのIoff機能を迂回する。5V_ICS=0 Vでサーボ側がSIOを5 Vに駆動する場合は最大約2.27 mAの逆流経路になり得る。LDO出力逆給電、5Vレール浮上、無給電サーボへの信号給電、USB単独時のRX状態を確認。必要ならプルアップ給電の逆流防止・電源有効制御を設計し直す。部分電源遮断機能は基板全体の安全を保証しない。
 - Firmware: EN=LOWを初期化時・待機時の既定とし、TXをUART idle HIGHに設定してからENをHIGHへ。最後のstop bitの物理送信完了を待ち、速やかにENをLOWへ戻す。FIFO空だけで切替えない。受信完了まで次の送信を禁止。5V_ICSが有効でない場合は送信を禁止する方法を検討。
 - 近藤科学ICS3.5/3.6マニュアル2.9 p.11：電源投入時SIO HIGHを500 ms維持、実機の瞬断によるPWM移行防止にPWMINH=1推奨。両軸の設定を確認し、初期化・瞬断・復帰時のSIOを検証する。
-- 基板上の5V_ICSと3.3V_LOGICは最新電源シートに従う。全投入/遮断順序、brownout、リセット、サーボ1台/2台・負荷時、SIO波形/電流/誤動作を確認。5 Vを超える過渡・GND差も確認する。
-- 最新画像はU10のピン接続、R8/R9/R10およびNOT削除を確認済み。ただしU5はまだSN74LV1T125QDBVRQ1、U10の100 nF×2とTX pull-upは未反映。KiCad原本・ERC未確認。
-- DigiKey掲載は両TI型番とも確認したが取得時点の異なる在庫表示があり、現時点の確実な在庫は未確認。発注直前に再確認する。
+- 3.3V_LOGIC・5V_ICS・サーボ電源の投入／遮断、USB単独、リセット、代表負荷でSIO波形と受信結果を確認する。
+- [GitHubのKiCad原本 `32679ef`](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Tail/ICS.kicad_sch) ではU4はSN74LVC1G125DBVR。U10、C24〜C26の100 nF、R8/R9/R20/R21および旧U4の配線を原本で確認済み。
 
-参考一次資料：
-- [TI TXU0101 SCES940A](https://www.ti.com/lit/ds/symlink/txu0101.pdf) §4,5.1,5.3,5.5,5.10,7.1,7.3,8.4
-- [TI SN74LVC1G125 SCES223T](https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf) §6,7.1,7.3,7.5,9.1
-- [TI SN74LV1T125-Q1 SCLS924A](https://www.ti.com/lit/ds/symlink/sn74lv1t125-q1.pdf) §5.1
+参考一次資料
+
+- [TI SN74LVC1G97](https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf) §4,5.3,7.3,7.4,8.3
+- [TI TXU0101](https://www.ti.com/lit/ds/symlink/txu0101.pdf) §4,5.1,5.3,5.5,5.10,7.3
+- [TI SN74LVC1G125](https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf) 推奨動作条件
 - [近藤科学 ICS3.5/3.6 Software Manual 2.9](https://kondo-robot.com/w/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_9.pdf) pp.9–11
 
 ---
@@ -532,12 +530,11 @@ USBでCockpitが起動し、CAN接続・Tailサーボ電源ONの場合にサー�
 
 - [x] ICS送受信バッファの接続と電源の作業図確認
 - [x] 最新作業図でTXU0101へ変更しNOTゲートを削除（旧回路は廃止）
-- [x] ENプルダウン・RXプルアップ確認（TXU0101のデカップリングは未反映）
+- [x] ENプルダウン、RXプルアップ、TXU0101の両電源100 nF、TXプルアップをKiCad原本で確認（2026-11-30追記）
 - [x] 2軸独立シャントとINA226の基本配線確認
-- [ ] U5をSN74LVC1G125DBVRへ変更、U10のデカップリング100 nF×2を追加、Value/BOM照合
-- [ ] RX入力の10 ns/V条件を実ハーネスで検証、必要に応じてSchmitt受信段へ変更
+- [ ] U4をSN74LVC1G97DBVRへ変更し、ピン配線、SOT-23-6、C26、Value/BOMを照合
+- [ ] U4変更後、実ハーネスとサーボ2台でICS_SIG、EN切替、ESP32のRXを確認
 - [ ] R9による逆給電・500 ms SIO HIGH・PWMINH・電源シーケンス確認
-- [ ] TX 10 kΩプルアップを反映
 - [ ] I2Cアドレスを既存仕様と整合、全3台のアドレス確認
 - [ ] VBUS位置と入力フィルタの採否・反映
 - [ ] コネクタ配列・シャントMPN・Kelvin配線・大電流経路・温度の確認

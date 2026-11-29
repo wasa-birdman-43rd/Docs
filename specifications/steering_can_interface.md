@@ -1,6 +1,6 @@
 # Steering CAN Interface — Shared Status
 
-更新日: 2026-10-12  
+更新日: 2026-11-29  
 文書状態: **Draft / 未凍結**  
 対象: Cockpit Steering Board / Tail Steering Board / Measurement Board
 
@@ -22,11 +22,11 @@
   - Pin 2: CANL
   - Pin 3: CAN_GND
   - Pin 4: NC（誤挿入防止用キー極）
-- トランシーバはTCAN3413DR
-- TVSはPESD2CANFD24V-T
+- TailトランシーバはSN65HVD230へ変更（2026-11-29本人決定）。Cockpit/Measurementは従来のTCAN3413DR方針を維持。混在バスの実機互換性は未検証。
+- TVSは従来PESD2CANFD24V-T。TailのSN65HVD230への変更に伴い、クランプ電圧とCAN端子耐圧の整合を再評価する（Tailの最終選定は未確定）。
 - CMCはフットプリントのみ、初期DNI・0 Ωバイパス
-- CockpitとTailはGPIO4=TX、GPIO5=RX、GPIO40=STB
-- STBはpull-upで起動時Standby、TWAI初期化後にNormalへ移行
+- CockpitとTailはGPIO4=TX、GPIO5=RX。GPIO40=STBはTCAN3413使用ノードの従来方針。
+- TCAN3413のSTBはpull-upで起動時Standby、TWAI初期化後にNormalへ移行。TailはSN65HVD230のRs=GND（高速モード）、Vref=NCの作業図。TXD起動時レセシブ確保、GPIO40再割当を確認する。
 
 ## 3. 確定済みの機能条件
 
@@ -85,3 +85,6 @@
 SSCI-110044 TCAN3413モジュールを3枚購入済み。まず2ノードで検証し、その後Measurementを追加する。
 配線・終端スイッチ・SJ1/SJ2・試験順序・コード管理方針は [BBM試験計画](../tests/steering_bbm_test_plan.md) を参照する。
 使用するフレームはClassic CAN。ESP32-S3内蔵TWAIでCAN FDフレームを使用しない。
+
+
+2026-11-29追記：SSCI-110044での従来BBM計画は履歴として維持するが、Tail実装予定SN65HVD230も含む混在バス・長配線・電源断・サーボ負荷時の試験を追加する。CAN物理層の変更以外に通信プロトコルの確定・変更はしていない。

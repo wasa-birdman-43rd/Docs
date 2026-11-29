@@ -1,6 +1,6 @@
 # Tail Control Board Specification
 
-更新日: **2026-11-27**
+更新日: **2026-11-29**
 
 テール操舵基板の**現行仕様**を管理する文書です。
 
@@ -66,6 +66,27 @@
 - ICS_SIG pull-up: 2.2 kΩ to 5V_ICS
 - EN_INで送受信方向を制御
 - 各ロジックICに0.1 µF decoupling
+- 送受信バッファは TI SN74LV1T125DBVR ×2 を維持（代替品への変更なし）。送信側5V_ICS、受信側3.3V_LOGIC。
+- 反転ゲートの購入型番は SN74LVC1G04DBVR を基本とし、KiCadではピン互換の SN74LVC1G14DBV シンボルを流用した作業図を作成済み。Value/BOMを実装型番へ修正すること。実際に1G14を採用するかは未決定。全IC SOT-23-5。
+- MCU視点の信号名を使用する：ICS_TX = MCU出力、ICS_RX = MCU入力、ICS_EN = MCU出力（作業図では TX / RX / END）。階層シート視点ではTX/ENはInput、RXはOutput。
+- ICS_EN = LOW：送信バッファHi-Z、受信バッファ有効。HIGH：送信有効、受信Hi-Z。
+- ICS_ENの10 kΩプルダウンおよびICS_RXの10 kΩプルアップ（3.3V_LOGIC）は作業図に反映済み。ICS_TXの10 kΩプルアップは追加推奨・反映未確認。
+- UART設定の作業案：115200 bps、8E1（実機設定との一致を確認する）。
+- 5V_ICSのみ先に立ち上がった場合の送信側/OE不定、USBのみで3.3V_LOGICが生きる場合の逆給電・SIO状態は未解決／要検証。ENプルダウンだけで全電源状態の安全を保証しない。
+
+#### ICS converter pin assignment（作業図 2026-11-29）
+
+| Pin | U4 TX: SN74LV1T125 | U5 RX: SN74LV1T125 | U7 inverter: SN74LVC1G04/14 |
+|---:|---|---|---|
+| 1 | /OE = inverted ICS_EN | /OE = ICS_EN | NC |
+| 2 | A = ICS_TX | A = ICS_SIG | A = ICS_EN |
+| 3 | GND | GND | GND |
+| 4 | Y = ICS_SIG | Y = ICS_RX | Y = U4 /OE |
+| 5 | 5V_ICS | 3.3V_LOGIC | 3.3V_LOGIC |
+
+KiCadフットプリント：`Package_TO_SOT_SMD:SOT-23-5`。作業図のU7はNAND入力未接続の旧案から反転ゲートへ修正済み。TX/RXの交差接続は不要。
+DigiKeyでTI純正品を調達する方針（前回参照在庫は旧情報であり、発注時の現行在庫は再確認する）。
+参考：[近藤科学 ICS3.5/3.6 Software Manual](https://kondo-robot.com/w/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_6.pdf#page=9)、[TI SN74LV1T125](https://www.ti.com/lit/ds/symlink/sn74lv1t125.pdf)、[TI SN74LVC1G04](https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf)。
 
 ---
 
@@ -381,6 +402,18 @@ ICS 5V current is not included in the Logic current value.
 - ALERT: unused in first revision
 - Shunt sense routing: Kelvin
 
+### Servo interface schematic progress（2026-11-29）
+
+- KiCad作業図で、各サーボの正電源に10 mΩシャントを個別に直列配置。IN+は電源側、IN−はサーボ側。2台のICS_SIGは共通、GNDも共通。
+- U901/U902のVSはVDD（3.3V_LOGICを想定）、10 µF + 100 nFのデカップリングを各ICに配置済み。ALERTはNC。
+- 作業図のJ2 Elevator/J3 Rudderは Pin 1=ICS_SIG、Pin 2=各シャント後段のServoPower、Pin 3=GND。JST XA実ハーネスとの照合は未実施。
+- **既存確定I2Cアドレスとの不一致あり**：作業図U901 ElevatorはA1/A0=GND/GND（0x40）、U902 RudderはVDD/GND（0x44）。既存仕様はRudder=0x40、Elevator=0x41、Logic=0x44。作業図をそのまま3台へ拡張するとLogicと衝突する。既存仕様を維持する場合はElevator A1=GND/A0=VDD、Rudder A1=A0=GND、Logic A1=VDD/A0=GNDとする。アドレス変更は未承認。
+- 作業図のVBUS（pin 8）はシャント前段。実際のサーボ端電圧・負荷電力計測を目的とする場合、シャント後段（IN−側の負荷電源ノード）へ移動を推奨。反映未確認。
+- INA226入力差動フィルタ案：IN+/IN−のセンス線に各10 Ω、IC側のIN+–IN−間に100 nF。VBUSはフィルタ抵抗後のセンス線でなく負荷電源ノードへ接続。精度・過渡応答を実機で確認し採否決定。反映未確認。
+- サーボ用シャントの選定目安：10 mΩ、2 W、±1%以下、TCR ±50 ppm/℃以下、2512金属板系。具体MPN未定。INA226の±81.92 mVレンジに対し約±8.19 A、3.9 A想定で39 mV/約0.152 W。分解能相当は0.25 mA（実測精度とは別）。
+- 2台合計7.8 A（各3.9 A想定）、共通経路10 A程度を検討目安とする。1 oz銅の電圧降下・温度・コネクタ許容電流の確認が必要。個別ヒューズなし／専用TP最小限という既存確定方針は変更しない。
+- 参考：[TI INA226 datasheet](https://www.ti.com/lit/ds/symlink/ina226.pdf)。
+
 ---
 
 ## 12. Reset / Watchdog
@@ -589,3 +622,24 @@ External connectors should generally be placed at board edges. Exact edge assign
 [BBM試験計画](../tests/steering_bbm_test_plan.md) に沿い、回路図確定前に2ノード通信から段階検証する。SSCI-110044 ×3を購入済み。
 USBでCockpitが起動し、CAN接続・Tailサーボ電源ONの場合にサーボが動く可能性は許容仕様。USB自体からサーボ電源は供給しない。
 共通CANのID／payloadとtrim再同期は未凍結。BBM試験結果を本仕様へ反映してから基板設計を確定する。
+
+---
+
+## 21. 2026-11-29 — 回路図レビュー進捗
+
+ステータス：ICS変換部と2軸サーボ電流計測部のKiCad作業図を画像でレビュー済み。KiCadソース、ERC、PCBレイアウト、BBM/実機試験は今回未確認。回路図凍結／発注可否は未確定。
+
+- [x] ICS送受信バッファの接続と電源の作業図確認
+- [x] NAND入力浮遊を反転ゲートに修正
+- [x] ENプルダウン・RXプルアップ・各ICデカップリングの作業図確認
+- [x] 2軸独立シャントとINA226の基本配線確認
+- [ ] U7の実装型番とKiCad Value/BOMの一致
+- [ ] TXプルアップの採否・反映
+- [ ] I2Cアドレスを既存仕様と整合、全3台のアドレス確認
+- [ ] VBUS位置と入力フィルタの採否・反映
+- [ ] コネクタ配列・シャントMPN・Kelvin配線・大電流経路・温度の確認
+- [ ] 3.3V/5V/サーボ電源の全投入遮断順序・USB単独・リセット時のSIO、逆給電・意図しない駆動の検証
+- [ ] UART送受信切替タイミング、信号衝突、2台接続試験
+- [ ] ERC・BBM・代表負荷試験
+
+専用信号TP追加や個別ヒューズ追加は今回のレビュー提案に留まり、既存の不採用方針を上書きしない。

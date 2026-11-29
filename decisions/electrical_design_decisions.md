@@ -457,10 +457,19 @@ trim再同期、軸方向、CAN全payload、試験コード用リポジトリ名
 - サーボ1台/2台、電源投入・遮断・瞬断・リセット、無給電サーボへの信号給電、代表負荷・実ハーネスでオシロ測定。既存の12.6 V使用はメーカー公称範囲外の設計仮定であり本変更で安全が保証されるものではない。
 - 今回の確認は画像・データシートによる設計レビューであり実機試験、ERC、KiCad原本の更新、発注・飛行承認ではない。
 
-一次資料・配線表・詳細判定条件は [Tail Control Board Specification](../specifications/tail_control_board_spec.md#ics-interface--2026-11-29-再レビュー旧lv1t125構成を置換) を参照。過去ログは判断履歴として保持し、現行ICS仕様には適用しない。
+一次資料・配線表・詳細判定条件は [Tail Control Board Specification](../specifications/tail_control_board_spec.md#ics-interface) を参照。過去ログは判断履歴として保持し、現行ICS仕様には適用しない。
 
 ## 2026-11-29 — BBM基板の発注方針変更
 
 - 決定：操舵系のBBM基板は発注しない。
 - 既に購入済みのモジュールおよび従来のBBM試験計画は履歴・参照資料として維持する。本決定は試験の省略、試験完了、本番基板の発注承認を意味しない。
 - 発注しない理由および代替検証の詳細は未記録。
+
+---
+
+## 2026-11-30 — TailのICS受信側にシュミット入力を採用
+
+- 受信側U4をSN74LVC1G97DBVR（SOT-23-6）へ切り替える方針。送信側U10はTXU0101DBVR。R9の5V_ICSへの2.2 kΩプルアップを使う。
+- 旧受信ICの10 ns/V条件はSIOが抵抗だけで立ち上がる場合に総容量の影響を受ける。抵抗を小さくするとサーボと送信ICがLowを駆動するときの負荷が増えるため、受信側のヒステリシスで対応する。
+- U4を `ICS_RX = ICS_SIG OR ICS_EN` に配線する。受信中はSIOをESP32へ渡し、送信中はESP32のRXをHIGHに保持する。ピン配線、デカップリング、実機確認項目は [Tail現行仕様](../specifications/tail_control_board_spec.md#ics-interface) に記載。
+- 状態は設計方針の記録。KiCad原本・PCBへの反映、ERC、実ハーネスでの2台確認は今後の作業。

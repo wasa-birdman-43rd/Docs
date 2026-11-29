@@ -428,3 +428,25 @@ trim再同期、軸方向、CAN全payload、試験コード用リポジトリ名
 - 画像ベースのレビューとドキュメント更新のみ。KiCadソースの編集・ERC・PCB・BBM・実機検証・発注承認ではない。
 
 現行作業仕様は [Tail Control Board Specification](../specifications/tail_control_board_spec.md) を参照。過去ログは歴史として残す。
+
+---
+
+## 2026-11-29 — ICS変換のHi-Z定格・部分電源遮断再レビュー
+
+### Decision（旧ICS送受信ICの採用判断を置換）
+
+- SN74LV1T125QDBVRQ1はYのHi-Z/OFF時絶対最大4.6 Vに対してSIOの5 Vプルアップがあるため送信に使用しない。旧非Q1を含むLV1T125系へ戻すことも採用しない。3.3V側のNOTが無給電になる場合の旧/OE制御にも問題があった。
+- TXをTXU0101DBVR、RXをSN74LVC1G125DBVRとする設計採用案。送信はVCCA=3.3V_LOGIC、VCCB=5V_ICS、OE=ICS_EN。受信はVCC=3.3V_LOGIC、/OE=ICS_EN。NOTを削除しIC2個とする。
+- EN 10 kΩ pull-down、SIO 2.2 kΩ pull-up、RX 10 kΩ pull-upを維持。TX 10 kΩ pull-upを追加する案（TXU内蔵弱pull-downとUART idle HIGHへの対策）。TXUの各電源に100 nF、RXにも100 nF。
+- TXUのHi-Z時推奨出力0–5.5 V、絶対最大6.5 V、Ioffと両電源分離機能、およびLVC1G125の5.5 V入力許容・VCC=0時Ioff最大±10 µAにより旧案の主要な定格問題を改善。正常時の論理極性とDBVピン配列はTI一次資料で確認。
+- 最新画像はTXUへの変更とNOT削除を反映したもの。U5の型番変更、TXUデカップリング、TX pull-upは未反映。DigiKeyの掲載在庫は取得時点によって異なり、発注時に確認する。
+
+### 発注・回路図凍結前の必須検証
+
+- LVC1G125は非Schmitt入力で3.3 V時の入力遷移条件10 ns/V。実SIO波形で適合を確認し、満たさない場合はSchmitt受信方式へ再設計。115200 bpsという低速だけでは条件を免除できない。
+- 5V_ICS OFF時、R9がサーボ側SIOから5Vレールへの逆給電経路となり得る（5 V差で約2.27 mA）。Ioffがあっても外付け抵抗は分離されない。サーボ・LDO・USB・両ロジック電源の全状態で測定、必要に応じ対策。RXの/OE LOWは受信待機仕様であり電源過渡時のHi-Z保証ではない。
+- 近藤科学マニュアルに従い、電源投入時500 ms SIO HIGH、PWMINH=1の推奨設定、UART 8E1、送信完了直後のEN LOW、応答中の次送信禁止を検証する。送信FIFO空ではなく最終stop bit完了で切り替える。
+- サーボ1台/2台、電源投入・遮断・瞬断・リセット、無給電サーボへの信号給電、代表負荷・実ハーネスでオシロ測定。既存の12.6 V使用はメーカー公称範囲外の設計仮定であり本変更で安全が保証されるものではない。
+- 今回の確認は画像・データシートによる設計レビューであり実機試験、ERC、KiCad原本の更新、発注・飛行承認ではない。
+
+一次資料・配線表・詳細判定条件は [Tail Control Board Specification](../specifications/tail_control_board_spec.md#ics-interface--2026-11-29-再レビュー旧lv1t125構成を置換) を参照。過去ログは判断履歴として保持し、現行ICS仕様には適用しない。

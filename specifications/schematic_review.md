@@ -8,10 +8,12 @@
 
 ## Tail
 
+**2026-11-30追補：** 以後の設計方針はTCAN3413DRとESD2CANFD24DBZRQ1に統一する。以下の表の回路図欄は照合対象コミットのままとし、最新作業図への反映は未照合。
+
 | 項目 | 仕様・設計方針 | 回路図 `32679ef` | 確認事項 |
 | --- | --- | --- | --- |
 | ICS受信 | U4をSN74LVC1G97DBVR（6ピン）に変更 | U4はSN74LVC1G125DBVR（5ピン）。送信U10はTXU0101DBVR | U4の変更待ち。変更後に端子配列・実ハーネスでのSIO波形・UART受信を確認 |
-| CAN | SN65HVD230。XA 4極で1=CANH、2=CANL、3=GND、4=NC。120 Ω常設 | U2、Rs=GND／Vref=NC、J1のピン配列、R10 120 Ωは一致。J1のフットプリントは未割当。TVS・CMCは図中に見当たらない | コネクタ型番を割り当て、TVSとCMCの採否を確定 |
+| CAN | TCAN3413DR、GPIO40 STB、TVS ESD2CANFD24DBZRQ1。XA 4極で1=CANH、2=CANL、3=GND、4=NC。120 Ω常設 | U2はSN65HVD230、Rs=GND／Vref=NC。J1のピン配列、R10 120 Ωは一致。J1のフットプリントは未割当。TVS・CMCは図中に見当たらない | U2変更、VIO/STB接続、TXD/STB pull-up、デカップリング、TVS追加、コネクタ型番を確認 |
 | 主電源・制御枝 | 3S入力、サーボと制御枝を分岐。制御枝のF1でBuckとICS LDOを保護 | J4→R15→`+BATT`から分岐。F1の先からU6とU8へ給電。F1の値欄は `Polyfuse` | F1の定格・型番、およびハーネス側保護の構成を確認 |
 | Buckスイッチ | 仕様書の旧案はENをVIN直結。主電源スイッチはハーネス側 | SW3 `Buck_SW` はU6のENを開閉し、R23 100 kΩがENをGNDへ引く。F1直後のU8にはSW3を経由せず給電 | SW3とハーネス側主電源スイッチの役割を確認。サーボ電源や5V_ICSの遮断条件は別に扱う |
 | 3.3 V／5 V・Power MUX | LMR51420YDDCR、TPS7B6950DBVR、TPS2116。旧ST候補はGPIO9 | U6/U8/U9の型番は一致。U8 pin 3/4は両方GND、U9のVOUT pin 2/7は同一ネット。STはR22 10 kΩでVDDへプルアップしGPIO21へ接続 | STのGPIOを確定し、ファームウェア定義を合わせる。MUX切替とUSB単独時は実機確認 |
@@ -40,7 +42,7 @@
 | --- | --- | --- |
 | 入力電源・Buck | 2S LiPo、AP63200系 | `Power` のJ4は3S LiPo表記、U6はLMR51420YDDCR |
 | USB給電用LDO | AP7361C-33を優先 | `ESP32Core` のU101はAMS1117-3.3 |
-| CANトランシーバ | TCAN3413DR、GPIO40でSTB制御 | `ESP32Core` のU2はSN65HVD230、RsはGND |
+| CANトランシーバ | TCAN3413DR、GPIO40でSTB制御、TVS ESD2CANFD24DBZRQ1 | `ESP32Core` のU2はSN65HVD230、RsはGND |
 | 電流計測 | 入力側と3.3 V負荷側の2点 | `Power` にINA226が3個。ICS向け5 V LDOも残っている |
 | ジョイスティック・トリム | 2軸入力、ElevatorトリムUP/DOWN | 対応するシート／接続を親回路図で確認できない |
 

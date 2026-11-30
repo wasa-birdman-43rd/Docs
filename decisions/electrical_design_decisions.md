@@ -6,6 +6,8 @@
 
 ## 主な判断へのリンク
 
+- [CANトランシーバ・TVSの統一（2026-11-30）](#2026-11-30--canトランシーバとtvsの統一)
+
 - [Tailの積層と基板厚（2026-09-30）](#2026-09-30--テール操舵基板を4層基板とする)
 - [Cockpit設計・共通CAN・当初のBBM計画（2026-10-05〜12）](#2026-10-052026-10-12--cockpit設計整合性レビューbbm)
 - [Tailの電源・CAN部品の変更（2026-11-29）](#2026-11-29--tail電源シート更新部品調達性can変更)
@@ -482,3 +484,24 @@ trim再同期、軸方向、CAN全payload、試験コード用リポジトリ名
 - 旧受信ICの10 ns/V条件はSIOが抵抗だけで立ち上がる場合に総容量の影響を受ける。抵抗を小さくするとサーボと送信ICがLowを駆動するときの負荷が増えるため、受信側のヒステリシスで対応する。
 - U4を `ICS_RX = ICS_SIG OR ICS_EN` に配線する。受信中はSIOをESP32へ渡し、送信中はESP32のRXをHIGHに保持する。ピン配線、デカップリング、実機確認項目は [Tail現行仕様](../specifications/tail_control_board_spec.md#ics-interface) に記載。
 - 状態は設計方針の記録。KiCad原本・PCBへの反映、ERC、実ハーネスでの2台確認は今後の作業。
+
+
+---
+
+## 2026-11-30 — CANトランシーバとTVSの統一
+
+### Decision
+
+- Tailの2026-11-29 SN65HVD230採用方針を撤回し、Cockpitと **TCAN3413DR** に統一する設計方針。Measurementも同品を標準候補とする。
+- CAN用TVSは旧PESD2CANFD24V-Tから **TI ESD2CANFD24DBZRQ1**（SOT-23、24 V、双方向2ch、AEC-Q101）に変更する。旧品のDigiKey在庫がないとの本人申告に基づく。発注時に在庫・単価を再確認する。
+- TXD/STB各10 kΩ pull-up、VCC/VIO各100 nF＋共通10 µF、GPIO4/5/40、両端120 Ω、Classic CAN 500 kbpsを共通化する。CMCは初期実装なし。
+
+### Reason
+
+TCAN3413のTXD dominant timeout、広いコモンモード動作範囲、バス端子耐圧、起動時Standbyを重視する。TVSは調達性、低容量、パッケージ、端子耐圧との整合を考慮する。DTOは配線短絡等の物理故障を防ぐものではない。
+
+### Status
+
+設計資料への反映。KiCadへの反映、実装時のピン番号照合、長配線・サーボ負荷・故障注入試験、過渡保護の実機確認は別途必要。過去の判断記録は履歴として維持する。
+
+現行仕様：[操舵CAN共通仕様](../specifications/steering_can_interface.md)。

@@ -163,14 +163,16 @@ Tail側でnormalized commandへtrim / clamp / asymmetric rangeを適用し、ICS
 
 ### Transceiver startup
 
-- TailはSN65HVD230へ変更（本人決定、2026-11-29）。3.3 V、Classic CAN 500 kbps。
-- TXD: GPIO4、RXD: GPIO5（従来候補維持）。RsはGND、VrefはNC、100 nFデカップリングの作業図。
-- 旧TCAN3413のSTB制御はTailに適用しない。GPIO40の再割当は未決定。TXDの起動時レセシブ確保、CAN保護素子との耐圧整合、実機検証が残る。
+- 2026-11-30の設計変更：**TCAN3413DR（SOIC-8）** に戻し、Cockpitと統一する。3.3 V、Classic CAN 500 kbps。
+- TXD (pin 1): GPIO4、10 kΩで3.3 Vへpull-up。RXD (pin 4): GPIO5。
+- VCC (pin 3)、VIO (pin 5): 3.3 V。各100 nFと共通10 µFを近傍に配置。GND (pin 2) はGND。
+- STB (pin 8): GPIO40、10 kΩで3.3 Vへpull-up。起動時Standby、TWAI初期化後にLowでNormalへ移行。
+- CANH (pin 7)、CANL (pin 6)。詳細は[共通CAN仕様](steering_can_interface.md)。回路図への反映と実機検証は別途確認。
 
 ### Protection
 
-- CAN TVSの従来候補は **Nexperia PESD2CANFD24V-T**。SN65HVD230との組合せは要確認。
-- CMCはフットプリントを用意し初期は0 Ωでバイパスする案。照合時点のTail回路図の反映状況は [回路図照合](schematic_review.md#tail) を参照。
+- CAN TVSは **TI ESD2CANFD24DBZRQ1**（SOT-23、24 V双方向2ch）を採用方針とする。旧PESD2CANFD24V-TはDigiKeyでの調達難により変更。pin 1=CANH、pin 2=CANL、pin 3=GND。コネクタ直近に置き、GNDは短くL2へ接続。詳細は[共通CAN仕様](steering_can_interface.md)。
+- CMCは初期実装なし。必要ならフットプリントを用意し0 Ωでバイパスする案。照合時点のTail回路図の反映状況は [回路図照合](schematic_review.md#tail) を参照。
 
 ---
 
@@ -360,7 +362,7 @@ Current assignment / candidate:
 | 19 | USB_D- | Native USB |
 | 20 | USB_D+ | Native USB |
 | 21 | TPS2116_ST | 回路図上の接続。採用確認待ち |
-| 40 | 旧TCAN_STB | Tailでは未割当候補（SN65HVD230変更） |
+| 40 | TCAN_STB | 10 kΩ pull-up、起動時Standby |
 | 41 | ERROR LED | WOBC-aligned |
 | 42 | STAT LED | WOBC-aligned |
 | 43 | Debug UART TX reserve | Reserved |

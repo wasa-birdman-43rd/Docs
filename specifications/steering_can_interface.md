@@ -22,11 +22,27 @@
   - Pin 2: CANL
   - Pin 3: CAN_GND
   - Pin 4: NC
-- TailはSN65HVD230を採用する方針。Cockpit/Measurementの設計案はTCAN3413DR。Cockpitの作業シートにはSN65HVD230が載っているため、[回路図照合](schematic_review.md#cockpit) を参照。混在バスは実機未検証。
-- TVSは従来PESD2CANFD24V-T。TailのSN65HVD230への変更に伴い、クランプ電圧とCAN端子耐圧の整合を再評価する（Tailの最終選定は未確定）。
-- CMCはフットプリントのみ、初期DNI・0 Ωバイパス
-- CockpitとTailはGPIO4=TX、GPIO5=RX。GPIO40=STBはTCAN3413使用ノードの従来方針。
-- TCAN3413のSTBはpull-upで起動時Standby、TWAI初期化後にNormalへ移行。TailはSN65HVD230のRs=GND（高速モード）、Vref=NCの作業図。TXD起動時レセシブ確保、GPIO40再割当を確認する。
+- 2026-11-30の採用方針：Cockpit・Tailは **TCAN3413DR**（SOIC-8）に統一。Measurementも同品を標準候補とする。SN65HVD230は旧作業図の部品として扱う。[回路図照合](schematic_review.md) を参照。
+- TVSは **ESD2CANFD24DBZRQ1** に統一。旧PESD2CANFD24V-TはDigiKeyでの調達難により変更。
+- CMCは初期実装なし。必要ならフットプリントを用意して0 Ωバイパス。
+- CockpitとTailはGPIO4=TX、GPIO5=RX、GPIO40=STB。
+- TXD・STBは各10 kΩで3.3 Vへpull-up。起動時Standby、TWAI初期化後にSTBをLowにしてNormalへ移行。
+
+### 共通周辺回路
+
+| 部品・端子 | 接続・定数 |
+| --- | --- |
+| TCAN3413DR pin 1 TXD / pin 4 RXD | GPIO4 / GPIO5 |
+| pin 2 GND | GND |
+| pin 3 VCC / pin 5 VIO | 3.3 V、各100 nF＋共通10 µF |
+| pin 6 CANL / pin 7 CANH | CANL / CANH |
+| pin 8 STB | GPIO40、10 kΩ pull-up |
+| TVS ESD2CANFD24DBZRQ1 | SOT-23（DBZ）、pin 1=CANH、pin 2=CANL、pin 3=GND |
+| 終端 | Cockpit・Tail各120 Ω ±1%、Measurementなし |
+
+TVSは双方向2ch、VRWM=24 V、容量typ. 2.5 pF、AEC-Q101。コネクタ直近に配置し、GNDへの経路を短くする。TCAN3413のバス端子耐圧±58 Vとの組合せは、実際の過渡電流・配線寄生・最大クランプ条件を含めて検証する。旧部品との差し替え時はシンボルとパッド番号を確認する。
+
+参考：[TCAN3413](https://www.ti.com/product/TCAN3413) ／ [ESD2CANFD24-Q1](https://www.ti.com/product/ESD2CANFD24-Q1) ／ [TVSデータシート（HTML）](https://www.ti.com/document-viewer/ESD2CANFD24-Q1/datasheet)。
 
 ## 3. 確定済みの機能条件
 
@@ -84,4 +100,4 @@
 
 操舵BBM基板は2026-11-29に発注しない方針を決定。SSCI-110044 TCAN3413モジュール3枚は購入済みで、配線・終端・従来の段階試験は [BBM試験計画（履歴）](../tests/steering_bbm_test_plan.md) に残す。
 
-今後の試験ではTailのSN65HVD230を含む混在バス、長配線、電源断、サーボ負荷時を対象とする。代替の治具と手順は未確定。ESP32-S3内蔵TWAIではClassic CANフレームを使用する。全体の参照先は [試験資料の目次](../tests/README.md) を参照。
+今後の試験ではTCAN3413統一バス、長配線、電源断、TXD LOW固着、起動時Standby、サーボ負荷時を対象とする。代替の治具と手順は未確定。ESP32-S3内蔵TWAIではClassic CANフレームを使用する。全体の参照先は [試験資料の目次](../tests/README.md) を参照。

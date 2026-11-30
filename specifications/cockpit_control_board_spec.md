@@ -433,11 +433,11 @@ CockpitとTailだけで操舵が成立し、Measurementの起動、応答、時�
 
 - VCC: 3.3 V_LOGIC
 - VIO: 3.3 V_LOGIC
-- TXD: GPIO4
+- TXD: GPIO4、10 kΩで3.3 V_LOGICへpull-up
 - RXD: GPIO5
 - STB: GPIO40、10 kΩ pull-upで起動時Standby
 - TWAI初期化完了後にSTBをLowとしてNormalへ移行
-- 0.1 µF + 数µFをIC直近へ配置
+- VCC・VIOに各100 nF、共通10 µFをIC直近へ配置
 
 テール基板と同じ非絶縁構成とし、CANH/CANL/GNDを接続する。専用2Sとテール3Sは独立電源のまま、CAN GNDを信号基準として共有する。
 
@@ -461,8 +461,8 @@ Pin 4は基板上でも無接続とし、ハーネス側も端子を装着しな
 - Tailは物理端のため常時実装
 - Measurementは終端なし
 - 電源OFF状態でCANH-CANL間を測り、約60 Ωを確認
-- CAN用TVS: PESD2CANFD24V-T
-- CMC: フットプリントのみ、初期0 Ω／DNP
+- CAN用TVS: **ESD2CANFD24DBZRQ1**（TI、SOT-23、24 V双方向2ch）。pin 1=CANH、pin 2=CANL、pin 3=GND。旧PESD2CANFD24V-Tから調達性を理由に変更。[共通CAN仕様](steering_can_interface.md) を参照。
+- CMC: 初期実装なし。必要ならフットプリントを用意して0 Ωバイパス
 - TVSとCMCはコネクタ直近
 
 ## 8.5 ハーネス
@@ -740,6 +740,7 @@ UI、OLED、CAN status受信の停止だけではWDIを止めない。
 | USB LDO | AP7361C-33E-13 |
 | Power MUX | TPS2116 |
 | CAN | TCAN3413DR |
+| CAN TVS | ESD2CANFD24DBZRQ1 |
 | External WDT | TPS3820-33DBVR |
 | Power monitor | INA226 ×2 |
 | Input shunt | 50 mΩ、1%、2512、1 W |

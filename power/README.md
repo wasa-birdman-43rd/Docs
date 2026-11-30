@@ -1,4 +1,4 @@
-# Power
+# 電源・配電
 
 電源系統、配電、保護、電圧・電流要件を管理します。
 
@@ -10,8 +10,8 @@
 
 ## 各基板の電源資料
 
-- [Cockpitの主電源案](../specifications/cockpit_control_board_spec.md#5-主電源)
-- [Tailの主電源と制御用分岐](../specifications/tail_control_board_spec.md#5-main-power)
+- [コックピットの主電源案](../specifications/cockpit_control_board_spec.md#5-主電源)
+- [テールの主電源と制御用分岐](../specifications/tail_control_board_spec.md#5-主電源)
 - [作業中の電源回路と設計案の照合](../specifications/schematic_review.md)
 
 ## 共通して確認する項目

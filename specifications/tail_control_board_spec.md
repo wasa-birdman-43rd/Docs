@@ -1,74 +1,76 @@
-# Tail Control Board Specification
+# テール操舵基板の設計仕様
 
 更新日: **2026-11-30**
 
-テール操舵基板の設計方針と回路定数の作業案を記載する。部品・接続の反映状況は [回路図照合](schematic_review.md#tail)、判断理由は [設計判断ログ](../decisions/electrical_design_decisions.md) を参照。
+テール操舵基板の設計方針と回路定数の作業案を記載する。部品・接続の反映状況は [回路図照合](schematic_review.md#テール)、判断理由は [設計判断ログ](../decisions/electrical_design_decisions.md) を参照。
 
 ## 目次
 
-- 基板の役割と制御：[目的](#1-purpose) ／ [MCU・ファームウェア](#2-mcu--firmware) ／ [GPIO](#13-gpio-allocation)
-- 操舵：[サーボ・ICS](#3-servo--ics) ／ [ICS変換とU4変更](#ics-interface) ／ [CAN・フェイルセーフ](#4-can)
-- 電源：[主電源](#5-main-power) ／ [保護](#6-control-branch-protection) ／ [3.3 V Buck](#7-33v-main-buck) ／ [ICS 5 V](#8-ics-5v-supply) ／ [USB-C](#9-usb-c--usb-power) ／ [Power MUX](#10-power-mux) ／ [INA226](#11-current-monitoring)
-- 基板化・試験：[Watchdog](#12-reset--watchdog) ／ [LED](#14-leds) ／ [測定点](#15-dedicated-test-points) ／ [PCB](#16-pcb) ／ [コネクタ](#17-connectors) ／ [未決事項](#18-open-hardware-items) ／ [検証項目](#19-verification-checklist)
+- 基板の役割と制御：[目的](#1-目的) ／ [MCU・ファームウェア](#2-mcuとファームウェア) ／ [GPIO](#13-gpio割当)
+- 操舵：[サーボ・ICS](#3-サーボとics) ／ [ICS変換とU4変更](#ics変換回路) ／ [CAN・フェイルセーフ](#4-can)
+- 電源：[主電源](#5-主電源) ／ [保護](#6-制御系統の保護) ／ [主電源用3.3 V降圧回路](#7-主電源用33-v降圧回路) ／ [ICS 5 V](#8-ics用5-v電源) ／ [電源切替](#10-電源切替) ／ [USB-C](#9-usb-cとusb給電) ／ [INA226](#11-電流監視)
+- 基板化・試験：[リセットとウォッチドッグ](#12-リセットとウォッチドッグ) ／ [LED](#14-led表示) ／ [測定点](#15-専用テストポイント) ／ [PCB](#16-pcb) ／ [コネクタ](#17-コネクタ) ／ [未決事項](#18-ハードウェアの未決事項) ／ [検証項目](#19-検証チェックリスト)
 
 ---
 
-## 1. Purpose
+## 1. 目的
 
 本基板は鳥人間機テール部の操舵専用基板である。
 
 主機能:
 
-- CockpitからCANで操舵指令を受信
-- Rudder / ElevatorのKRS-5034HVをICSで制御
+- コックピットからCANで操舵指令を受信
+- ラダー / エレベーターのKRS-5034HVをICSで制御
 - ICS実位置を取得
 - 操舵指令・実位置・電流等を記録/送信
-- Measurement Boardが不在・故障しても操舵を維持する
+- 計測基板が不在・故障しても操舵を維持する
 
 ---
 
-## 2. MCU / Firmware
+## 2. MCUとファームウェア
 
-| Item | Current specification |
+| 項目 | 現行仕様 |
 |---|---|
 | MCU | ESP32-S3-WROOM-1-N16R8 |
-| Development | PlatformIO |
+| 開発環境 | PlatformIO |
 | RTOS | FreeRTOS |
-| Task priority | CAN RX > Steering + ICS > CAN TX |
+| タスクの優先順位 | CAN受信 > 操舵・ICS > CAN送信 |
 
 基本タスク:
 
-- CAN RX
-- Steering + ICS
-- CAN TX
+- CAN受信
+- 操舵・ICS
+- CAN送信
 
 ---
 
-## 3. Servo / ICS
+## 3. サーボとICS
 
-| Item | Current specification |
+| 項目 | 現行仕様 |
 |---|---|
-| Rudder servo | KRS-5034HV |
-| Elevator servo | KRS-5034HV |
-| Servo power | 3S LiPo direct（サーボ用DCDCなし） |
-| Control protocol | Kondo ICS |
-| Topology | 2 servos on same SIO bus, separate servo IDs |
-| Position feedback | ICS readback |
-| Board connector | JST XA 3pin per servo |
-| Harness | Star from board to each servo; VCC/GND/SIO all AWG20 |
+| ラダーサーボ | KRS-5034HV |
+| エレベーターサーボ | KRS-5034HV |
+| サーボ電源 | 3S LiPo直結（サーボ用DCDCなし） |
+| 制御プロトコル | 近藤科学 ICS |
+| 接続構成 | 2台のサーボで同じSIOバスを共有し、サーボIDは個別に割り当てる |
+| 位置フィードバック | ICSで実位置を読み取る |
+| 基板側コネクタ | サーボごとにJST XA 3極 |
+| ハーネス | 基板から各サーボへスター配線。VCC・GND・SIOはいずれもAWG20 |
 
 ### サーボ電源とコネクタの確定方針（2026-11-29）
 
-- Tail基板側はRudder・Elevatorとも **JST XA 3極**、サーボ側は **KRS純正コネクタ** を使用する。接続経路にはサーボ側のより小型な純正コネクタが残り、基板側だけを大型化しても経路全体の制約は解消しないため、基板側はXAを採用する。
+- テール基板側はラダー・エレベーターとも **JST XA 3極**、サーボ側は **KRS純正コネクタ** を使用する。接続経路にはサーボ側のより小型な純正コネクタが残り、基板側だけを大型化しても経路全体の制約は解消しないため、基板側はXAを採用する。
 - サーボ本体は **3S LiPo直結（満充電12.6 V、サーボ用DCDCなし）** とする。回路図レビューはこのコネクタ形式と給電方式を確定条件として行う。設計変更の検討は本人が明示的に再開した場合に行う。
 
 - 基板上のICS変換回路が3S LiPo満充電時（12.6 V）の電源条件に耐え、正常動作することを前提とし、KRS-5034HV本体は12.6 Vに耐えるものとして設計を進める。
 - サーボ用DCDCは搭載せず、既存の3S LiPo直結・各枝のINA226電流監視を維持する。ICS信号用5 VはTPS7B6950DBVRで生成（2026-11-29変更）し、12.6 VをSIOやロジック電源へ直接印加しない。
 - 12.6 Vはメーカー公称動作電圧範囲（9〜12 V）外であり、上記は設計仮定であってメーカー保証・試験合格を意味しない。代表負荷での実機試験は残す。
 
-### ICS interface
+<a name="ics-interface"></a>
 
-2026-11-30の設計方針として、Tailの受信側U4を **TI SN74LVC1G97DBVR** へ変更する。送信側U10はTXU0101DBVRとし、受信側はシュミット入力で `ICS_RX = ICS_SIG OR ICS_EN` を構成する。照合したKiCad原本では旧U4のまま。PCBおよび実機への反映は未確認。
+### ICS変換回路
+
+2026-11-30の設計方針として、テールの受信側U4を **TI SN74LVC1G97DBVR** へ変更する。送信側U10はTXU0101DBVRとし、受信側はシュミット入力で `ICS_RX = ICS_SIG OR ICS_EN` を構成する。照合したKiCad原本では旧U4のまま。PCBおよび実機への反映は未確認。
 
 | 項目 | 設計方針 |
 |---|---|
@@ -80,12 +82,12 @@
 | R9 | ICS_SIG → 5V_ICS、2.2 kΩ |
 | R20 | ICS_TX → 3.3V_LOGIC、10 kΩ |
 | R21 | ICS_RX → 3.3V_LOGIC、10 kΩ。U4がRXを駆動するため省略可 |
-| Bypass | U10のVCCA/VCCBにC24/C25、U4のVCC–GNDにC26。各100 nFを対応する電源ピンの近くに配置 |
+| デカップリング | U10のVCCA/VCCBにC24/C25、U4のVCC–GNDにC26。各100 nFを対応する電源ピンの近くに配置 |
 | UART | 115200 bps、8E1、非反転。実サーボ設定と照合 |
 
 MCU視点でICS_TXは出力、ICS_RXは入力、ICS_ENは出力。ICSシートの階層ラベルはTX、RX、EN。GPIO割り当ては TX=GPIO6、RX=GPIO7、EN=GPIO8。
 
-| Pin | TXU0101DBVR (U10) | SN74LVC1G97DBVR (U4) |
+| ピン番号 | TXU0101DBVR (U10) | SN74LVC1G97DBVR (U4) |
 |---:|---|---|
 | 1 | VCCA = 3.3V_LOGIC | B（IN1）= ICS_SIG |
 | 2 | GND | GND |
@@ -94,7 +96,7 @@ MCU視点でICS_TXは出力、ICS_RXは入力、ICS_ENは出力。ICSシート�
 | 5 | OE = ICS_EN | VCC = 3.3V_LOGIC |
 | 6 | VCCB = 5V_ICS | C（IN2）= ICS_EN |
 
-U4のKiCadシンボルは `74xGxx:74LVC1G97`、フットプリントは `Package_TO_SOT_SMD:SOT-23-6`。C26はU4のpin 5とpin 2の近くに置く。
+U4のKiCadシンボルは `74xGxx:74LVC1G97`、フットプリントは `Package_TO_SOT_SMD:SOT-23-6`。C26はU4の5番ピンと2番ピンの近くに置く。
 
 | EN（両電源正常時） | TX BY | RX Y |
 |---|---|---|
@@ -107,7 +109,7 @@ U4のKiCadシンボルは `74xGxx:74LVC1G97`、フットプリントは `Package
 - SN74LVC1G97は3.3 V給電で5 VのSIO信号を受けられる。シュミット入力のヒステリシスで緩やかな波形を受ける設計とする。実ハーネスとサーボ2台を接続し、返信中のICS_SIGとU4出力、ENによる切替、UARTの受信結果を確認する。
 - TXU0101はHi-Z時出力推奨0–5.5 V、Hi-Z/OFF時絶対最大6.5 V。片方の電源が100 mV未満または規定上の切断状態で他方が推奨範囲内なら出力Hi-Z。Ioff・電源分離機能あり（§5.1,5.3,7.1,7.3）。OEはHIGH有効で直接ENに接続。3.3 V→5 Vの定格試験条件ではA→B伝搬最大9 ns、B出力無効化最大36 ns（−40～125°C、§5.10）。R9によるLOW時負荷は約2.27 mAで、5 V系の推奨出力電流12 mA以内（他の負荷・過渡は別途検証）。
 - R9はICのIoff機能を迂回する。5V_ICS=0 Vでサーボ側がSIOを5 Vに駆動する場合は最大約2.27 mAの逆流経路になり得る。LDO出力逆給電、5Vレール浮上、無給電サーボへの信号給電、USB単独時のRX状態を確認。必要ならプルアップ給電の逆流防止・電源有効制御を設計し直す。部分電源遮断機能は基板全体の安全を保証しない。
-- Firmware: EN=LOWを初期化時・待機時の既定とし、TXをUART idle HIGHに設定してからENをHIGHへ。最後のstop bitの物理送信完了を待ち、速やかにENをLOWへ戻す。FIFO空だけで切替えない。受信完了まで次の送信を禁止。5V_ICSが有効でない場合は送信を禁止する方法を検討。
+- ファームウェアでは初期化時・待機時の既定をEN=LOWとする。TXをUARTのアイドル状態（HIGH）に設定してからENをHIGHへ切り替える。最後のストップビットの物理送信完了を待ち、速やかにENをLOWへ戻す。FIFO空だけで切り替えない。受信完了まで次の送信を禁止する。5V_ICSが有効でない場合は送信を禁止する方法を検討する。
 - 近藤科学ICS3.5/3.6マニュアル2.9 p.11：電源投入時SIO HIGHを500 ms維持、実機の瞬断によるPWM移行防止にPWMINH=1推奨。両軸の設定を確認し、初期化・瞬断・復帰時のSIOを検証する。
 - 3.3V_LOGIC・5V_ICS・サーボ電源の投入／遮断、USB単独、リセット、代表負荷でSIO波形と受信結果を確認する。
 - [GitHubのKiCad原本 `32679ef`](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Tail/ICS.kicad_sch) ではU4はSN74LVC1G125DBVR。U10、C24〜C26の100 nF、R8/R9/R20/R21および旧U4の配線を原本で確認済み。
@@ -117,160 +119,162 @@ U4のKiCadシンボルは `74xGxx:74LVC1G97`、フットプリントは `Package
 - [TI SN74LVC1G97](https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf) §4,5.3,7.3,7.4,8.3
 - [TI TXU0101](https://www.ti.com/lit/ds/symlink/txu0101.pdf) §4,5.1,5.3,5.5,5.10,7.3
 - [TI SN74LVC1G125](https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf) 推奨動作条件
-- [近藤科学 ICS3.5/3.6 Software Manual 2.9](https://kondo-robot.com/w/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_9.pdf) pp.9–11
+- [近藤科学 ICS3.5/3.6 ソフトウェアマニュアル 2.9](https://kondo-robot.com/w/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_9.pdf) pp.9–11
 
 ---
 
 ## 4. CAN
 
-| Item | Current specification |
+| 項目 | 現行仕様 |
 |---|---|
-| Bitrate | 500 kbps |
-| Physical scope | Cockpit / Tail / Measurementの同一バス |
-| Physical endpoints | CockpitとTail |
-| Termination | Cockpit 120 Ω有効、Tail 120 Ω常時実装、Measurement終端なし |
-| Connector | JST XA 4pin |
-| Pin signals | Pin 1 CANH / Pin 2 CANL / Pin 3 GND / Pin 4 NC |
-| Harness | AWG24 CANH/CANL twisted pair + GND、Pin 4未配線 |
-| Measurement branch | Cockpit付近から目標0.3 m以下の短いスタブ、切離し可能 |
+| 通信速度 | 500 kbps |
+| バスの接続範囲 | コックピット・テール・計測基板を同一バスに接続 |
+| バスの両端 | コックピットとテール |
+| 終端 | コックピットは120 Ωを有効化、テールは120 Ωを常時実装、計測基板は終端なし |
+| コネクタ | JST XA 4極 |
+| ピン配列 | 1番 CANH／2番 CANL／3番 GND／4番 NC |
+| ハーネス | CANH/CANLはAWG24のツイストペア、GNDを併走。4番ピンは未配線 |
+| 計測基板への分岐 | コックピット付近から目標0.3 m以下の短いスタブで接続し、切り離し可能とする |
 
-CockpitとTailだけで操舵が成立し、Measurementの起動、応答、時刻同期は操舵成立条件にしない。Measurementの電源OFF、再起動、未接続状態でも操舵を継続する。Measurementの短絡故障は同一バスを停止させ得るため、結合試験で故障注入し、必要ならRev.2で別バス化を再検討する。
+コックピットとテールだけで操舵が成立し、計測基板の起動、応答、時刻同期は操舵成立条件にしない。計測基板の電源OFF、再起動、未接続状態でも操舵を継続する。計測基板の短絡故障は同一バスを停止させ得るため、結合試験で故障注入し、必要ならRev.2で別バス化を再検討する。
 
-CANコネクタはXA 4極とし、他のXA 3極とはハウジング形状を変えて誤挿入を防ぐ。Pin 4は基板・ハーネスともにNC。
+CANコネクタはXA 4極とし、他のXA 3極とはハウジング形状を変えて誤挿入を防ぐ。4番ピンは基板・ハーネスともにNC。
 
-### CAN protocol status
+### CANプロトコルの決定状況
 
-共通の確定範囲と未決定範囲は [steering_can_interface.md](steering_can_interface.md) を正本とする。ID番号、全payload、endianness、flag割当などは未凍結であり、Cockpit仕様書の具体値は作業案として扱う。
+共通の確定範囲と未決定範囲は [操舵CAN共通仕様](steering_can_interface.md) を正本とする。ID番号、全ペイロード、バイト順、フラグの割当などは未凍結であり、コックピット仕様書の具体値は作業案として扱う。
 
 現時点の共通範囲:
 
-- 11-bit standard ID
-- Node ID候補: Cockpit 1 / Tail 2 / Measurement 3
-- 操舵指令: normalized int16_t、-10000 … +10000
-- Cockpit command rate: approximately 50 Hz
-- Timestamp synchronization from Cockpit: approximately 10 Hz
-- Sequence: uint16_t
-- CAN timeout initial value: 300 ms
+- 11ビット標準ID
+- ノードIDの候補：コックピット 1／テール 2／計測基板 3
+- 操舵指令：正規化した `int16_t`、-10000〜+10000
+- コックピットからの操舵指令の送信頻度：約50 Hz
+- コックピットからの時刻同期：約10 Hz
+- シーケンス番号：`uint16_t`
+- CANタイムアウトの初期値：300 ms
 
-Tail側でnormalized commandへtrim / clamp / asymmetric rangeを適用し、ICS commandへ変換する。
+テール側で正規化済みの指令にトリム、範囲制限、正負で異なる操舵範囲を適用し、ICS指令へ変換する。
 
-### Failsafe
+### フェイルセーフ
 
-- Initial CAN timeout: 300 ms
-- Timeout後、最後に有効だったtrim positionへ約0.7 sでsmooth return
-- CAN復帰後もrate-limited recovery
-- Normal controlにはrate limitを掛けない
+- CANタイムアウトの初期値は300 ms
+- タイムアウト後は、最後に有効だったトリム位置へ約0.7 sかけて滑らかに戻す
+- CAN通信復帰後も変化率を制限しながら復帰する
+- 通常の操舵時は変化率を制限しない
 
-### Transceiver startup
+### トランシーバの起動
 
-- 2026-11-30の設計変更：**TCAN3413DR（SOIC-8）** に戻し、Cockpitと統一する。3.3 V、Classic CAN 500 kbps。
-- TXD (pin 1): GPIO4、10 kΩで3.3 Vへpull-up。RXD (pin 4): GPIO5。
-- VCC (pin 3)、VIO (pin 5): 3.3 V。各100 nFと共通10 µFを近傍に配置。GND (pin 2) はGND。
-- STB (pin 8): GPIO40、10 kΩで3.3 Vへpull-up。起動時Standby、TWAI初期化後にLowでNormalへ移行。
-- CANH (pin 7)、CANL (pin 6)。詳細は[共通CAN仕様](steering_can_interface.md)。回路図への反映と実機検証は別途確認。
+- 2026-11-30の設計変更：**TCAN3413DR（SOIC-8）** に戻し、コックピットと統一する。3.3 V、Classic CAN 500 kbps。
+- TXD (1番ピン): GPIO4、10 kΩで3.3 Vへプルアップ。RXD (4番ピン): GPIO5。
+- VCC (3番ピン)、VIO (5番ピン): 3.3 V。各100 nFと共通10 µFを近傍に配置。GND (2番ピン) はGND。
+- STB (8番ピン): GPIO40、10 kΩで3.3 Vへプルアップ。起動時はスタンバイモードとし、TWAI初期化後にSTBをLOWにして通常モードへ移行。
+- CANH (7番ピン)、CANL (6番ピン)。詳細は[共通CAN仕様](steering_can_interface.md)。回路図への反映と実機検証は別途確認。
 
-### Protection
+### CANバスの保護
 
-- CAN TVSは **TI ESD2CANFD24DBZRQ1**（SOT-23、24 V双方向2ch）を採用方針とする。旧PESD2CANFD24V-TはDigiKeyでの調達難により変更。pin 1=CANH、pin 2=CANL、pin 3=GND。コネクタ直近に置き、GNDは短くL2へ接続。詳細は[共通CAN仕様](steering_can_interface.md)。
-- CMCは初期実装なし。必要ならフットプリントを用意し0 Ωでバイパスする案。照合時点のTail回路図の反映状況は [回路図照合](schematic_review.md#tail) を参照。
+- CAN TVSは **TI ESD2CANFD24DBZRQ1**（SOT-23、24 V双方向2ch）を採用方針とする。旧PESD2CANFD24V-TはDigiKeyでの調達難により変更。1番ピン=CANH、2番ピン=CANL、3番ピン=GND。コネクタ直近に置き、GNDは短くL2へ接続。詳細は[共通CAN仕様](steering_can_interface.md)。
+- CMCは初期実装なし。必要ならフットプリントを用意し0 Ωでバイパスする案。照合時点のテール回路図の反映状況は [回路図照合](schematic_review.md#テール) を参照。
 
 ---
 
-## 5. Main power
+<a name="5-main-power"></a>
 
-Input:
+## 5. 主電源
+
+入力
 
 - 3S LiPo
-- Full charge: 12.6 V
+- 満充電電圧：12.6 V
 
-Main connector:
+主電源コネクタ
 
-- JST VH 2pin
+- JST VH 2極
 - BAT+ / GND
 
-Distribution at battery input:
+バッテリー入力からの分岐
 
 ```text
 3S LiPo
    |
- harness-side MAIN SW
+ ハーネス側の主電源スイッチ
    |
  JST VH
    |
-   +-- Rudder branch
-   +-- Elevator branch
-   +-- Control branch
+   +-- ラダー系統
+   +-- エレベーター系統
+   +-- 制御系統
 ```
 
-Main power switchは基板外ハーネス側に置く。
+主電源スイッチは基板外のハーネス側に置く。
 
-Servo high-current pathへ制御枝用逆接MOSFET / TVSを直列挿入しない。
+サーボの大電流経路には、制御系統用の逆接保護MOSFETやTVSを直列に挿入しない。
 最新作業図では基板上主ヒューズを省略。個別サーボ枝のヒューズの採否・本番実装は未確定（旧仕様は個別なし）。LiPo直近のハーネス用溶断ヒューズを推奨し、短絡遮断容量・配線定格で評価する。
 
 ---
 
-## 6. Control branch protection
+## 6. 制御系統の保護
 
 2026-11-29作業図：
 
 - +BATT → F1（保持電流1.5 AのPTC、具体候補1812L150/24MR）→ +BATT_CTRL。
-- +BATT_CTRLから3.3 V Buckと5 V ICS LDOへ並列給電。F1はサーボ電流を通さない。
+- +BATT_CTRLから3.3 V 降圧回路と5 V ICS LDOへ並列給電。F1はサーボ電流を通さない。
 - 基板上の15 A主PTCは作業図から削除。初回通電保護を主目的とする本人方針。初回はサーボ未接続、電流制限付き安定化電源を用いる。
 - 旧案のTSM2309CX RFG PMOS、15 V G-Sクランプ、SMAJ15A TVS、220 µF入力バルクは最新画像に未実装。採否・定格の最終判断は未確定。保護が省略済み・不要と確定した意味ではない。
 - PTCの故障電流定格・高温ディレーティング、LiPo短絡遮断、逆接、サージ、主シャントより上流の未保護区間を確認する。
 
 ---
 
-## 7. 3.3V MAIN Buck
+## 7. 主電源用3.3 V降圧回路
 
-| Parameter | Current work-in-progress |
+| 項目 | 現在の作業案 |
 |---|---|
 | IC | TI LMR51420YDDCR（採用決定、旧AP63200系から変更） |
-| Input | +BATT_CTRL |
-| Output | 公称3.315 V、R16前段 |
-| Switching frequency | 1.1 MHz |
-| Inductor | Bourns SRP5030TA-3R3M、3.3 µH（作業図） |
-| FB upper / lower | R11 100 kΩ / R12 22.1 kΩ |
+| 入力 | +BATT_CTRL |
+| 出力 | 公称3.315 V、R16前段 |
+| スイッチング周波数 | 1.1 MHz |
+| インダクタ | Bourns SRP5030TA-3R3M、3.3 µH（作業図） |
+| FB分圧抵抗（上側／下側） | R11 100 kΩ / R12 22.1 kΩ |
 | CB | C10 100 nF、CB-SW間 |
-| Local Cin | 10 µF + 100 nF（10 µFの表示・定格は原図/BOMで確認） |
-| Cout | C11/C12 10 µF ×2 |
+| IC近傍の入力コンデンサ | 10 µF + 100 nF（10 µFの表示・定格は原図/BOMで確認） |
+| 出力コンデンサ | C11/C12 10 µF ×2 |
 | EN | 旧案はVIN直結。回路図ではSW3（Buck_SW）で制御し、R23 100 kΩでプルダウン |
-| Output shunt | R16 10 mΩ → VDD_LiPo |
+| 出力シャント抵抗 | R16 10 mΩ → VDD_LiPo |
 
-DCバイアス・実装定格・高温・負荷過渡を確認する。KiCadのLMR51430シンボル流用時はValue/BOMをLMR51420YDDCRとする。
-
----
-
-## 8. ICS 5V supply
-
-TI TPS7B6950DBVR、5 V固定、入力40 V級、150 mA級。+BATT_CTRLから供給。C13/C14は各10 µF。KiCadの出力ネットは `+5V`（USB VBUSと別系統）。回路図ではDBVのGND pin 3/4は両方GND。pin 2は接続なし。熱設計上の実負荷は未測定。サーボ本体の電源ではない。
+DCバイアス・実装定格・高温・負荷過渡を確認する。KiCadのLMR51430シンボル流用時は部品値（Value）とBOMをLMR51420YDDCRとする。
 
 ---
 
-## 9. USB-C / USB power
+## 8. ICS用5 V電源
 
-Connector:
+TI TPS7B6950DBVR、5 V固定、入力40 V級、150 mA級。+BATT_CTRLから供給。C13/C14は各10 µF。KiCadの出力ネットは `+5V`（USB VBUSと別系統）。回路図ではDBVのGND 3/4番ピンは両方GND。2番ピンは接続なし。熱設計上の実負荷は未測定。サーボ本体の電源ではない。
+
+---
+
+## 9. USB-CとUSB給電
+
+コネクタ
 
 **HRO TYPE-C-31-M-12**
 
-USB mode:
+USB動作モード
 
-- USB 2.0 Device only
+- USB 2.0デバイス専用
 
 CC:
 
-- CC1: 5.1 kΩ to GND
-- CC2: 5.1 kΩ to GND
+- CC1：5.1 kΩを介してGNDへ接続
+- CC2：5.1 kΩを介してGNDへ接続
 
-Data:
+データ信号
 
 - D- -> ESP32-S3 GPIO19
 - D+ -> ESP32-S3 GPIO20
-- USBLC6-2SC6 ESD protection
-- 22 Ω series resistor each
-- Optional shunt capacitor footprints: initial NC
+- ESD保護：USBLC6-2SC6
+- 各信号線に22 Ωの直列抵抗
+- GNDへのコンデンサはオプション。フットプリントを用意し、初期は未接続
 
-Power:
+給電経路
 
 ```text
 USB 5V
@@ -278,117 +282,117 @@ USB 5V
   -> VDD_USB
 ```
 
-USB only powers logic. Servo power is never sourced from USB.
+USBから給電するのはロジック回路のみ。サーボ電源はUSBから供給しない。
 
-USB Type-C shell / shieldは **330 Ω ∥ 0.1 µF** でPCB GNDへ接続する。RCはコネクタ近傍へ配置する。
-
----
-
-## 10. Power MUX
-
-TPS2116DRLR、VIN1=VDD_LiPo、VIN2=VDD_USB、MODE=VIN1、PR1=R13 180 kΩ / R14 100 kΩ。VIN1優先、切替公称2.8 V（無瞬断保証なし）。C19/C20各1 µF、VOUT側C15–C18各47 µF MLCC（公称188 µF）。回路図でVOUT pin 2/7は同一ネット。R17 10 mΩ後段をVDDとする。STは旧案でGPIO9候補。作業中の回路図ではR22 10 kΩでVDDへプルアップしGPIO21へ接続している。最終割当は確認待ち。USB単独・同時接続、実効容量、突入電流、AMS1117の実メーカーESR・ドロップアウト・熱を検証する。
+USB Type-Cのシェル・シールドは **330 Ω ∥ 0.1 µF** でPCB GNDへ接続する。RCはコネクタ近傍へ配置する。
 
 ---
 
-## 11. Current monitoring
+## 10. 電源切替
 
-照合した回路図には電源シートに3個、サーボシートに2個、計5個のINA226がある。5個のアドレスと旧3チャネル案との差は [回路図照合](schematic_review.md#tail) を参照。最終割当は確認待ち。
+TPS2116DRLR、VIN1=VDD_LiPo、VIN2=VDD_USB、MODE=VIN1、PR1=R13 180 kΩ / R14 100 kΩ。VIN1優先、切替公称2.8 V（無瞬断保証なし）。C19/C20各1 µF、VOUT側C15–C18各47 µF MLCC（公称188 µF）。回路図でVOUT 2/7番ピンは同一ネット。R17 10 mΩ後段をVDDとする。STは旧案でGPIO9候補。作業中の回路図ではR22 10 kΩでVDDへプルアップしGPIO21へ接続している。最終割当は確認待ち。USB単独・同時接続、実効容量、突入電流、AMS1117の実メーカーESR・ドロップアウト・熱を検証する。
 
-| Channel | IC | Shunt | 作業図のA1/A0 | 7-bit address |
+---
+
+## 11. 電流監視
+
+照合した回路図には電源シートに3個、サーボシートに2個、計5個のINA226がある。5個のアドレスと旧3チャネル案との差は [回路図照合](schematic_review.md#テール) を参照。最終割当は確認待ち。
+
+| 計測対象 | IC | シャント抵抗 | 作業図のA1/A0 | 7ビットアドレス |
 |---|---|---:|---|---|
-| Battery total | U107 | R15 5 mΩ | GND / VDD | 0x41 |
-| Buck output | U106 | R16 10 mΩ | VDD / VDD | 0x45 |
-| Logic after MUX | U108 | R17 10 mΩ | SCL / SCL | 0x4F |
+| バッテリー全体 | U107 | R15 5 mΩ | GND / VDD | 0x41 |
+| 降圧回路の出力 | U106 | R16 10 mΩ | VDD / VDD | 0x45 |
+| 電源切替後のロジック電源 | U108 | R17 10 mΩ | SCL / SCL | 0x4F |
 
 - R15はバッテリー→+BATTの共通経路、IN+をバッテリー側、IN−およびVBUSを負荷側へ修正済み（画像上）。
 - R16/R17は旧50 mΩから10 mΩへ変更。電圧降下を抑制。R17より上流からU108のVSを供給しているため、その自己消費はR17計測外。U106/U107のVSはVDD。
-- U107の0x41は旧3チャネル案のElevatorと同じ値。照合した図の5個のアドレスは互いに異なる。最終割当に合わせてファームウェア定義と台帳を更新する。
+- U107の0x41は旧3チャネル案のエレベーターと同じ値。照合した図の5個のアドレスは互いに異なる。最終割当に合わせてファームウェア定義と台帳を更新する。
 - INA226のシャント入力レンジ±81.92 mV、5 mΩで約16.38 A、10 mΩで約8.19 A。R15の15 A時損失1.125 W。ケルビン配線、定格・熱・共通経路電流・サージを確認。
 - SDA/SCLを共有。プルアップは従来4.7 kΩ案、回路図は各5.1 kΩ。ALERT未使用。各電源には100 nFのデカップリング。
 - 3.3 V電源停止時にバッテリー側入力が残る条件と逆給電を検証する。
 
-### Servo interface schematic progress（2026-11-29）
+### サーボインターフェース回路図の進捗（2026-11-29）
 
 - KiCad作業図で、各サーボの正電源に10 mΩシャントを個別に直列配置。IN+は電源側、IN−はサーボ側。2台のICS_SIGは共通、GNDも共通。
 - U901/U902のVSはVDD（3.3V_LOGICを想定）、10 µF + 100 nFのデカップリングを各ICに配置済み。ALERTはNC。
-- 作業図のJ2 Elevator/J3 Rudderは Pin 1=ICS_SIG、Pin 2=各シャント後段のServoPower、Pin 3=GND。JST XA実ハーネスとの照合は未実施。
-- 回路図のU901 ElevatorはA1/A0=GND/GND（0x40）、U902 RudderはVDD/GND（0x44）。旧割当と図面上の全5台の一覧は [回路図照合](schematic_review.md#tail) を参照。
-- 回路図のVBUS（pin 8）は、シャントと個別のF2/F3を通った後のサーボコネクタ電源ピンに接続している。
+- 作業図のエレベーター用 `J2 Elevator` とラダー用 `J3 Rudder` は、1番ピンがICS_SIG、2番ピンが各シャント後段の `ServoPower`、3番ピンがGND。JST XA実ハーネスとの照合は未実施。
+- 回路図のU901 エレベーターはA1/A0=GND/GND（0x40）、U902 ラダーはVDD/GND（0x44）。旧割当と図面上の全5台の一覧は [回路図照合](schematic_review.md#テール) を参照。
+- 回路図のVBUS（8番ピン）は、シャントと個別のF2/F3を通った後のサーボコネクタ電源ピンに接続している。
 - INA226入力差動フィルタ案：IN+/IN−のセンス線に各10 Ω、IC側のIN+–IN−間に100 nF。VBUSはフィルタ抵抗後のセンス線でなく負荷電源ノードへ接続。精度・過渡応答を実機で確認し採否決定。反映未確認。
 - サーボ用シャントの選定目安：10 mΩ、2 W、±1%以下、TCR ±50 ppm/℃以下、2512金属板系。具体MPN未定。INA226の±81.92 mVレンジに対し約±8.19 A、3.9 A想定で39 mV/約0.152 W。分解能相当は0.25 mA（実測精度とは別）。
 - 2台合計7.8 A（各3.9 A想定）、共通経路10 A程度を検討目安とする。1 oz銅と採用済みハーネス・コネクタの電圧降下と温度を代表負荷で確認する。専用TPは最小限とする。旧案では個別ヒューズなし。回路図にはF2/F3があり、最終実装と定格は確認待ち。
-- 参考：[TI INA226 datasheet](https://www.ti.com/lit/ds/symlink/ina226.pdf)。
+- 参考：[TI INA226 データシート](https://www.ti.com/lit/ds/symlink/ina226.pdf)。
 
 ---
 
-## 12. Reset / Watchdog
+## 12. リセットとウォッチドッグ
 
-Buttons:
+ボタン
 
 - BOOT
 - RESET
 
-External watchdog:
+外部ウォッチドッグ
 
 **TPS3820-33DBVR**
 
-Current plan:
+現在の接続・動作案
 
 - WDI -> GPIO15
-- WDI-GND 1 kΩ footprint present but **DNP**
-- During boot / flashing: WDI remains High-Z
-- After application initialization: GPIO15 becomes output and watchdog kicking starts
+- WDI–GND間の1 kΩ抵抗はフットプリントを用意し、実装しない（DNP）
+- 起動中・書き込み中はWDIをハイインピーダンス（Hi-Z）に保つ
+- アプリケーション初期化後にGPIO15を出力に切り替え、ウォッチドッグの更新を開始する
 
-Watchdog kick condition in firmware is TBD. It must not be a meaningless unconditional heartbeat if steering tasks have failed.
+ファームウェアでウォッチドッグを更新する条件は未定。操舵タスクが停止しているときに無条件で更新し続けないようにする。
 
 ---
 
-## 13. GPIO allocation
+## 13. GPIO割当
 
-Current assignment / candidate:
+現行の割当と候補
 
-| GPIO | Function | Status |
+| GPIO | 機能 | 状態 |
 |---:|---|---|
-| 0 | BOOT | Fixed use |
-| 4 | CAN_TX | Candidate |
-| 5 | CAN_RX | Candidate |
-| 6 | ICS_TX | Candidate |
-| 7 | ICS_RX | Candidate |
-| 8 | ICS_EN | Candidate |
+| 0 | BOOT | 固定 |
+| 4 | CAN_TX | 候補 |
+| 5 | CAN_RX | 候補 |
+| 6 | ICS_TX | 候補 |
+| 7 | ICS_RX | 候補 |
+| 8 | ICS_EN | 候補 |
 | 9 | TPS2116_ST | 旧候補 |
-| 15 | WDI | WOBC-aligned |
-| 16 | I2C_SCL | WOBC-aligned |
-| 17 | I2C_SDA | WOBC-aligned |
-| 19 | USB_D- | Native USB |
-| 20 | USB_D+ | Native USB |
+| 15 | WDI | WOBCと共通 |
+| 16 | I2C_SCL | WOBCと共通 |
+| 17 | I2C_SDA | WOBCと共通 |
+| 19 | USB_D- | 内蔵USB |
+| 20 | USB_D+ | 内蔵USB |
 | 21 | TPS2116_ST | 回路図上の接続。採用確認待ち |
-| 40 | TCAN_STB | 10 kΩ pull-up、起動時Standby |
-| 41 | ERROR LED | WOBC-aligned |
-| 42 | STAT LED | WOBC-aligned |
-| 43 | Debug UART TX reserve | Reserved |
-| 44 | Debug UART RX reserve | Reserved |
+| 40 | TCAN_STB | 10 kΩのプルアップ、起動時スタンバイモード |
+| 41 | ERROR LED | WOBCと共通 |
+| 42 | STAT LED | WOBCと共通 |
+| 43 | デバッグ用UART TX | 予約 |
+| 44 | デバッグ用UART RX | 予約 |
 
-GPIO3 / GPIO45 / GPIO46等のstrap-related pinsは主要機能に使用しない方針。
+GPIO3・GPIO45・GPIO46などのストラップピンは主要機能に使用しない方針。
 
-Final assignmentはschematic freeze前にESP32-S3 strapping / boot / USB / JTAG条件を再確認する。
+GPIO割当の確定に向けて、回路図の凍結前にESP32-S3のストラップ設定、起動、USB、JTAGの条件を再確認する。
 
 ---
 
-## 14. LEDs
+## 14. LED表示
 
-| LED | Color | Drive | Purpose |
+| LED | 色 | 駆動 | 用途 |
 |---|---|---|---|
-| PWR | Green | 3.3V_LOGIC direct | Logic power present |
-| STAT | Green | GPIO42 | Heartbeat / communication activity |
-| ERROR | Red | GPIO41 | Error / failsafe indication |
+| PWR | 緑 | 3.3V_LOGIC直結 | ロジック電源の給電表示 |
+| STAT | 緑 | GPIO42 | 動作中・通信中の表示 |
+| ERROR | 赤 | GPIO41 | 異常・フェイルセーフの表示 |
 
-Blue LEDは使用しない。
+青色LEDは使用しない。
 
-STATはCAN trafficに応じたactivity表示を含めるが、高頻度通信をそのまま駆動せず、人が視認できるblinkへ整形する。
+STATはCAN通信の動作表示にも使う。高頻度の通信でも、人が視認できる周期で点滅させる。
 
 ---
 
-## 15. Dedicated test points
+## 15. 専用テストポイント
 
 専用TPは最小限とする。
 
@@ -403,7 +407,7 @@ STATはCAN trafficに応じたactivity表示を含めるが、高頻度通信を
 - ICS_SIG
 - I2C
 - WDI / RESET
-- INA226 shunt sense
+- INA226のシャント検出線
 
 必要時はコネクタまたは部品ランドから測定する。
 
@@ -413,145 +417,147 @@ STATはCAN trafficに応じたactivity表示を含めるが、高頻度通信を
 
 ## 16. PCB
 
-| Item | Current specification |
+| 項目 | 現行仕様 |
 |---|---|
-| Layer count | 4 layers |
-| Copper weight | 1 oz |
-| Board thickness | 1.2 mm |
-| Mounting holes | M3 ×4, NPTH, GND non-connected |
-| Size target | **60 × 60 mm initial target; expand only if layout requires** |
+| 層数 | 4層 |
+| 銅箔厚 | 1 oz |
+| 基板厚 | 1.2 mm |
+| 取付穴 | M3 ×4、NPTH（非めっき穴）、GND未接続 |
+| 基板寸法 | **初期目標は60 × 60 mm。配置上必要な場合に限り拡張** |
 
-### Layer stack
+### 基板の層構成
 
-| Layer | Purpose |
+| 層 | 用途 |
 |---|---|
-| L1 | Components / Signal |
-| L2 | Solid GND |
-| L3 | Power + Low-speed signal |
-| L4 | Signal + Power |
+| L1 | 部品・信号 |
+| L2 | 連続したGND面 |
+| L3 | 電源・低速信号 |
+| L4 | 信号・電源 |
 
-### Layout priority
+### 基板レイアウトの優先順位
 
-1. Servo high-current path
-2. Buck hot-loop minimization
-3. Continuous GND reference
-4. USB D+/D- routing
-5. CAN pair routing
-6. ESP antenna keepout
-7. ESD close to connectors
-8. Separate switching node from CAN / ICS / USB
-9. Short low-impedance decoupling loops
-10. Repairability / connector accessibility
+1. サーボの大電流経路
+2. 降圧回路のホットループを最小化
+3. 連続したGND基準面を確保
+4. USB D+/D−の配線
+5. CANの差動ペア配線
+6. ESP32のアンテナ周辺に配置禁止領域を確保
+7. ESD保護素子をコネクタの近くに配置
+8. スイッチングノードをCAN・ICS・USBから離す
+9. デカップリングのループを短くして低インピーダンスにする
+10. 修理しやすさとコネクタへのアクセスを確保
 
 ---
 
-## 17. Connectors
+## 17. コネクタ
 
-| Function | Connector |
+| 用途 | コネクタ |
 |---|---|
-| Main 3S input | JST VH 2pin |
-| Rudder | JST XA 3pin |
-| Elevator | JST XA 3pin |
-| CAN | JST XA 4pin（Pin 4 NC） |
-| Programming / debug | USB Type-C |
+| 3S主電源入力 | JST VH 2極 |
+| ラダー | JST XA 3極 |
+| エレベーター | JST XA 3極 |
+| CAN | JST XA 4極（4番ピンはNC） |
+| 書き込み・デバッグ | USB Type-C |
 
-External connectors should generally be placed at board edges. Exact edge assignment is layout-driven.
+外部接続用のコネクタは原則として基板端に置く。どの辺に配置するかはレイアウトに合わせて決める。
 
 ---
 
-## 18. Open hardware items
+## 18. ハードウェアの未決事項
 
-- Servo power copper width / polygon geometry
-- TPS2116 peripheral constants final check
-- ESP32-S3 antenna placement / keepout
-- GPIO final review
-- Optional CAN CMC exact part
-- Main power switch exact part
-- JST VH board-header orientation / exact MPN
-- JST VH actual current / temperature / voltage-drop validation
+- サーボ電源配線の銅箔幅とポリゴン形状
+- TPS2116の周辺回路定数の最終確認
+- ESP32-S3のアンテナ配置と配置禁止領域
+- GPIO割当の最終確認
+- CAN用オプションCMCの具体的な型番
+- 主電源スイッチの具体的な型番
+- JST VHの基板側ヘッダの向きと具体的な型番
+- JST VHの実負荷時の電流・温度・電圧降下の検証
 - ICS変換回路の12.6 V入力条件における耐圧・5V_ICS安定性・SIO電圧・GND電位変動・電源OFF時の逆給電確認
-- KRS-5034HV operation at full 3S 12.6 V under representative load（設計仮定の検証）
-- Watchdog kick condition in firmware
+- 3S LiPo満充電時（12.6 V）のKRS-5034HVの代表負荷試験（設計仮定の検証）
+- ファームウェアでウォッチドッグを更新する条件
 
 ---
 
-## 19. Verification checklist
+<a name="19-verification-checklist"></a>
 
-### Before schematic freeze
+## 19. 検証チェックリスト
 
-- Voltage rating of all parts
-- Absolute maximum ratings
-- Pin assignment / strapping pins
-- USB pins
-- WDI / reset
+### 回路図確定前
+
+- 全部品の電圧定格
+- 絶対最大定格
+- ピン割当とストラップピン
+- USBのピン配置
+- WDIとリセット
 - CAN TX/RX
 - ICS UART/SIO
-- ESP antenna keepout
-- Connector pinout
-- INA226 power-off condition
-- PMOS orientation / body diode
-- TVS polarity / clamp path
+- ESP32のアンテナ周辺の配置禁止領域
+- コネクタのピン配列
+- INA226の電源遮断時の状態
+- PMOSの向きとボディダイオード
+- TVSの極性とクランプ電流の経路
 
-### First power-up
+### 初回通電
 
-1. Servo disconnected
-2. Current-limited supply
+1. サーボを取り外す
+2. 電流制限付き電源を使う
 3. CONTROL_BAT
 4. 3.3V_MAIN
 5. 5V_ICS
-6. USB power
+6. USB給電
 7. TPS2116
-8. ESP boot
+8. ESP32の起動
 9. TPS3820
 10. CAN
-11. ICS interface
-12. One servo
-13. Two servos
+11. ICS変換回路
+12. サーボ1台
+13. サーボ2台
 
-### Before flight
+### 飛行前
 
-- 12.6 V full-charge test（5V_ICS、SIO波形、電源過渡・回生時の電圧上昇、発熱を確認）
-- Two-servo representative high-load test
-- Servo connector / VH temperature and voltage-drop test
-- CAN long-harness test
-- USB + main power simultaneous test
-- Watchdog fault injection
-- Brownout test
-- CAN timeout / failsafe test
-- Thermal test
-- Continuous operation test
-- Moisture protection / coating inspection
+- 満充電時の12.6 V試験（5V_ICS、SIO波形、電源過渡・回生時の電圧上昇、発熱を確認）
+- サーボ2台で想定する高負荷をかける試験
+- サーボ用コネクタとVHコネクタの温度・電圧降下試験
+- 長いハーネスを用いたCAN試験
+- USBと主電源の同時接続試験
+- 故障を模擬したウォッチドッグ試験
+- ブラウンアウト試験
+- CANタイムアウトとフェイルセーフの試験
+- 温度試験
+- 連続動作試験
+- 防湿処理・コーティングの確認
 
 
 ## 20. BBM移行と共有条件（2026-10-12）
 
 2026-11-29に操舵BBM基板を発注しない方針を決定した。購入済みのSSCI-110044 ×3と従来の2ノード試験項目は [試験資料](../tests/README.md) を参照。代替の試験手順は未確定。
-USBでCockpitが起動し、CAN接続・Tailサーボ電源ONの場合にサーボが動く可能性は許容仕様。サーボを給電するのはTailの3S LiPo。
-共通CANのID／payloadとtrim再同期は未凍結。
+USBでコックピットが起動し、CAN接続・テールサーボ電源ONの場合にサーボが動く可能性は許容仕様。サーボを給電するのはテールの3S LiPo。
+共通CANのID／ペイロードとトリム再同期は未凍結。
 
 ---
 
 ## 21. 2026-11-29 — 回路図レビュー進捗
 
-当日の画像レビューを起点とした記録。ソース照合の結果は [回路図照合](schematic_review.md#tail) を参照。ERC、PCBレイアウト、実機試験は未確認。
+当日の画像レビューを起点とした記録。ソース照合の結果は [回路図照合](schematic_review.md#テール) を参照。ERC、PCBレイアウト、実機試験は未確認。
 
 - [x] ICS送受信バッファの接続と電源の作業図確認
 - [x] 最新作業図でTXU0101へ変更しNOTゲートを削除（旧回路は廃止）
 - [x] ENプルダウン、RXプルアップ、TXU0101の両電源100 nF、TXプルアップをKiCad原本で確認（2026-11-30追記）
 - [x] 2軸独立シャントとINA226の基本配線確認
-- [ ] U4をSN74LVC1G97DBVRへ変更し、ピン配線、SOT-23-6、C26、Value/BOMを照合
+- [ ] U4をSN74LVC1G97DBVRへ変更し、ピン配線、SOT-23-6、C26、部品値（Value）とBOMを照合
 - [ ] U4変更後、実ハーネスとサーボ2台でICS_SIG、EN切替、ESP32のRXを確認
 - [ ] R9による逆給電・500 ms SIO HIGH・PWMINH・電源シーケンス確認
 - [ ] 全5台のINA226のアドレスとファームウェア割当を照合
 - [ ] VBUS位置と入力フィルタの採否・反映
-- [ ] コネクタ配列・シャントMPN・Kelvin配線・大電流経路・温度の確認
+- [ ] コネクタ配列・シャントMPN・ケルビン配線・大電流経路・温度の確認
 - [ ] 3.3V/5V/サーボ電源の全投入遮断順序・USB単独・リセット時のSIO、逆給電・意図しない駆動の検証
 - [ ] UART送受信切替タイミング、信号衝突、2台接続試験
 - [ ] ERCと代表負荷試験
 
-専用信号TP追加は当日のレビュー提案。個別保護の反映は [サーボ枝の照合結果](schematic_review.md#tail) を参照。
+専用信号TP追加は当日のレビュー提案。個別保護の反映は [サーボ枝の照合結果](schematic_review.md#テール) を参照。
 
 
 ## 22. 2026-11-29 — 電源シート作業図レビュー（最新）
 
-当日の画像レビューの記録。後日のKiCadソース照合は [回路図照合](schematic_review.md#tail) を参照。R15極性修正、R16/R17 10 mΩ、制御用F1でBuck/LDO共通保護、主PTC削除、TPS2116の入力1 µF×2・出力47 µF×4を確認。未決事項は上記各節。回路図配置案：左上にJ4/R15/U107、左中段にF1、中央上段にBuck/R16/U106、中央中段に5 V LDO、下段左からUSB電源入力・TPS2116・R17/U108・VDDを並べ、電源方向を左→右へ統一。各INA226は対応シャント直下、共通I2Cはラベルで接続。設計凍結・本番安全の承認ではない。
+当日の画像レビューの記録。後日のKiCadソース照合は [回路図照合](schematic_review.md#テール) を参照。R15極性修正、R16/R17 10 mΩ、制御用F1で降圧回路/LDO共通保護、主PTC削除、TPS2116の入力1 µF×2・出力47 µF×4を確認。未決事項は上記各節。回路図配置案：左上にJ4/R15/U107、左中段にF1、中央上段に降圧回路/R16/U106、中央中段に5 V LDO、下段左からUSB電源入力・TPS2116・R17/U108・VDDを並べ、電源方向を左→右へ統一。各INA226は対応シャント直下、共通I2Cはラベルで接続。設計凍結・本番安全の承認ではない。

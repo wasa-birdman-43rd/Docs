@@ -1,6 +1,6 @@
 # 鳥人間 コックピット操舵基板の初期ハードウェア・インターフェース設計
 
-更新日: 2026-10-12  
+更新日: 2026-12-12  
 文書状態: **整合性レビュー反映版（草案 v0.3）**  
 対象: コックピット操舵基板  
 設計段階: 設計案。電源・ESP32コアの作業シートは親回路図への登録前。
@@ -398,6 +398,7 @@ ADC生値
 - PWR LED: 緑、3.3 V_LOGIC直結
 - STAT LED：緑、GPIO42、動作中・CAN通信中の表示
 - ERROR LED：赤、GPIO41、異常表示
+- LEDの共通色規格は[テール仕様書第14節](tail_control_board_spec.md#14-led表示)に従う。緑=通常、青=補助・USB、黄=一時的・過渡的、赤=異常。昼間の視認性を考慮した抵抗値とRESET LEDのバッファ化はTailの回路案を参照し、Cockpitの実回路条件で再評価する。Tail固有の15個構成をそのまま採用することは未決定。
 
 オプション:
 
@@ -461,7 +462,7 @@ ADC生値
 - テールは物理端のため常時実装
 - 計測基板は終端なし
 - 電源OFF状態でCANH-CANL間を測り、約60 Ωを確認
-- CAN用TVS: **ESD2CANFD24DBZRQ1**（TI、SOT-23、24 V双方向2ch）。1番ピン=CANH、2番ピン=CANL、3番ピン=GND。旧PESD2CANFD24V-Tから調達性を理由に変更。[共通CAN仕様](steering_can_interface.md) を参照。
+- CAN用TVS: **ESD2CAN24DBZRQ1**（TI、SOT-23、24 V双方向2ch）を設計基準品とし、ESD2CANFD24DBZRQ1を第一代替候補とする。1番ピン=CANH、2番ピン=CANL、3番ピン=GND。調達・代替条件は[共通CAN仕様](steering_can_interface.md) を参照。
 - CMC: 初期実装なし。必要ならフットプリントを用意して0 Ωバイパス
 - TVSとCMCはコネクタ直近
 
@@ -740,7 +741,7 @@ UI、OLED、CAN状態メッセージの受信が停止しただけではWDIを�
 | USB給電用LDO | AP7361C-33E-13 |
 | 電源切替 | TPS2116 |
 | CAN | TCAN3413DR |
-| CAN TVS | ESD2CANFD24DBZRQ1 |
+| CAN TVS | ESD2CAN24DBZRQ1（基準品、代替条件は共通CAN仕様） |
 | 外部WDT | TPS3820-33DBVR |
 | 電力監視 | INA226 ×2 |
 | 入力シャント抵抗 | 50 mΩ、1%、2512、1 W |

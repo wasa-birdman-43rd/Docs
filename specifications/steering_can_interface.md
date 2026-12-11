@@ -1,6 +1,6 @@
 # 操舵CAN共通仕様
 
-更新日: 2026-11-29  
+更新日: 2026-12-12  
 文書状態: **草案（未凍結）**  
 対象: コックピット操舵基板／テール操舵基板／計測基板
 
@@ -23,7 +23,7 @@
   - 3番ピン: CAN_GND
   - 4番ピン: NC
 - 2026-11-30の採用方針：コックピット・テールは **TCAN3413DR**（SOIC-8）に統一。計測基板も同品を標準候補とする。SN65HVD230は旧作業図の部品として扱う。[回路図照合](schematic_review.md) を参照。
-- TVSは **ESD2CANFD24DBZRQ1** に統一。旧PESD2CANFD24V-TはDigiKeyでの調達難により変更。
+- TVSの設計基準品は **ESD2CAN24DBZRQ1** とする（2026-12-12）。従来のESD2CANFD24DBZRQ1は第一代替候補。発注時に入手性と保護性能を確認し、同一ランドでの代替を可能にする方針。
 - CMCは初期実装なし。必要ならフットプリントを用意して0 Ωバイパス。
 - コックピットとテールはGPIO4=TX、GPIO5=RX、GPIO40=STB。
 - TXD・STBは各10 kΩで3.3 Vへプルアップ。起動時スタンバイモード、TWAI初期化後にSTBをLOWにして通常モードへ移行。
@@ -37,12 +37,25 @@
 | 3番ピン VCC / 5番ピン VIO | 3.3 V、各100 nF＋共通10 µF |
 | 6番ピン CANL / 7番ピン CANH | CANL / CANH |
 | 8番ピン STB | GPIO40、10 kΩのプルアップ |
-| TVS ESD2CANFD24DBZRQ1 | SOT-23（DBZ）、1番ピン=CANH、2番ピン=CANL、3番ピン=GND |
+| TVS ESD2CAN24DBZRQ1 | SOT-23（DBZ）、1番ピン=CANH、2番ピン=CANL、3番ピン=GND |
 | 終端 | コックピット・テール各120 Ω ±1%、計測基板なし |
 
-TVSは双方向2ch、VRWM=24 V、容量の代表値は2.5 pF、AEC-Q101。コネクタ直近に配置し、GNDへの経路を短くする。TCAN3413のバス端子耐圧±58 Vとの組合せは、実際の過渡電流・配線寄生・最大クランプ条件を含めて検証する。旧部品との差し替え時はシンボルとパッド番号を確認する。
+TVSは双方向2ch、VRWM=24 V、基準品の容量代表値3 pF、AEC-Q101。コネクタ直近に配置し、GNDへの経路を短くする。TCAN3413のバス端子耐圧±58 Vとの組合せは、実際の過渡電流・配線寄生・最大クランプ条件を含めて検証する。旧部品との差し替え時はシンボルとパッド番号を確認する。
 
-参考：[TCAN3413](https://www.ti.com/product/TCAN3413) ／ [ESD2CANFD24-Q1](https://www.ti.com/product/ESD2CANFD24-Q1) ／ [TVSデータシート（HTML）](https://www.ti.com/document-viewer/ESD2CANFD24-Q1/datasheet)。
+#### TVSの共通ランドと調達方針（2026-12-12）
+
+| 位置づけ | MPN | IEC接触ESD耐量 | 8/20 µsサージ耐量 | 容量typ. |
+|---|---|---:|---:|---:|
+| 基準品 | ESD2CAN24DBZRQ1 | ±30 kV | 5.7 A | 3 pF |
+| 第一代替候補 | ESD2CANFD24DBZRQ1 | ±25 kV | 3.5 A | 2.5 pF |
+| 第二代替候補 | ESD2CANXL24DBZRQ1 | ±20 kV | 2.5 A（従前調査値、要再照合） | 約1.7 pF（要再照合） |
+| 他社代替候補 | PESD2CANFD24V-TR | 要再照合 | 要再照合 | 要再照合 |
+
+500 kbpsでは容量差よりサージ耐量を優先する。TIのDBZ（SOT-23-3）を基準に、KiCad標準 `Package_TO_SOT_SMD:SOT-23`、1=CANH、2=CANL、3=GNDとする。代替時はメーカーのパッケージ図・推奨ランド・内部回路・クランプ電圧の試験条件を照合し、保護性能を再評価する。単にSOT-23であれば互換という意味ではない。PESD1CAN,215はクランプ特性の懸念から価格のみで代替しない。
+
+基準品のLCSC品番候補 C5736151、第一代替品 C20345392 は過去の調査値であり、発注時にMPNと照合する。DigiKeyの現時点の在庫は確認できていない。LCSCとJLCPCBの部品登録・実装在庫は区別し、購入先・在庫・価格は発注時に再確認する。最新在庫や購入可能性を保証しない。
+
+参考：[TCAN3413](https://www.ti.com/product/TCAN3413) ／ [ESD2CAN24-Q1](https://www.ti.com/product/ESD2CAN24-Q1) ／ [ESD2CANFD24-Q1](https://www.ti.com/product/ESD2CANFD24-Q1) ／ [ESD2CANXL24-Q1](https://www.ti.com/product/ESD2CANXL24-Q1)。
 
 ## 3. 確定済みの機能条件
 

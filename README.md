@@ -11,6 +11,7 @@
 | テールのサーボ、ICS、電源、電流計測 | [テール操舵基板の設計仕様](specifications/tail_control_board_spec.md) |
 | どこまで回路図に反映済みか | [コックピット・テールの回路図照合](specifications/schematic_review.md) |
 | CANの配線、通信仕様、未決定のID | [操舵CAN共通仕様](specifications/steering_can_interface.md) ／ [CAN ID台帳](interface/can_id_list.md) |
+| 標準使用部品・型番・LCSC品番・調達先 | [43代鳥人間 電装標準使用部品表](https://docs.google.com/spreadsheets/d/1PDnIVh5GBuDvMYLkREUNBIih_oc7Fb2CPZKs0JUhPpE/edit)（Googleスプレッドシート） |
 | なぜその構成を選んだか | [設計判断ログ](decisions/electrical_design_decisions.md) |
 | 試験項目・過去のBBM計画 | [試験資料の目次](tests/README.md) |
 | KiCadプロジェクトを開きたい | [Hardの基板一覧](https://github.com/wasa-birdman-43rd/Hard#readme) |
@@ -21,6 +22,10 @@
 - **コックピット** は設計案と、電源・ESP32コアの作業シートがあります。親回路図への階層接続はこれからです。
 - **共通CAN** は配線と機能条件を定義済みです。ID・ペイロード・トリム再同期は未凍結です。
 - **試験** は操舵BBM基板を発注しない方針です。代替手順は未確定で、既存の試験項目と購入済みモジュールは引き続き参照できます。
+
+## 標準使用部品表
+
+[43代鳥人間 電装標準使用部品表](https://docs.google.com/spreadsheets/d/1PDnIVh5GBuDvMYLkREUNBIih_oc7Fb2CPZKs0JUhPpE/edit) は、各基板で共通使用する部品の選定・調達に用いる。初版は [Tail回路図 d1cd531](https://github.com/wasa-birdman-43rd/Hard/commit/d1cd531a65ed29c2f43fb5392a2d8a87b8dd4bbf) に基づく51種類（2026-12-15）。標準候補と用途依存部品を区別し、採用前に定格・ランド・在庫・PCBA料金区分を確認する。部品表の登録は設計凍結や実機検証の完了を意味しない。
 
 ## 資料を更新するとき
 

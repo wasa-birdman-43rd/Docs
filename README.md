@@ -25,7 +25,7 @@
 
 ## 標準使用部品表
 
-[43代鳥人間 電装標準使用部品表](https://docs.google.com/spreadsheets/d/1PDnIVh5GBuDvMYLkREUNBIih_oc7Fb2CPZKs0JUhPpE/edit) は、各基板で共通使用する部品の選定・調達に用いる。初版は [Tail回路図 d1cd531](https://github.com/wasa-birdman-43rd/Hard/commit/d1cd531a65ed29c2f43fb5392a2d8a87b8dd4bbf) に基づく51種類（2026-12-15）。標準候補と用途依存部品を区別し、採用前に定格・ランド・在庫・PCBA料金区分を確認する。部品表の登録は設計凍結や実機検証の完了を意味しない。
+[43代鳥人間 電装標準使用部品表](https://docs.google.com/spreadsheets/d/1PDnIVh5GBuDvMYLkREUNBIih_oc7Fb2CPZKs0JUhPpE/edit) は、各基板で共通使用する部品の選定・調達に用いる。初版は [Tail回路図 d1cd531](https://github.com/wasa-birdman-43rd/Hard/commit/d1cd531a65ed29c2f43fb5392a2d8a87b8dd4bbf) に基づく51種類（2026-12-15）。2026-12-16にTail制御電源のFB501評価用として高電流0 Ωとフェライトビーズ3候補を追加（計55種類）。FB501は回路図未反映の追加案で、4候補は同一位置の択一実装。初期実装案の0 Ωのみ数量1、交換候補は数量0とする。標準候補と用途依存部品を区別し、採用前に定格・ランド・在庫・PCBA料金区分を確認する。部品表の登録は設計凍結や実機検証の完了を意味しない。
 
 ## 資料を更新するとき
 

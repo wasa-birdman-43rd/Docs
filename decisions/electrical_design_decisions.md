@@ -6,6 +6,8 @@
 
 ## 主な判断へのリンク
 
+- [基板厚・CANコネクタ形状・Cockpit構成の決定（2026-12-17）](#2026-12-17--基板厚canコネクタ形状cockpit構成の決定)
+
 - [Tail制御電源のフェライトビーズ評価案（2026-12-16）](#2026-12-16--tail制御電源のフェライトビーズ評価案)
 
 - [LEDの昼夜視認性・バッファ・CAN TVSの更新（2026-12-12）](#2026-12-12--ledの昼夜視認性バッファcan-tvsの更新)
@@ -558,3 +560,27 @@ TCAN3413のTXDのドミナントタイムアウト、広いコモンモード動
 [テール基板のPCB](https://github.com/wasa-birdman-43rd/Hard/blob/feature/Tail/Tail/Tail.kicad_pcb)でJ101の1番がCANL、2番がCANHであることを確認。旧仕様は1番がCANH、2番がCANL。3番GND、4番NCは変更なし。
 
 [共通仕様](../specifications/steering_can_interface.md)に従い、コックピットと計測基板も同じ配列で設計する。旧基板や既存ハーネスを使う場合は、通電前に両端の信号名を照合し、CANH同士、CANL同士の導通を確認する。
+
+---
+
+## 2026-12-17 — 基板厚・CANコネクタ形状・Cockpit構成の決定
+
+本人決定。Tailの回路図・PCB（[Hard `feature/Tail` 59cfcb4](https://github.com/wasa-birdman-43rd/Hard/tree/59cfcb4f35caf52019e802b4fc9dfea30e7f48dc)）を照合した結果を受けて決めた。
+
+### 両基板に共通
+
+- **基板厚は1.6 mm**とする（Tail・Cockpitとも）。2026-09-30の1.2 mm決定を置き換える。TailのPCB作業図は既に1.6 mm（4層、外層・内層とも1 oz、コア1.24 mm）。
+- **CANコネクタは横型（サイドエントリ）JST S04B-XASK-1**とする（Tail・Cockpitとも）。TailのPCB作業図のJ101は横型フットプリントで、[手実装品リスト](https://github.com/wasa-birdman-43rd/Hard/blob/59cfcb4f35caf52019e802b4fc9dfea30e7f48dc/Tail/review/2026-12-15/manual_purchase.csv)の縦型B04B-XASK-1の記載とは異なる。購入時は横型のS04B-XASK-1(LF)(SN)を選ぶ。ピン配列（1=CANL、2=CANH、3=GND、4=NC）は変更なし。
+- **INA226のフットプリント**：KiCad 10の標準ライブラリには `Package_SO:VSSOP-10_3x3mm_P0.5mm` が無く、後継は `Package_SO:TSSOP-10_3x3mm_P0.5mm`。両者のパッド寸法は同じ（1.45 × 0.3 mm）で、パッド中心が片側0.05 mm内側に寄るだけ。TailはPCBに埋め込まれた旧フットプリントのまま発注してよい（変更不要）。CockpitはKiCad 10標準の `TSSOP-10_3x3mm_P0.5mm` を使う。
+
+### Cockpit
+
+- **INA226は3個**とし、Tailの電源シートと同じ構成（電池入力・降圧出力・電源切替後ロジック）、同じI2Cアドレス（0x41・0x45・0x4F）にする。2026-10-05の「2個」決定を置き換える。電源ブロックの回路・PCB配置・ファームウェアをTailと共通化するため。
+- **計測基板用のCANコネクタを1個追加**し、Tail行きと基板上で並列接続する（XA 4極横型×2）。計測基板までのケーブルがそのままスタブ（目標0.3 m以下）になり、抜けば即時に切り離せる。
+- **I2C表示器（OLED）用コネクタは設けない**。表示はLEDのみとする。
+- **外形・取付穴はTailと同じ**とする。本体60 × 60 mm（角R3.5）、M3 NPTH×4を四隅から3.5 mm（53 mm角ピッチ）、GND非接続。コネクタ用の張り出しはTailと同様に必要な位置へ設ける。部品が収まらない場合に限り拡張する。
+
+### 状態
+
+文書上の決定。CockpitのKiCad回路図・PCBへの反映、TailのBOM・購入リストの修正は未実施。
+

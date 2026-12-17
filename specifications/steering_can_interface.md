@@ -18,6 +18,7 @@
 - 計測基板はコックピット付近から目標0.3 m以下の短いスタブ、終端なし
 - CANH / CANLはAWG24ツイストペア、GNDを併走
 - コネクタはJST XA 4極。3極コネクタとの誤挿入防止はハウジングの極数差による
+  - 基板側ヘッダはTail・Cockpitとも横型（サイドエントリ）**S04B-XASK-1**（2026-12-17決定）。KiCadフットプリントは `Connector_JST:JST_XA_S04B-XASK-1_1x04_P2.50mm_Horizontal`
   - 1番ピン: CANL
   - 2番ピン: CANH
   - 3番ピン: CAN_GND

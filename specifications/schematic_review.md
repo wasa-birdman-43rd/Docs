@@ -42,20 +42,23 @@
 
 ## コックピット
 
-親回路図には階層シートがまだ登録されていない。`ESP32Core.kicad_sch` と `Power.kicad_sch` は個別の作業シートで、現段階ではコックピットの設計案と異なる値・部品が残っている。
+2026-12-17に [設計仕様v1.1](cockpit_control_board_spec.md) を確定した。KiCadの回路図・PCBは、Tail `59cfcb4` の回路図を複製し、仕様の [§4の差分表](cockpit_control_board_spec.md#4-回路図シート構成とtailとの差分) に従って作成する。
 
-| 項目 | コックピット設計案 | 作業シート `32679ef` |
+Hardの `Cockpit/` にある既存の作業シート（`32679ef` 時点の `ESP32Core.kicad_sch`・`Power.kicad_sch`）は旧Tailのコピー（3S表記、SN65HVD230、ICS用5 V LDOなど）で、v1.1とは合わないため使わない。親回路図への階層シートの登録もまだ無い。
+
+| 項目 | 設計仕様v1.1 | 既存の作業シート `32679ef` |
 | --- | --- | --- |
-| 入力電源・降圧回路 | 2S LiPo、AP63200系 | `Power` のJ4は3S LiPo表記、U6はLMR51420YDDCR |
-| USB給電用LDO | AP7361C-33を優先 | `ESP32Core` のU101はAMS1117-3.3 |
-| CANトランシーバ | TCAN3413DR、GPIO40でSTB制御、TVS ESD2CANFD24DBZRQ1 | `ESP32Core` のU2はSN65HVD230、RsはGND |
-| 電流計測 | 入力側と3.3 V負荷側の2点 | `Power` にINA226が3個。ICS向け5 V LDOも残っている |
-| ジョイスティック・トリム | 2軸入力、エレベータートリムUP/DOWN | 対応するシート／接続を親回路図で確認できない |
+| 入力電源・保護 | 2S LiPo、PTC → PMOS DMP3056L → SMBJ14A → 10 mΩ | `Power` のJ4は3S表記、逆接保護なし |
+| 降圧・USB LDO | LMR51420YDDCR、AMS1117-3.3＋100 µF電解 | LMR51420YDDCR、AMS1117-3.3（電解なし） |
+| CANトランシーバ | TCAN3413DR、STB=GPIO7、J101・J102の2個 | SN65HVD230、RsはGND |
+| 電流計測 | INA226×3（0x41・0x45・0x4F、すべて10 mΩ） | INA226×3、ICS向け5 V LDOが残る |
+| ジョイスティック・トリム | Inputsシート（外付けADC ADS7038をSPIで接続、RTN監視、自己診断分圧、トリム） | シートなし |
+| 診断記録 | Storageシート（microSD、SDMMC 1ビット、電流制限付き電源スイッチ） | なし |
 
-基板固有の入力電圧、CAN IC、USB LDO、電流計測点の扱いを親回路図に統合する際に確認する。
+回路図を作成したら、対象コミットを記して本節を更新する。
 
 **照合先**  
-[設計案](cockpit_control_board_spec.md) ／ [親回路図](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Cockpit/Cockpit.kicad_sch) ／ [ESP32コア](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Cockpit/ESP32Core.kicad_sch) ／ [電源](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Cockpit/Power.kicad_sch)
+[設計仕様](cockpit_control_board_spec.md) ／ [旧作業シートの親回路図](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Cockpit/Cockpit.kicad_sch) ／ [Tail回路図 `59cfcb4`](https://github.com/wasa-birdman-43rd/Hard/tree/59cfcb4f35caf52019e802b4fc9dfea30e7f48dc/Tail)
 
 ## 次回の照合
 

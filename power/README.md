@@ -10,7 +10,7 @@
 
 ## 各基板の電源資料
 
-- [コックピットの主電源案](../specifications/cockpit_control_board_spec.md#5-主電源)
+- [コックピットの主電源案](../specifications/cockpit_control_board_spec.md#6-電源)
 - [テールの主電源と制御用分岐](../specifications/tail_control_board_spec.md#5-主電源)
 - [作業中の電源回路と設計案の照合](../specifications/schematic_review.md)
 

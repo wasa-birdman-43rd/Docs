@@ -42,7 +42,7 @@
 
 ## コックピット
 
-2026-12-17に [設計仕様v1.1](cockpit_control_board_spec.md) を確定した。KiCadの回路図・PCBは、Tail `59cfcb4` の回路図を複製し、仕様の [§4の差分表](cockpit_control_board_spec.md#4-回路図シート構成とtailとの差分) に従って作成する。
+2026-12-18に [設計仕様v1.1](cockpit_control_board_spec.md) を確定した。KiCadの回路図・PCBは、Tail `59cfcb4` の回路図を複製し、仕様の [§4の差分表](cockpit_control_board_spec.md#4-回路図シート構成とtailとの差分) に従って作成する。
 
 Hardの `Cockpit/` にある既存の作業シート（`32679ef` 時点の `ESP32Core.kicad_sch`・`Power.kicad_sch`）は旧Tailのコピー（3S表記、SN65HVD230、ICS用5 V LDOなど）で、v1.1とは合わないため使わない。親回路図への階層シートの登録もまだ無い。
 

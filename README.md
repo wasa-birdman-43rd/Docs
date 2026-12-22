@@ -12,6 +12,7 @@
 | どこまで回路図に反映済みか | [コックピット・テールの回路図照合](specifications/schematic_review.md) |
 | CANの配線、通信仕様、未決定のID | [操舵CAN共通仕様](specifications/steering_can_interface.md) ／ [CAN ID台帳](interface/can_id_list.md) |
 | 標準使用部品・型番・LCSC品番・調達先 | [43代鳥人間 電装標準使用部品表](https://docs.google.com/spreadsheets/d/1PDnIVh5GBuDvMYLkREUNBIih_oc7Fb2CPZKs0JUhPpE/edit)（Googleスプレッドシート） |
+| 予算案の作成、購入前の残額確認、立替精算 | [電装班の予算の立て方・使い方](budget/README.md) |
 | なぜその構成を選んだか | [設計判断ログ](decisions/electrical_design_decisions.md) |
 | 試験項目・過去のBBM計画 | [試験資料の目次](tests/README.md) |
 | KiCadプロジェクトを開きたい | [Hardの基板一覧](https://github.com/wasa-birdman-43rd/Hard#readme) |

@@ -49,7 +49,7 @@ summary: 2本のジョイスティックを読み、操舵指令をCANでTailへ
 - 本書と他の文書が食い違う場合
   - 回路・部品は本書が優先する。
   - CANの物理層とメッセージは [操舵CAN共通仕様](steering_can_interface.md) が優先する。
-- Tailの実回路は、Docsの [テール仕様](tail_control_board_spec.md) と一部異なる（GPIO、WDT、USB部品など）。本書の「Tailと同一」は、Hard `59cfcb4` のネットリストを指す。
+- 本書の「Tailと同一」は、Hard `59cfcb4` のネットリストを指す。[テール仕様](tail_control_board_spec.md) は、2026-12-23に実回路（`3488f5b`。ネットは `59cfcb4` と同じ）へ合わせた。
 
 ## 2. システム構成
 

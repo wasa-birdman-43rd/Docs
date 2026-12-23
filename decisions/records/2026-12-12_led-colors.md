@@ -7,7 +7,7 @@ date: 2026-12-12
 updated: 2026-12-23
 status: 採用
 targets: [cockpit, tail, measurement]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-10-02_tail-led]
 superseded_by: []
 summary: 緑は正常、青は補助電源とUSB、黄は過渡、赤は異常とし、飛行中の正常時は緑だけを目指す

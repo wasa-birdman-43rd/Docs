@@ -7,7 +7,7 @@ date: 2026-10-03
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
 summary: 3S入力はJST VH 2極、外形は60 × 60 mmを初期目標とし、足りなければ広げる

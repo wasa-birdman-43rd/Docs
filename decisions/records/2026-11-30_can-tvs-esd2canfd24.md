@@ -7,7 +7,7 @@ date: 2026-11-30
 updated: 2026-12-23
 status: 置換済み
 targets: [cockpit, tail, measurement]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-10-02_tail-can-connector-tvs]
 superseded_by: [2026-12-12_can-tvs-esd2can24]
 summary: CAN用TVSをESD2CANFD24DBZRQ1とした。2026-12-12に基準品をESD2CAN24DBZRQ1へ変更

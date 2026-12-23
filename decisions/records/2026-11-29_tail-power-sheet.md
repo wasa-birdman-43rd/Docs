@@ -7,7 +7,7 @@ date: 2026-11-29
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-10-02_tail-control-power]
 superseded_by: []
 summary: 3.3 V降圧、ICS用5 V、USB用LDO、制御枝のPTC、INA226の構成を、調達性を優先して変更した

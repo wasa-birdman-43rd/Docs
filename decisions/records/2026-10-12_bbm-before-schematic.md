@@ -7,7 +7,7 @@ date: 2026-10-12
 updated: 2026-12-23
 status: 置換済み
 targets: [system]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: [2026-11-29_bbm-not-ordered]
 summary: 回路図の確定前にBBM試験を行うとした。2026-11-29にBBM基板を発注しないと決めた

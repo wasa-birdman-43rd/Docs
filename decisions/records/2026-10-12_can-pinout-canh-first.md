@@ -7,7 +7,7 @@ date: 2026-10-12
 updated: 2026-12-23
 status: 置換済み
 targets: [cockpit, tail, measurement]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: [2026-12-17_can-pinout-canl-first]
 summary: CANコネクタの1番をCANH、2番をCANLとした。2026-12-17に入れ替え

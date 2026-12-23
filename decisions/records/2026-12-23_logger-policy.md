@@ -28,7 +28,7 @@ summary: Tailは記録を基板内に残さずCANで約50 Hz送り、容量が�
 
 ## 背景
 
-Cockpitの診断記録は作り方の規則が [Cockpit仕様 §15.6](../../specifications/cockpit_control_board_spec.md#156-診断記録microsd未凍結) にあるが、容量切れ、整備中の記録、`session_id`、PSRAMの使用、残容量の確認が未決定だった。Tailは「記録/送信」とだけ書かれ、どこに残すかが決まっていなかった。[loggerの要件](../../specifications/logger_requirements.md) をまとめるにあたって決めた。
+Cockpitの診断記録は作り方の規則が [Cockpit仕様 §12.6](../../specifications/cockpit_control_board_spec.md#126-診断記録microsd) にあるが、容量切れ、整備中の記録、`session_id`、PSRAMの使用、残容量の確認が未決定だった。Tailは「記録/送信」とだけ書かれ、どこに残すかが決まっていなかった。[loggerの要件](../../specifications/logger_requirements.md) をまとめるにあたって決めた。
 
 ## 選択肢
 
@@ -52,8 +52,8 @@ Cockpitの診断記録は作り方の規則が [Cockpit仕様 §15.6](../../spec
 
 | 理由 | 根拠の種類 | 根拠 |
 | --- | --- | --- |
-| 着水後はすぐに電池を外すので、PSRAMの履歴は飛行後に読み出せない | 方針 | [Cockpit仕様 §16.3](../../specifications/cockpit_control_board_spec.md#163-運用上の注意) |
-| 8 GBでも約45〜85時間分あり、カードは毎日吸い出すので、必要な記録が上書きされることはまずない | 計算 | [Cockpit仕様 §15.6](../../specifications/cockpit_control_board_spec.md#156-診断記録microsd未凍結)（約26〜50 kB/s） |
+| 着水後はすぐに電池を外すので、PSRAMの履歴は飛行後に読み出せない | 方針 | [Cockpit仕様 §14.1](../../specifications/cockpit_control_board_spec.md#141-運用上の注意) |
+| 8 GBでも約45〜85時間分あり、カードは毎日吸い出すので、必要な記録が上書きされることはまずない | 計算 | [Cockpit仕様 §12.6](../../specifications/cockpit_control_board_spec.md#126-診断記録microsd)（約26〜50 kB/s） |
 | 満杯でも記録が止まらないので、残容量は飛行の可否に関わらない | 方針 | DEC-02 |
 | 内部RAMの128〜256 KBで約2.6〜10秒分をためられ、SDの書込み待ち（最大250 ms級）を吸収できる | 計算 | 128 KB ÷ 50 kB/s ≒ 2.6 s、256 KB ÷ 26 kB/s ≒ 10 s |
 | 地上試験で記録の不具合を見つけたい | 方針 | [loggerの要件](../../specifications/logger_requirements.md) |
@@ -64,8 +64,8 @@ Cockpitの診断記録は作り方の規則が [Cockpit仕様 §15.6](../../spec
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | loggerの要件 | 3台共通の要件として新しく作る | 反映済み |
-| Cockpit仕様 §13.6、§13.7、§15.6、§16.1、§16.3、§18.6、§19.3 | 上書き、`session_id`、整備中の記録、PSRAMを使わないことを反映し、容量切れで止まる記述と残容量の確認を外す | 反映済み |
-| Tail仕様 §1、§4 | 記録を基板内に残さず、CANで送ると明記する | 反映済み |
+| Cockpit仕様 §7.9、§7.10、§12.6、§13.1、§14.1、§16.6、§17 | 上書き、`session_id`、整備中の記録、PSRAMを使わないことを反映し、容量切れで止まる記述と残容量の確認を外す | 反映済み |
+| Tail仕様 §1、§7.1 | 記録を基板内に残さず、CANで送ると明記する | 反映済み |
 | 操舵CAN共通仕様 §3、§5、CAN ID台帳 | Tailの状態の周期と、`session_id` を載せることを加える | 反映済み |
 | Src | 記録、Tailの状態送信、`session_id` の実装 | 未反映 |
 | Srcのsdkconfig | PSRAMは有効にしていないので、変えない | 不要 |

@@ -12,7 +12,7 @@
 
 3台で共通に守る「何を満たせばよいか」をまとめる。処理の流れや実装の方法は書かない。
 
-- Cockpitの診断記録の作り方は [Cockpit仕様 §15.6](cockpit_control_board_spec.md#156-診断記録microsd未凍結)、CANの通信は [操舵CAN共通仕様](steering_can_interface.md) を参照。
+- Cockpitの診断記録の作り方は [Cockpit仕様 §12.6](cockpit_control_board_spec.md#126-診断記録microsd)、CANの通信は [操舵CAN共通仕様](steering_can_interface.md) を参照。
 - 決定の理由は [loggerの記録方針を決定](../decisions/records/2026-12-23_logger-policy.md) を参照。
 
 ## 2. 目的
@@ -38,7 +38,7 @@
 | 計測基板 | 機体の主記録。CANに流れた指令と状態も記録する | 容量が足りなくなったら、古いデータから上書きする |
 | 共通 | 記録の対応づけ | Cockpitが `session_id`（起動ごとに変わる番号）を時刻同期に載せる |
 
-「飛行時は記録無効」を設定しているときは、整備中でも記録しない（[Cockpit仕様 §15.6](cockpit_control_board_spec.md#156-診断記録microsd未凍結) の規則10）。
+「飛行時は記録無効」を設定しているときは、整備中でも記録しない（[Cockpit仕様 §12.6](cockpit_control_board_spec.md#126-診断記録microsd) の規則10）。
 
 ## 4. 要件
 
@@ -46,7 +46,7 @@
 
 | ID | 要件 | 状態 | 確かめ方（案） |
 | --- | --- | --- | --- |
-| REQ-01 | 記録が故障しても遅れても、操舵に影響しない | 決定済みの方針 | 記録あり・なしで操舵の周期を比べ、記録側の故障を注入する（[Cockpit仕様 §18.6](cockpit_control_board_spec.md#186-microsd飛行でカードを挿すかの判定)） |
+| REQ-01 | 記録が故障しても遅れても、操舵に影響しない | 決定済みの方針 | 記録あり・なしで操舵の周期を比べ、記録側の故障を注入する（[Cockpit仕様 §16.6](cockpit_control_board_spec.md#166-microsd飛行でカードを挿すかの判定)） |
 | REQ-02 | データが欠けたら、欠けたことと件数が分かる | 案 | 書込みを意図的に遅らせ、連番の抜けと欠落数が一致するか見る |
 | REQ-03 | 電源断で失うのは、最後の0.5秒以内 | 案 | 記録中の電源断を100回以上行う |
 | REQ-04 | 3台の記録を、±10 ms以内のずれで重ねられる（操舵指令の周期20 msの半分） | 案 | 同じ指令の連番が、各記録で何msに現れるかを比べる |
@@ -60,7 +60,7 @@
 ## 5. 残らないもの
 
 - CANが切れている間のTailの実位置と電流。切れていた時間は、Cockpitの記録と、Tailの状態が途切れた時間から推定する。
-- Tailが受信欠落数、タイムアウト回数、最大の途絶時間をRAMに数えておき、CANの復帰後に送るかは未定（[Cockpit仕様 §13.7](cockpit_control_board_spec.md#137-診断の強化未凍結) で推奨）。
+- Tailが受信欠落数、タイムアウト回数、最大の途絶時間をRAMに数えておき、CANの復帰後に送るかは未定（[Cockpit仕様 §7.10](cockpit_control_board_spec.md#710-診断の強化) で推奨）。
 
 ## 6. 未決定のこと
 

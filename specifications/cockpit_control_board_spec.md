@@ -1075,7 +1075,7 @@ CAN診断は、microSDの有無にかかわらず強化する。計測基板がC
 
 ## 15.1 開発環境
 
-- PlatformIOとESP-IDF v5.5.3（`espressif32@6.13.0`）を使う（[2026-12-23決定](../decisions/electrical_design_decisions.md#2026-12-23--ファームウェアの開発環境をesp-idfに決定)）。Tailと共通。コードは [Src](https://github.com/wasa-birdman-43rd/Src) で管理する。ESP-IDFとするのは、sdkconfigで、coredumpをフラッシュへ書かない設定、ログレベル、FatFsのバッファ配置などを設定するため（§15.6）。Arduino-ESP32のプリコンパイル版のままでは、これらを設定できない。CONFIG_FREERTOS_HZ＝1000も設定する（§9.7のSPIのタイムアウトのため）。
+- PlatformIOとESP-IDF v5.5.3（`espressif32@6.13.0`）を使う（[2026-12-23決定](../decisions/records/2026-12-23_firmware-esp-idf.md)）。Tailと共通。コードは [Src](https://github.com/wasa-birdman-43rd/Src) で管理する。ESP-IDFとするのは、sdkconfigで、coredumpをフラッシュへ書かない設定、ログレベル、FatFsのバッファ配置などを設定するため（§15.6）。Arduino-ESP32のプリコンパイル版のままでは、これらを設定できない。CONFIG_FREERTOS_HZ＝1000も設定する（§9.7のSPIのタイムアウトのため）。
 - CANはESP32-S3内蔵TWAI（Classic CAN）。
 - 本番ではWi-Fi／Bluetoothを停止する。ESP32-S3の内蔵ADCは使わない（ジョイスティックは外付けADC。§9）。
 - RTCクロック源は内蔵RCとする。外部32 kHz水晶は使わない（GPIO15＝WDI、GPIO16＝SCLが水晶端子と兼用のため）。

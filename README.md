@@ -13,8 +13,9 @@
 | CANの配線、通信仕様、未決定のID | [操舵CAN共通仕様](specifications/steering_can_interface.md) ／ [CAN ID台帳](interface/can_id_list.md) |
 | 標準使用部品・型番・LCSC品番・調達先 | [43代鳥人間 電装標準使用部品表](https://docs.google.com/spreadsheets/d/1PDnIVh5GBuDvMYLkREUNBIih_oc7Fb2CPZKs0JUhPpE/edit)（Googleスプレッドシート） |
 | 予算案の作成、購入前の残額確認、立替精算 | [電装班の予算の立て方・使い方](budget/README.md) |
-| なぜその構成を選んだか | [設計判断ログ](decisions/electrical_design_decisions.md) |
+| なぜその構成を選んだか | [設計判断ログ](decisions/electrical_design_decisions.md)（2026-12-23より前） ／ `decisions/records/`（以降） |
 | 試験項目・過去のBBM計画 | [試験資料の目次](tests/README.md) |
+| 試験記録、不具合、設計判断、基板仕様の書き方 | [文書テンプレート](templates/README.md) |
 | KiCadプロジェクトを開きたい | [Hardの基板一覧](https://github.com/wasa-birdman-43rd/Hard#readme) |
 | ファームウェアのコード、ビルド方法 | [Src](https://github.com/wasa-birdman-43rd/Src#readme)（非公開。organizationのメンバー向け） |
 
@@ -31,4 +32,6 @@
 
 ## 資料を更新するとき
 
-採用方針や作業案は各基板の仕様書、判断理由は設計判断ログ、実際に描かれた回路はHardのKiCadデータで確認します。回路図との照合を更新するときは、[回路図照合](specifications/schematic_review.md) に対象コミットと確認範囲を記録します。実測結果を記録するときは、基板版・ファームウェア版・試験条件も残します。
+試験記録、不具合、設計判断、新しい基板の仕様は、[文書テンプレート](templates/README.md) から作ります。資料全体の決まりは [AGENTS.md](AGENTS.md) にあります。
+
+採用方針や作業案は各基板の仕様書、判断理由は設計判断の記録、実際に描かれた回路はHardのKiCadデータで確認します。回路図との照合を更新するときは、[回路図照合](specifications/schematic_review.md) に対象コミットと確認範囲を記録します。実測結果を記録するときは、基板版・ファームウェア版・試験条件も残します。

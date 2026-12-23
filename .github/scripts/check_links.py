@@ -61,7 +61,7 @@ def anchors(path):
 
 def main():
     listed = subprocess.run(
-        ["git", "ls-files", "-z", "*.md"], cwd=ROOT, check=True, capture_output=True, text=True
+        ["git", "ls-files", "-z", "*.md"], cwd=ROOT, check=True, capture_output=True, encoding="utf-8"
     ).stdout
     files = [ROOT / name for name in listed.split("\0") if name]
     cache, errors, checked = {}, [], 0

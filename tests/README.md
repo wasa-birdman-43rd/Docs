@@ -10,10 +10,6 @@
 | CAN長配線、計測基板断・短絡、タイムアウト | [操舵CANの結合試験項目](../specifications/steering_can_interface.md#6-結合試験で確認する故障) |
 | 購入済みモジュールの配線・終端、従来の段階試験 | [操舵BBM試験計画（履歴）](steering_bbm_test_plan.md) |
 
-## 試験記録に残す項目
+## 試験記録
 
-- 目的と合否基準
-- 使用機材、配線、基板の版・回路図コミット、ファームウェアの版
-- 試験条件と手順
-- 結果、波形・ログの保存先、合否
-- 不具合、再現条件、未試験の範囲
+試験記録は [テンプレート](../templates/test-record.md) から作り、`tests/records/` に置く。合否基準は試験の前に書く。期待と違う動作は `defects/` に [不具合記録](../templates/defect.md) を作る。書き方は [文書テンプレート](../templates/README.md) を参照。

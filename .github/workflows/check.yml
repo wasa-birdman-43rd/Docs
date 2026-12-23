@@ -1,0 +1,21 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: リンク切れ
+        run: python3 .github/scripts/check_links.py
+      - name: 文書の書式
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/check_records.py

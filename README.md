@@ -16,6 +16,7 @@
 | なぜその構成を選んだか | [設計判断ログ](decisions/electrical_design_decisions.md) |
 | 試験項目・過去のBBM計画 | [試験資料の目次](tests/README.md) |
 | KiCadプロジェクトを開きたい | [Hardの基板一覧](https://github.com/wasa-birdman-43rd/Hard#readme) |
+| ファームウェアのコード、ビルド方法 | [Src](https://github.com/wasa-birdman-43rd/Src#readme)（非公開。organizationのメンバー向け） |
 
 ## 現在の設計状況
 

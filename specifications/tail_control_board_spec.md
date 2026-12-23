@@ -1,6 +1,6 @@
 # テール操舵基板の設計仕様
 
-更新日: **2026-12-18**
+更新日: **2026-12-23**
 
 テール操舵基板の設計方針と回路定数の作業案を記載する。部品・接続の反映状況は [回路図照合](schematic_review.md#テール)、判断理由は [設計判断ログ](../decisions/electrical_design_decisions.md) を参照。
 
@@ -36,7 +36,7 @@
 | 項目 | 現行仕様 |
 |---|---|
 | MCU | ESP32-S3-WROOM-1-N16R8 |
-| 開発環境 | PlatformIO |
+| 開発環境 | PlatformIO、ESP-IDF v5.5.3（Cockpitと共通。[2026-12-23決定](../decisions/electrical_design_decisions.md#2026-12-23--ファームウェアの開発環境をesp-idfに決定)） |
 | RTOS | FreeRTOS |
 | タスクの優先順位 | CAN受信 > 操舵・ICS > CAN送信 |
 

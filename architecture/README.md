@@ -16,4 +16,4 @@
 | --- | --- | --- |
 | コックピット | ジョイスティック・トリム入力、操舵指令の送信 | [コックピット仕様](../specifications/cockpit_control_board_spec.md) |
 | テール | 指令の受信、ICSによるサーボ駆動、フェイルセーフ | [テール仕様](../specifications/tail_control_board_spec.md) |
-| 計測基板 | 操舵CAN上の情報を含む計測・記録 | [共通CAN仕様と故障時の確認項目](../specifications/steering_can_interface.md) |
+| 計測基板 | 操舵CAN上の情報を含む計測・記録 | [共通CAN仕様と故障時の確認項目](../specifications/steering_can_interface.md) ／ [loggerの要件](../specifications/logger_requirements.md) |

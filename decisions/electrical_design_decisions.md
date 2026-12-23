@@ -6,6 +6,8 @@
 
 ## 主な判断へのリンク
 
+- [ファームウェアの開発環境をESP-IDFに決定（2026-12-23）](#2026-12-23--ファームウェアの開発環境をesp-idfに決定)
+
 - [Cockpit設計仕様v1.1の確定（2026-12-18）](#2026-12-18--cockpit設計仕様v11の確定電源保護外付けadc診断記録gpio)
 
 - [JLC在庫による共通部品の差し替え（2026-12-18）](#2026-12-18--jlc在庫による共通部品の差し替えtailcockpit)
@@ -702,3 +704,21 @@ Tailの発注（12/18）の前に、Tail BOM（Hard `feature/Tail` `59cfcb4` の
 - 退けた案：CAN TVSのNexperia PESD2CAN24T-QR（在庫は多いが、ピン表を原本で照合していない）。電解コンデンサのパナソニックFK・FN（ニチコンUCDで十分）。
 - KiCadのLCSC欄とJLC用BOM・CPLへの反映は未了。詳細は [Tail仕様 §23](../specifications/tail_control_board_spec.md#23-2026-12-18--jlc在庫による部品差し替え)。
 
+## 2026-12-23 — ファームウェアの開発環境をESP-IDFに決定
+
+### 決定事項
+
+- Cockpit・Tailとも、PlatformIOとESP-IDF v5.5.3（`espressif32@6.13.0`）を使う（本人決定。Src PR #1のマージによる）。
+- コードは [Src](https://github.com/wasa-birdman-43rd/Src) で管理する。
+
+### 判断理由
+
+- coredump、ログレベル、FatFsのバッファ配置などをsdkconfigで設定する必要がある（Cockpit仕様 §15.1、§15.6）。
+- 仕様書のSPI、CAN、microSDの記述は、ESP-IDFのドライバを前提にしている。
+- 両基板でそろえると、GPIO定義、起動処理、CANの共有定義を共通のコードにできる。
+
+### 影響
+
+- 候補だったpioarduinoは使わない。Arduinoのライブラリはそのままでは使えない。
+- Cockpit仕様 §19.3の「ADCのSPIの実装」は、(c)が選べなくなった。(a)と(b)の扱いは引き続き本人の判断を待つ。
+- 実機での動作は未確認（2026-12-23時点では両基板のビルドだけを確認）。

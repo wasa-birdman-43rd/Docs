@@ -36,7 +36,7 @@
 | 項目 | 現行仕様 |
 |---|---|
 | MCU | ESP32-S3-WROOM-1-N16R8 |
-| 開発環境 | PlatformIO、ESP-IDF v5.5.3（Cockpitと共通。[2026-12-23決定](../decisions/electrical_design_decisions.md#2026-12-23--ファームウェアの開発環境をesp-idfに決定)） |
+| 開発環境 | PlatformIO、ESP-IDF v5.5.3（Cockpitと共通。[2026-12-23決定](../decisions/records/2026-12-23_firmware-esp-idf.md)） |
 | RTOS | FreeRTOS |
 | タスクの優先順位 | CAN受信 > 操舵・ICS > CAN送信 |
 

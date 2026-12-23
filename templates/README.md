@@ -11,7 +11,7 @@
 | 試験の計画と結果 | [test-record.md](test-record.md) | `tests/records/` | [不合格の例](examples/2000-01-01_example-power-on.md) ／ [判定保留の例](examples/2000-01-02_example-power-on-retest.md) |
 | 期待と違う動作、故障 | [defect.md](defect.md) | `defects/` | [対策済みの例](examples/2000-01-01_example-low-voltage.md) |
 | 方式、部品、値、進め方の決定 | [decision.md](decision.md) | `decisions/records/` | [ESP-IDFの決定（実物）](../decisions/records/2026-12-23_firmware-esp-idf.md) |
-| 基板の設計仕様 | [board-spec.md](board-spec.md) | `specifications/` | [Cockpit仕様](../specifications/cockpit_control_board_spec.md)（このテンプレートより前の文書。内容の詳しさの参考） |
+| 基板の設計仕様 | [board-spec.md](board-spec.md) | `specifications/` | [Cockpit仕様](../specifications/cockpit_control_board_spec.md) ／ [Tail仕様](../specifications/tail_control_board_spec.md)（どちらも実物） |
 
 `examples/` の記入例は架空で、値を設計や試験の根拠に使えません。
 
@@ -70,7 +70,7 @@
 | `summary` | 結論を1文で。一覧に出る | すべて |
 | `author` | 書いた人のGitHubのユーザー名 | 試験、不具合、仕様 |
 | `severity` | 重大度 | 不具合 |
-| `decided_by` | 決めた人のGitHubのユーザー名。提案のうちは「未決定」 | 設計判断 |
+| `decided_by` | 決めた人のGitHubのユーザー名。提案のうちは「未決定」。旧判断ログから移した記録で、決めた人が書かれていなかったものは「未確認」 | 設計判断 |
 | `supersedes`、`superseded_by` | 置き換えた古い決定、置き換えた新しい決定の `id`。両方の文書に書く | 設計判断 |
 | `version` | `v1.0` の形。改訂履歴にも同じ版を書く | 仕様 |
 

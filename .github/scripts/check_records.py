@@ -177,11 +177,12 @@ class Document:
             self.error(f"{label}は「{'／'.join(allowed)}」から選ぶ（今の値: {value}）")
 
     def rows(self, section, column):
-        """見出しsectionの、columnという列を持つ最初の表の行を {列名: 値} で返す。"""
-        for header, rows in self.tables.get(section, []):
-            if column in header:
-                return [dict(zip(header, row)) for row in rows]
-        return []
+        """見出しsectionの、columnという列を持つ表の行を {列名: 値} で返す。
+
+        同じ列の表が複数あれば、1つの表として扱う。
+        """
+        tables = [(header, rows) for header, rows in self.tables.get(section, []) if column in header]
+        return [dict(zip(h, row)) for h, rows in tables if h == tables[0][0] for row in rows]
 
     def item(self, section, name):
         for row in self.rows(section, "項目"):
@@ -310,7 +311,7 @@ class Document:
             if not found:
                 self.error(f"「{section}」に、列が「{' | '.join(header)}」の表がない")
                 continue
-            rows = found[0]
+            rows = [row for table in found for row in table]
             if not rows:
                 self.error(f"「{section}」の表に行がない")
             for row in rows:

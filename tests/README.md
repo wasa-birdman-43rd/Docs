@@ -5,8 +5,8 @@
 | 確認すること | 参照先 |
 | --- | --- |
 | 設計と回路図の照合、試験前に解消する差分 | [回路図照合](../specifications/schematic_review.md) |
-| コックピットの電源、USB、ADC、CAN、トリム | [コックピットの初回試作検証](../specifications/cockpit_control_board_spec.md#18-初回試作の検証順序) |
-| テールの電源、ICS、電流監視、2サーボ負荷 | [テールの検証チェックリスト](../specifications/tail_control_board_spec.md#19-検証チェックリスト) |
+| コックピットの電源、USB、ADC、CAN、トリム | [コックピットの初回試作検証](../specifications/cockpit_control_board_spec.md#16-検証項目) |
+| テールの電源、ICS、電流監視、2サーボ負荷 | [テールの検証チェックリスト](../specifications/tail_control_board_spec.md#16-検証項目) |
 | CAN長配線、計測基板断・短絡、タイムアウト | [操舵CANの結合試験項目](../specifications/steering_can_interface.md#6-結合試験で確認する故障) |
 | 購入済みモジュールの配線・終端、従来の段階試験 | [操舵BBM試験計画（履歴）](steering_bbm_test_plan.md) |
 

@@ -38,8 +38,8 @@ Cockpit仕様 v1.1では、開発環境が「pioarduinoかESP-IDF」のまま未
 
 | 理由 | 根拠の種類 | 根拠 |
 | --- | --- | --- |
-| coredump、ログレベル、FatFsのバッファ配置をsdkconfigで設定する必要がある | 方針 | [Cockpit仕様 §15.1](../../specifications/cockpit_control_board_spec.md#151-開発環境) |
-| 仕様書のSPI、CAN、microSDの記述がESP-IDFのドライバを前提にしている | 資料 | [Cockpit仕様 §9.7](../../specifications/cockpit_control_board_spec.md#97-サンプリングとspi) |
+| coredump、ログレベル、FatFsのバッファ配置をsdkconfigで設定する必要がある | 方針 | [Cockpit仕様 §12.1](../../specifications/cockpit_control_board_spec.md#121-開発環境) |
+| 仕様書のSPI、CAN、microSDの記述がESP-IDFのドライバを前提にしている | 資料 | [Cockpit仕様 §8.7](../../specifications/cockpit_control_board_spec.md#87-サンプリングとspi) |
 | 両基板でそろえると、GPIO定義、起動処理、CANの共有定義を共通のコードにできる | 方針 | [Srcの構成](https://github.com/wasa-birdman-43rd/Src#readme) |
 
 ## 影響
@@ -47,12 +47,12 @@ Cockpit仕様 v1.1では、開発環境が「pioarduinoかESP-IDF」のまま未
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | Src | 両基板のプロジェクトをESP-IDF v5.5.3で作る | 反映済み |
-| Cockpit仕様 §15.1、§15.6、§19.3 | 開発環境を確定に変え、未決定事項から外す | 反映済み |
-| Tail仕様 §2 | 開発環境にESP-IDF v5.5.3を加える | 反映済み |
+| Cockpit仕様 §12.1、§12.6、§17 | 開発環境を確定に変え、未決定事項から外す | 反映済み |
+| Tail仕様 §12 | 開発環境にESP-IDF v5.5.3を加える | 反映済み |
 
 ## 未決定のこと
 
-Cockpit仕様 §19.3の「ADCのSPIの実装」。Arduinoの`transfer32`を使う(c)は選べなくなったが、(a)と(b)の扱いは決めていない。
+Cockpit仕様 §17のOPEN-22「ADCのSPIの実装」。Arduinoの`transfer32`を使う(c)は選べなくなったが、(a)と(b)の扱いは決めていない。
 
 実機での動作は未確認（2026-12-23時点で確認したのは、両基板のビルドだけ）。
 

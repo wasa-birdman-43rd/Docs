@@ -33,7 +33,7 @@
 | 降圧回路の出力 | U106 | VDD / VDD | `0x45` |
 | MUX後ロジック | U108 | SCL / SCL | `0x4F` |
 
-旧3チャネル案では `0x40` をラダー、`0x41` をエレベーター、`0x44` をロジック電源に割り当てていた。表の値は [TI INA226データシートのアドレス表](https://www.ti.com/lit/ds/symlink/ina226.pdf) と回路図のA1/A0から読み取った値で、ファームウェアへの採用状態は未確定。12.6 V満充電時のサーボ動作や保護は [テール仕様の試験項目](tail_control_board_spec.md#19-検証チェックリスト) を参照。
+旧3チャネル案では `0x40` をラダー、`0x41` をエレベーター、`0x44` をロジック電源に割り当てていた。表の値は [TI INA226データシートのアドレス表](https://www.ti.com/lit/ds/symlink/ina226.pdf) と回路図のA1/A0から読み取った値で、ファームウェアへの採用状態は未確定。12.6 V満充電時のサーボ動作や保護は [テール仕様の試験項目](tail_control_board_spec.md#16-検証項目) を参照。
 
 **照合先**  
 [設計仕様](tail_control_board_spec.md) ／ [親回路図](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Tail/Tail.kicad_sch) ／ [ESP32・CAN・USB](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Tail/ESP32Core.kicad_sch) ／ [電源](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Tail/Power.kicad_sch) ／ [ICS](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Tail/ICS.kicad_sch) ／ [サーボ](https://github.com/wasa-birdman-43rd/Hard/blob/32679ef7a74073fea1e1d20c7c4dff83a5a65707/Tail/Servo.kicad_sch)
@@ -42,7 +42,7 @@
 
 ## コックピット
 
-2026-12-18に [設計仕様v1.1](cockpit_control_board_spec.md) を確定した。KiCadの回路図・PCBは、Tail `59cfcb4` の回路図を複製し、仕様の [§4の差分表](cockpit_control_board_spec.md#4-回路図シート構成とtailとの差分) に従って作成する。
+2026-12-18に [設計仕様v1.1](cockpit_control_board_spec.md) を確定した。KiCadの回路図・PCBは、Tail `59cfcb4` の回路図を複製し、仕様の [§2.2の差分表](cockpit_control_board_spec.md#22-回路図シート構成とtailとの差分) に従って作成する。
 
 Hardの `Cockpit/` にある既存の作業シート（`32679ef` 時点の `ESP32Core.kicad_sch`・`Power.kicad_sch`）は旧Tailのコピー（3S表記、SN65HVD230、ICS用5 V LDOなど）で、v1.1とは合わないため使わない。親回路図への階層シートの登録もまだ無い。
 
@@ -62,4 +62,4 @@ Hardの `Cockpit/` にある既存の作業シート（`32679ef` 時点の `ESP3
 
 ## 次回の照合
 
-KiCadの更新後は、対象コミットを明記し、確認できた配線・部品・ピン番号を更新する。採用方針を変更したときは各仕様書と[設計判断ログ](../decisions/electrical_design_decisions.md)を更新する。ERCや実機で確認した項目は、使用した回路図の版と合わせて[試験資料](../tests/README.md)に記録する。
+KiCadの更新後は、対象コミットを明記し、確認できた配線・部品・ピン番号を更新する。採用方針を変更したときは各仕様書と[設計判断の記録](../decisions/electrical_design_decisions.md)を更新する。ERCや実機で確認した項目は、使用した回路図の版と合わせて[試験資料](../tests/README.md)に記録する。

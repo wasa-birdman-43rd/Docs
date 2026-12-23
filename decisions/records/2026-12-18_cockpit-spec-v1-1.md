@@ -7,7 +7,7 @@ date: 2026-12-18
 updated: 2026-12-23
 status: 採用
 targets: [cockpit]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-10-12_cockpit-draft-power-gpio]
 superseded_by: []
 summary: CockpitはTailの実回路を流用し、変える箇所だけを定義する仕様v1.1で回路図とPCBを作る

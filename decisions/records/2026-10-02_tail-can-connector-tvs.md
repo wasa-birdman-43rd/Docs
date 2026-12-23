@@ -7,7 +7,7 @@ date: 2026-10-02
 updated: 2026-12-23
 status: 置換済み
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: [2026-10-12_shared-can-bus, 2026-11-30_can-tvs-esd2canfd24]
 summary: CANコネクタをXA 3極、TVSをNexperia品とした。コネクタは2026-10-12、TVSは2026-11-30に変更

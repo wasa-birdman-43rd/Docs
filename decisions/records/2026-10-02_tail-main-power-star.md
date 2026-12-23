@@ -7,7 +7,7 @@ date: 2026-10-02
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
 summary: 3S LiPoから2つのサーボ枝と制御枝へスター配線し、サーボの経路に逆接MOSFETやTVSを直列に入れない
@@ -26,6 +26,8 @@ summary: 3S LiPoから2つのサーボ枝と制御枝へスター配線し、サ
 ## 背景
 
 当時の判断ログ（2026-10-01〜2026-10-02「テール操舵基板 詳細設計」）から移した。
+
+実回路 `3488f5b` には、サーボの枝ごとにシャントとPTC（F401・F402）が直列にある（[2026-12-23の決定](2026-12-23_tail-spec-follows-board.md)）。半導体は直列に入っていない。
 
 ## 選択肢
 

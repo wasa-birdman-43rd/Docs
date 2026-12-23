@@ -7,7 +7,7 @@ date: 2026-11-29
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
 summary: サーボ用コネクタはXA 3極、給電は3S直結で確定し、レビューの前提として扱う

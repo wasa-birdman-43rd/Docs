@@ -7,7 +7,7 @@ date: 2026-11-30
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-11-29_tail-ics-rx-lvc1g125]
 superseded_by: []
 summary: 受信側U4をSN74LVC1G97DBVRに変え、緩やかなSIOの波形をヒステリシスで受ける

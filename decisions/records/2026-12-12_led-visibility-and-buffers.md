@@ -7,7 +7,7 @@ date: 2026-12-12
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
 summary: 昼間の視認性を重視して電流を増やし、ST・STB・RESETの表示はバッファで元の信号から分ける

@@ -50,7 +50,9 @@ Cockpit仕様は、Tailに無かった2個のコンデンサをC520、C521とし
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.5 | 参照番号、複製元、Tailとの差分表 | 反映済み |
 | [回路図照合](../../specifications/schematic_review.md)、README | 複製元のコミット | 反映済み |
-| Hard（Cockpitの回路図・PCB） | `5c918a6` から複製して作る | 未反映 |
+| Hard（Cockpitの回路図・PCB） | `db9ee20` から複製して作る（下の追記） | 未反映 |
+
+2026-12-28追記：Tailの回路図のERCエラーを直したので、複製元は `db9ee20` とする（[Hardの変更](https://github.com/wasa-birdman-43rd/Hard/pull/5)）。部品、ネットの接続、PCBは `5c918a6` と同じで、決定の内容は変わらない。
 
 ## 未決定のこと
 

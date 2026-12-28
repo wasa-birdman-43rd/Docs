@@ -11,6 +11,7 @@
 | テールのサーボ、ICS、電源、電流計測 | [テール操舵基板の設計仕様](specifications/tail_control_board_spec.md) |
 | どこまで回路図に反映済みか | [コックピット・テールの回路図照合](specifications/schematic_review.md) |
 | CANの配線、通信仕様、未決定のID | [操舵CAN共通仕様](specifications/steering_can_interface.md) ／ [CAN ID台帳](interface/can_id_list.md) |
+| 飛行記録で何を残すか、3台の分担 | [loggerの要件](specifications/logger_requirements.md) |
 | 標準使用部品・型番・LCSC品番・調達先 | [43代鳥人間 電装標準使用部品表](https://docs.google.com/spreadsheets/d/1PDnIVh5GBuDvMYLkREUNBIih_oc7Fb2CPZKs0JUhPpE/edit)（Googleスプレッドシート） |
 | 予算案の作成、購入前の残額確認、立替精算 | [電装班の予算の立て方・使い方](budget/README.md) |
 | なぜその構成を選んだか | [設計判断の記録](decisions/electrical_design_decisions.md)（一覧） |
@@ -21,7 +22,7 @@
 
 ## 現在の設計状況
 
-- **テール** は、仕様書v1.2を実回路（Hard `feature/Tail` `5c918a6`）に合わせました（2026-12-28）。発注はこれからです。飛行までに対処を決める点を [仕様書の§1.2](specifications/tail_control_board_spec.md#12-実回路で見つかった注意点) にまとめています。
+- **テール** は、仕様書v1.3を実回路（Hard `feature/Tail` `5c918a6`）に合わせました（2026-12-28）。発注はこれからです。飛行までに対処を決める点を [仕様書の§1.2](specifications/tail_control_board_spec.md#12-実回路で見つかった注意点) にまとめています。
 - **コックピット** は設計仕様v1.1を確定しました（2026-12-18）。Tailの実回路を流用し、変更点だけを定義しています。ジョイスティックは外付けADC（ADS7038）で読み、操舵系の診断記録用にmicroSDを載せます。KiCad回路図・PCBはTail `59cfcb4` から複製して作成します（Hardの既存の作業シートは使いません）。
 - **共通CAN** は配線と機能条件を定義済みです。ID・ペイロード・トリム再同期は未凍結です。
 - **試験** は操舵BBM基板を発注しない方針です。代替手順は未確定で、既存の試験項目と購入済みモジュールは引き続き参照できます。

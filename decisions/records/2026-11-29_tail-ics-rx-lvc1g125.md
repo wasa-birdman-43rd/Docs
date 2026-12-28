@@ -7,7 +7,7 @@ date: 2026-11-29
 updated: 2026-12-23
 status: 置換済み
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-10-02_tail-ics-lv1t125]
 superseded_by: [2026-11-30_tail-ics-rx-lvc1g97]
 summary: 受信をSN74LVC1G125DBVRとした。入力遷移の条件を満たせない恐れがあり、2026-11-30に変更

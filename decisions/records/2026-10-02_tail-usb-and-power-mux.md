@@ -7,7 +7,7 @@ date: 2026-10-02
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
 summary: USBはデバイス専用でロジックだけに給電し、TPS2116で主電源側の3.3 Vを優先する

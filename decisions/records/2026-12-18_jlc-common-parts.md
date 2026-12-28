@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-18_jlc-common-parts
 title: JLCの在庫に合わせて共通部品6品目を差し替える
 date: 2026-12-18
-updated: 2026-12-23
+updated: 2026-12-28
 status: 採用
 targets: [cockpit, tail]
 decided_by: masakinumata
@@ -60,7 +60,8 @@ summary: 欠品か僅少の6品目を、フットプリントを変えない代�
 | --- | --- | --- |
 | Tail仕様 §15 | 決定の内容を書く | 反映済み |
 | Cockpit仕様 §15 | 新部品の品番を書く | 反映済み |
-| TailのKiCad（LCSC欄、Value）、JLC用のBOM・CPL | 新部品に変え、`59cfcb4` 以降のKiCadから出し直す | 未反映 |
+| TailのKiCad（LCSC欄、Value） | 新部品に変える（Hard `df6d3c4`、2026-12-23） | 反映済み |
+| Tailの、JLC用のBOM・CPL | Hard `5c918a6` のKiCadから出し直す | 未反映 |
 
 ## 未決定のこと
 

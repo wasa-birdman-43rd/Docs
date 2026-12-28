@@ -7,7 +7,7 @@ date: 2026-09-30
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
 summary: Tailは4層、銅厚1 oz、M3のNPTH取付穴を四隅に4つとする

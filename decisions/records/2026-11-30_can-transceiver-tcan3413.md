@@ -7,7 +7,7 @@ date: 2026-11-30
 updated: 2026-12-23
 status: 採用
 targets: [cockpit, tail, measurement]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-11-29_tail-can-sn65hvd230]
 superseded_by: []
 summary: 全基板のCANトランシーバをTCAN3413DRとし、周辺回路もそろえる

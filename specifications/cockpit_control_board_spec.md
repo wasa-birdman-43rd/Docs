@@ -5,7 +5,7 @@ id: cockpit_control_board_spec
 title: Cockpit操舵基板 設計仕様
 date: 2026-10-04
 updated: 2026-12-28
-version: v1.5
+version: v1.6
 status: 確定
 targets: [cockpit]
 author: masakinumata
@@ -49,7 +49,7 @@ summary: 2本のジョイスティックを読み、操舵指令をCANでTailへ
 - 本書と他の文書が食い違う場合
   - 回路・部品は本書が優先する。
   - CANの物理層とメッセージは [操舵CAN共通仕様](steering_can_interface.md) が優先する。
-- 本書の「Tailと同一」は、Hard `5c918a6` の回路図を指す（[2026-12-28決定](../decisions/records/2026-12-28_cockpit-ref-numbers.md)。それまでは `59cfcb4`）。[テール仕様](tail_control_board_spec.md) も `5c918a6` に合わせてある。
+- 本書の「Tailと同一」は、Hard `db9ee20` の回路図を指す。`5c918a6`（[2026-12-28決定](../decisions/records/2026-12-28_cockpit-ref-numbers.md)）のERCエラーを直した版で、部品、ネットの接続、PCBは `5c918a6` と同じ（[Hardの変更](https://github.com/wasa-birdman-43rd/Hard/pull/5)）。[テール仕様](tail_control_board_spec.md) は `5c918a6` に合わせてある。
 
 ## 2. システム構成
 
@@ -94,7 +94,7 @@ CANは物理的には多対多のバスだが、操舵の主経路はコック�
 
 ### 2.2 回路図シート構成とTailとの差分
 
-KiCadプロジェクトはTailと同じ階層構成とし、Tailのシートを複製してから下表の差分を加える。Hardの `Cockpit/` にある既存の `Power.kicad_sch` と `ESP32Core.kicad_sch` は旧Tailのコピー（3S、SN65HVD230など）なので使わず、Tail `5c918a6` から複製し直す。
+KiCadプロジェクトはTailと同じ階層構成とし、Tailのシートを複製してから下表の差分を加える。Hardの `Cockpit/` にある既存の `Power.kicad_sch` と `ESP32Core.kicad_sch` は旧Tailのコピー（3S、SN65HVD230など）なので使わず、Tail `db9ee20` から複製し直す。
 
 | シート | 元 | Cockpitでの変更 |
 |---|---|---|
@@ -113,11 +113,16 @@ KiCadプロジェクトはTailと同じ階層構成とし、Tailのシートを�
 - Storageシートは7xx番台とする（U701、J701ほか。§8.14）。
 - 削除したTailの部品番号は欠番とし、再利用しない（BOMをTailと突き合わせやすくするため）。
 
-複製の前に、Tail側で次を直しておく（Tail監査、2026-12-18）。直さずに複製すると、Cockpitの本物のERCエラーが埋もれる。
+Tail監査（2026-12-18）で挙げた点のうち、ERCのエラーになる次の3点は、Tailの `db9ee20` で直した（[Hardの変更](https://github.com/wasa-birdman-43rd/Hard/pull/5)。KiCad 10のERCでエラー0件）。
 
-- 電源ネット7本にPWR_FLAGを置く（power_pin_not_driven）。
-- ルートのESPcoreシートシンボルから、使っていないGPIO7のシート端子を削除する。
-- CR101（ESD2CAN24系のTVS）とTCAN3413のシンボルで、GNDピンの型をpower outputからpassiveまたはpower inputへ変える。
+- 電源ネット7本とGNDにPWR_FLAGを置いた（power_pin_not_driven）。
+- ルートのESPcoreシートシンボルから、使っていないGPIO7のシート端子を削除した。
+- CR101（ESD2CAN24系のTVS）とTCAN3413のシンボルで、GNDピンの型をpassiveとpower inputへ変えた。回路図に埋め込まれた記号だけを直したので、外部ライブラリから記号を更新すると元に戻る。
+
+Cockpitでは、削除するシート（ICS・Servo）と部品にあったPWR_FLAGも無くなる。複製の後に、残ったネットに合わせてPWR_FLAGを置き直す。
+
+次の2点は、Tailでは直していない。複製の後にCockpit側で直す。
+
 - D501（SMBJ14A）の記号を、カソード・アノードが読める片方向TVSの記号に替える（現在は双方向TVSの記号（ピン名A1/A2）を流用しており、複製時に向きを誤りやすい。ESD321・ESD441は既にK/Aの記号）。
 - 外部ライブラリ（New_Library_0、WOBCLibrary、PCM_Espressif）への依存をやめ、Cockpit用のローカルライブラリ（記号・フットプリント）にまとめる。
 
@@ -206,7 +211,7 @@ ESP32CoreシートでのCockpitの変更は次の2点だけである。
 
 状態: 確定
 
-Tailの実回路（Hard `5c918a6` の回路図）と共通の機能は同じGPIOに置く。Cockpit固有の信号（外付けADCのSPI、microSD、トリム）は、TailでICSが使っていたGPIOを避けずに空きピンから選んだ。
+Tailの実回路（Hard `db9ee20` の回路図）と共通の機能は同じGPIOに置く。Cockpit固有の信号（外付けADCのSPI、microSD、トリム）は、TailでICSが使っていたGPIOを避けずに空きピンから選んだ。
 
 | GPIO | モジュールピン | Tailとの関係 |
 | --- | --- | --- |
@@ -1505,11 +1510,11 @@ microSDの回路は§8.14、記録が満たすべき要件は [loggerの要件](
 | J701 | Molex 104031-0811（Push-Pull、検出スイッチ付き） | C585350（LCSCで別に購入） | microSDソケット。手実装（B面） | [microSD](../decisions/records/2026-12-18_cockpit-microsd.md) | Hirose DM3D-SF（C719027） |
 | D2xx・D5xx | KENTO KT-0805G／B／Y、赤NCD0805R1（Tailと同一） | C2297ほか | LED。PCBA | Tailと共通 | 未確認 |
 
-部品はTail（Hard `5c918a6`）と同じ品番・LCSC番号を使う。2026-12-18にTailと共通で差し替えた6品目も、`5c918a6` では新しい品番になっている（§15.1、[在庫による差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)）。抵抗・コンデンサは0603中心のLCSC Basic品。LCSC番号は過去の調査値を含むため、発注時にJLCPCBの部品ページでMPN・在庫・Basic／Extendedを確認する。
+部品はTail（Hard `db9ee20`）と同じ品番・LCSC番号を使う。2026-12-18にTailと共通で差し替えた6品目も、`db9ee20` では新しい品番になっている（§15.1、[在庫による差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)）。抵抗・コンデンサは0603中心のLCSC Basic品。LCSC番号は過去の調査値を含むため、発注時にJLCPCBの部品ページでMPN・在庫・Basic／Extendedを確認する。
 
 ### 15.1 差し替えた部品と補足
 
-- 2026-12-18に、JLCで欠品・僅少だった6品目をフットプリントを変えない代替品へ差し替えた（本人決定。[在庫による差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)）。在庫は2026-12-18のJLCの値で、発注直前にもう一度確認する。`5c918a6` から複製すれば、LCSC欄は新しい品番になっている。複製の後に§15の表と照合する。
+- 2026-12-18に、JLCで欠品・僅少だった6品目をフットプリントを変えない代替品へ差し替えた（本人決定。[在庫による差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)）。在庫は2026-12-18のJLCの値で、発注直前にもう一度確認する。`db9ee20` から複製すれば、LCSC欄は新しい品番になっている。複製の後に§15の表と照合する。
 
 | 参照 | 旧（LCSC、JLC在庫） | 新（LCSC、JLC在庫） | 違い |
 |---|---|---|---|
@@ -1758,6 +1763,7 @@ OPEN-01〜OPEN-11は試作で決めること、OPEN-12〜OPEN-20はファーム�
 | 2026-12-23 | v1.3 | [loggerの記録方針](../decisions/records/2026-12-23_logger-policy.md) を反映。容量が足りなくなったら古いデータから上書き、USB給電の整備中も記録、時刻同期にsession_idを載せる、PSRAMを使わない、飛行前に残容量を確認しない。未確定事項の28番を欠番にし、VER-616 を追加。回路・基板の変更はない |
 | 2026-12-28 | v1.4 | [トリムの再同期と連番の決定](../decisions/records/2026-12-28_trim-resync.md) を反映。再起動の直後だけテールからトリムを読み戻す。0x020の連番は送るたびに1進める。未確定事項の13番、16番、25番を欠番にし、VER-505を追加。回路・基板の変更はない |
 | 2026-12-28 | v1.5 | [参照番号と複製元の変更](../decisions/records/2026-12-28_cockpit-ref-numbers.md) を反映。USB LDO出力の100 µFをC212、ENの100 nFをC520とし、複製元をTail `5c918a6` にした。回路・定数・品番の変更はない。これより前の版と記録のC520・C521は旧番号 |
+| 2026-12-28 | v1.6 | 複製元を、ERCのエラーを直したTail `db9ee20` にした（[Hardの変更](https://github.com/wasa-birdman-43rd/Hard/pull/5)）。§2.2の、複製の前に直す点を更新した。回路・定数・品番・PCBの変更はない |
 
 ### 19.1 v0.3からの主な変更
 

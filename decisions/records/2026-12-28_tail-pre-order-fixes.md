@@ -60,7 +60,7 @@ summary: F401・F402を保持7 A品へ替え、U204の出力に100 µF、SW501�
 
 - 発注の枚数と実装の枚数。
 - 7 A品でも、XA端子は守れない。[Tail仕様 §16のVER-303、VER-313](../../specifications/tail_control_board_spec.md#16-検証項目) で確かめる。
-- Cockpitで参照番号をどう振るか。[Cockpit仕様](../../specifications/cockpit_control_board_spec.md) はC520を100 µF、C521を100 nFとしているが、TailではC520が100 nF、C212が100 µFである。`5c918a6` から複製すると、同じ役割の部品が重なる。
+- Cockpitの参照番号は、Tailに合わせると決まった（[Cockpitの参照番号の決定](2026-12-28_cockpit-ref-numbers.md)）。
 
 ## 見直す条件
 

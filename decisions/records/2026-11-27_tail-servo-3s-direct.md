@@ -7,7 +7,7 @@ date: 2026-11-27
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
 summary: サーボ用DCDCは載せず、満充電12.6 Vの3S LiPoをKRS-5034HVに直結する

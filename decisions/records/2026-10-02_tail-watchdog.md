@@ -7,7 +7,7 @@ date: 2026-10-02
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
 summary: WDIはGPIO15。起動中はHi-Zにして監視を止め、初期化の後に監視を始める

@@ -7,7 +7,7 @@ date: 2026-10-02
 updated: 2026-12-23
 status: 置換済み
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: [2026-11-29_tail-power-sheet]
 summary: AP63200、AP7387、AP7361C、INA226 3台などの初期構成。2026-11-29の電源シート更新で置き換え

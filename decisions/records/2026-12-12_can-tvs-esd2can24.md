@@ -7,7 +7,7 @@ date: 2026-12-12
 updated: 2026-12-23
 status: 採用
 targets: [cockpit, tail, measurement]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-11-30_can-tvs-esd2canfd24]
 superseded_by: []
 summary: CAN用TVSの基準品はESD2CAN24DBZRQ1、第一代替はESD2CANFD24DBZRQ1とする

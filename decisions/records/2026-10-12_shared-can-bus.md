@@ -7,7 +7,7 @@ date: 2026-10-12
 updated: 2026-12-23
 status: 採用
 targets: [cockpit, tail, measurement]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-10-02_tail-can-connector-tvs]
 superseded_by: []
 summary: 3基板を500 kbpsの同じCANにつなぎ、CockpitとTailで終端し、計測基板は短いスタブにする

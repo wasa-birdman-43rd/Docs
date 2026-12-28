@@ -7,7 +7,7 @@ date: 2026-12-17
 updated: 2026-12-23
 status: 採用
 targets: [cockpit, tail, measurement]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: [2026-10-12_can-pinout-canh-first]
 superseded_by: []
 summary: CANコネクタの配列は1番CANL、2番CANH、3番GND、4番NC。Tailの基板に合わせて入れ替えた

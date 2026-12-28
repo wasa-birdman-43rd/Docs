@@ -5,11 +5,11 @@ id: 2026-10-02_tail-test-points
 title: Tailの専用テストポイントを4点に絞る
 date: 2026-10-02
 updated: 2026-12-23
-status: 採用
+status: 置換済み
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
-superseded_by: []
+superseded_by: [2026-12-23_tail-spec-follows-board]
 summary: 専用テストポイントはBAT+、3V3_LOGIC、5V_ICS、GNDの4点だけとする
 ---
 
@@ -21,6 +21,12 @@ summary: 専用テストポイントはBAT+、3V3_LOGIC、5V_ICS、GNDの4点だ
 | --- | --- | --- |
 | DEC-01 | 専用テストポイントは以下の4点だけとする。 TP_BAT+、TP_3V3_LOGIC、TP_5V_ICS、TP_GND。 | Tail |
 | DEC-02 | CAN / ICS / I2C / WDI / シャント抵抗等は専用TPを設けず、コネクタまたは部品ランドから必要時に測定する。 | Tail |
+
+### 置き換えた決定
+
+この決定は、次の決定に置き換わった。実回路には、専用テストポイントが無い。
+
+- [Tail仕様書を実回路に合わせる](2026-12-23_tail-spec-follows-board.md)
 
 ## 背景
 
@@ -42,7 +48,7 @@ summary: 専用テストポイントはBAT+、3V3_LOGIC、5V_ICS、GNDの4点だ
 
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
-| Tail仕様 §14 | 決定の内容を書く | 反映済み |
+| Tail仕様 §14 | v1.0で決定の内容を書いた。v1.1で、専用テストポイントを設けない記述に変えた | 反映済み |
 
 ## 未決定のこと
 

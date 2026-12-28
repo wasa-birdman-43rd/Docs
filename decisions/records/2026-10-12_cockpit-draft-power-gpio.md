@@ -7,7 +7,7 @@ date: 2026-10-12
 updated: 2026-12-23
 status: 置換済み
 targets: [cockpit]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: [2026-12-18_cockpit-spec-v1-1, 2026-12-18_cockpit-board-composition, 2026-12-18_cockpit-gpio]
 summary: AP63200、INA226 2台、内蔵ADCなどの初期案。2026-12-18の仕様v1.1で置き換え

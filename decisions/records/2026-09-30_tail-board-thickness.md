@@ -7,7 +7,7 @@ date: 2026-09-30
 updated: 2026-12-23
 status: 置換済み
 targets: [tail]
-decided_by: 未確認
+decided_by: masakinumata
 supersedes: []
 superseded_by: [2026-12-18_board-thickness]
 summary: Tailの基板厚を1.2 mmとした。2026-12-18に1.6 mmへ変更

@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-23_tail-spec-follows-board
 title: Tail仕様書を実回路に合わせる
 date: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-28
 status: 採用
 targets: [tail]
 decided_by: masakinumata
@@ -52,6 +52,8 @@ Tail仕様書には、2026-11-29〜2026-12-16の作業案と、2026-12-18以降�
 ## 未決定のこと
 
 実回路で見つかった問題への対処は決めていない。問題は [Tail仕様 §1.2](../../specifications/tail_control_board_spec.md#12-実回路で見つかった注意点) に、対処の候補は [§17のOPEN-13、OPEN-16〜OPEN-19](../../specifications/tail_control_board_spec.md#17-未確定事項) にある。
+
+2026-12-28追記：OPEN-18のほかは対処が決まった（[発注前の修正](2026-12-28_tail-pre-order-fixes.md)）。
 
 ## 見直す条件
 

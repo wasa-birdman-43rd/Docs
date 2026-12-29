@@ -53,7 +53,7 @@ B面に手実装すること、差込口の向き、端子の接続は変えな�
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.7 | J701の品番、代替品、銅箔禁止領域、在庫 | 反映済み |
-| Hard（Cockpitの回路図、PCBの仮配置） | J701の品番とフットプリント。[Hardの変更](https://github.com/wasa-birdman-43rd/Hard/pull/7) のマージで反映する | 未反映 |
+| Hard（Cockpitの回路図、PCBの仮配置） | J701の品番とフットプリント。[Hardの変更](https://github.com/wasa-birdman-43rd/Hard/pull/7) | 反映済み |
 
 ## 未決定のこと
 

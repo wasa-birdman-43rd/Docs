@@ -45,7 +45,7 @@ Cockpitの再レビューで、USB201の位置決め穴とGNDランドの間隔�
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.5 | §1.1、§8.5 | 反映済み |
-| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/12) | `Tail/` の基板データ | 未反映 |
+| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/12) | `Tail/` の基板データ | 反映済み |
 
 ## 未決定のこと
 

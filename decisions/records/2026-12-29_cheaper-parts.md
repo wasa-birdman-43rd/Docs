@@ -53,7 +53,7 @@ USBコネクタは、DigiKeyで同じランドに載る品が手に入ること�
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.14 | §5、§8.13、§9、§15 | 反映済み |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.7 | §5、§8.5、§9、§15 | 反映済み |
 | [LEDの色の決定](2026-12-12_led-colors.md) | 注記を加える。DEC-01の青は、CockpitとTailの初回の基板では使わない。色の意味の方針は変えない | 反映済み |
-| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/14) | 回路図と基板の品番と値 | 未反映 |
+| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/14) | 回路図と基板の品番と値（`4015f6a`） | 反映済み |
 
 ## 未決定のこと
 

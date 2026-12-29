@@ -5,7 +5,7 @@ id: cockpit_control_board_spec
 title: Cockpit操舵基板 設計仕様
 date: 2026-10-04
 updated: 2026-12-29
-version: v1.11
+version: v1.12
 status: 確定
 targets: [cockpit]
 author: masakinumata
@@ -1168,7 +1168,7 @@ microSD用のLEDは増やさない。記録の状態は地上でSTATの点滅パ
 | 項目 | 内容 |
 | --- | --- |
 | 外形と取付穴 | Tailと同じ。本体60 × 60 mm（角R3.5）。コネクタ用の張り出しは必要な位置に設ける。部品が収まらない場合に限り拡張。取付穴はM3 NPTH×4、四隅から3.5 mm（53 mm角ピッチ）、GND非接続。Tailと同じ位置 |
-| 層構成と厚さ | 4層、外層・内層とも1 oz（Tailと同一の積層）。板厚は1.6 mm（2026-12-18決定）。積層（Tailと同一）：L1 部品・信号／L2 連続GND／L3 電源・低速信号／L4 信号・電源。 |
+| 層構成と厚さ | 4層、外層1 oz、内層0.5 oz（Tailと同一の積層。[2026-12-29決定](../decisions/records/2026-12-29_inner-copper-half-oz.md)）。板厚は1.6 mm（2026-12-18決定）。積層（Tailと同一）：L1 部品・信号／L2 連続GND／L3 電源・低速信号／L4 信号・電源。 |
 | 配置と配線の制約 | §11.1の優先順位による |
 | 部品面 | ESP32モジュールとmicroSDソケット（J701）はB面（手実装）。その他はF面、JLC PCBA |
 | 手実装品 | U201（ESP32）、J501、J101、J102、J601〜J603、J701（microSD、B面）、SW501 |
@@ -1783,6 +1783,7 @@ OPEN-01〜OPEN-11は試作で決めること、OPEN-12〜OPEN-20はファーム�
 | 2026-12-29 | v1.9 | [配線の見直し](../decisions/records/2026-12-29_cockpit-layout-review.md)（提案）を反映。R642をESP32側に置くことを§8.4と§11.1の5に加え、§8.14のSD配線の長さを更新した。回路・部品の変更はない |
 | 2026-12-29 | v1.10 | 基板 `0568b0e` の再レビューを反映。§5.2の突入電流の推定を計算し直し、[C518を未実装](../decisions/records/2026-12-29_cockpit-inrush.md)にした。§6.1にリセット中のWDIの注意を加え、VER-103・203・204・207の条件を足した。§8.13のUSBのランドと§15.2の座標ファイルは、[再レビューの反映](../decisions/records/2026-12-29_cockpit-second-review.md)による。C518のほかに、回路・部品・定数の変更はない |
 | 2026-12-29 | v1.11 | [microSD短絡時の扱い](../decisions/records/2026-12-29_cockpit-sd-series-resistor.md) を反映。§8.14に計算の結果を、VER-602に記録する値を加えた。回路・部品・基板の変更はない |
+| 2026-12-29 | v1.12 | [内層の銅箔](../decisions/records/2026-12-29_inner-copper-half-oz.md)を0.5 ozに改めた。回路・部品・配線の変更はない |
 
 ### 19.1 v0.3からの主な変更
 

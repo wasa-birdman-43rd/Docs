@@ -5,7 +5,7 @@ id: tail_control_board_spec
 title: Tail操舵基板 設計仕様
 date: 2026-10-01
 updated: 2026-12-29
-version: v1.5
+version: v1.6
 status: 確定
 targets: [tail]
 author: masakinumata
@@ -523,7 +523,7 @@ J101、J401、J402、USB201、SW501は右辺の近く、J501は下辺の近く�
 | 項目 | 内容 |
 | --- | --- |
 | 外形と取付穴 | 65 × 60 mm。本体60 × 60 mmの右辺に、J101用の張り出しが5 mmある。取付穴はM3 ×4、NPTH（非めっき穴）、GND未接続、四隅から3.5 mm |
-| 層構成と厚さ | 4層、銅箔厚1 oz、板厚1.6 mm |
+| 層構成と厚さ | 4層、外層1 oz、内層0.5 oz（[2026-12-29決定](../decisions/records/2026-12-29_inner-copper-half-oz.md)）、板厚1.6 mm |
 | 配置と配線の制約 | 最小の配線幅と銅の間隔は0.2 mm、ビアは径0.5 mm・穴0.3 mm。優先順位は§11.2 |
 | 部品面 | ESP32モジュール（U201）だけがB面。ほかはすべてF面 |
 | 手実装品 | U201、J101、J401、J402、J501、SW501 |
@@ -815,6 +815,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | 2026-12-28 | v1.3 | 2026-12-23に決めた [loggerの記録方針](../decisions/records/2026-12-23_logger-policy.md) を反映。記録は基板内に残さず、状態を約50 HzでCANへ送る |
 | 2026-12-28 | v1.4 | [トリムの再同期と連番の決定](../decisions/records/2026-12-28_trim-resync.md) を反映。Tailは受けたトリムを保持し、CANで送り返す。回路・基板の変更はない |
 | 2026-12-29 | v1.5 | [USBランドの修正](../decisions/records/2026-12-29_tail-usb-land.md) を反映。USB201のGNDランドを0.06 mm短くした。回路・部品・配線の変更はない |
+| 2026-12-29 | v1.6 | [内層の銅箔](../decisions/records/2026-12-29_inner-copper-half-oz.md)を0.5 ozに改めた。回路・部品・配線の変更はない |
 
 ### 19.1 旧版の章番号との対応
 

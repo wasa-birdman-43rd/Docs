@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-09-30_tail-pcb-stackup
 title: Tailを4層・銅厚1 ozとし取付穴を四隅に設ける
 date: 2026-09-30
-updated: 2026-12-23
+updated: 2026-12-29
 status: 採用
 targets: [tail]
 decided_by: masakinumata
@@ -20,7 +20,7 @@ summary: Tailは4層、銅厚1 oz、M3のNPTH取付穴を四隅に4つとする
 | ID | 決定 | 適用範囲 |
 | --- | --- | --- |
 | DEC-01 | テール操舵基板は4層基板で設計する。 | Tail |
-| DEC-02 | テール操舵基板の銅厚は 1 oz とする。 | Tail |
+| DEC-02 | テール操舵基板の銅厚は 1 oz とする。（内層は [2026-12-29に0.5 oz](2026-12-29_inner-copper-half-oz.md) へ改めた） | Tail |
 | DEC-03 | テール操舵基板は四隅に M3 用 NPTH 取付穴を4つ設ける。取付穴はGNDへ接続しない。 | Tail |
 
 ### 層構成

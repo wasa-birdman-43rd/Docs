@@ -5,7 +5,7 @@ id: cockpit_control_board_spec
 title: Cockpit操舵基板 設計仕様
 date: 2026-10-04
 updated: 2026-12-29
-version: v1.16
+version: v1.17
 status: 確定
 targets: [cockpit]
 author: masakinumata
@@ -80,7 +80,7 @@ VDD（3.3 V）
   │   ├ SDMMC 1ビット：J701（CLK GPIO9、CMD GPIO10、DAT0 GPIO13、DAT3 GPIO8）、CD（GPIO48）、SD_PWR_EN（GPIO14）
   │   ├ トリムUP／DOWN（GPIO11／12）
   │   ├ I2C：INA226×3（GPIO16／17）
-  │   └ LED：STAT（GPIO42）、ERROR（GPIO41）
+  │   └ LED：STAT（GPIO42）、ERROR（GPIO41）、TAIL_OK（GPIO6）
   ├ U203 TPS3823-33 ─ ESP32 EN（WDI←GPIO15）
   ├ U206 TCAN3413 ─ CR101・R101 120 Ω ─ J101（Tail行き）／J102（計測基板行き）
   ├ R602 120 Ω ─ JOY_SUP（常時給電）─┬─ U641 ADS7038（AVDD＝ADCの基準）
@@ -108,7 +108,7 @@ KiCadプロジェクトはTailと同じ階層構成とし、Tailのシートを�
 参照番号の規則：
 
 - Tailと同じ回路の部品は、Tailと同じ参照番号を使う（例：U201、U501、R213）。
-- Cockpitで追加する部品は、各シートの未使用番号を使う（ESP32Core：R216、Power：Q501・R522、親：J102）。
+- Cockpitで追加する部品は、各シートの未使用番号を使う（ESP32Core：R216・R217・D210、Power：Q501・R522、親：J102）。
 - Inputsシートは6xx番台とする。60x＝共通（電源フィルタ・自己診断A）、61x＝ラダー、62x＝エレベーター、63x＝トリム、64x＝ADC周り（U641、自己診断B・ST_GNDを含む）、J601〜J603。Q601・R601は欠番とする。
 - Storageシートは7xx番台とする（U701、J701ほか。§8.14）。
 - 削除したTailの部品番号は欠番とし、再利用しない（BOMをTailと突き合わせやすくするため）。
@@ -178,7 +178,7 @@ ESP32CoreシートでのCockpitの変更は次の2点だけである。
 | 2 | 予備 | なし | 未接続（同上） | 未接続 | 設定しない |
 | 4 | CAN_TX | 出力 | U206 TXD、10 kΩプルアップ（R213） | HIGH（R213） | TWAIの初期化まで変えない |
 | 5 | CAN_RX | 入力 | U206 RXD | U206のRXDによる | TWAIの初期化まで変えない |
-| 6 | 予備 | なし | 未接続（CAN信号に挟まれる。使うなら低速・静的用途だけ） | 未接続 | 設定しない |
+| 6 | TAIL_OK LED（緑） | 出力 | 470 Ω（R217）。CAN信号に挟まれるので、PWMなどの速い切り替えはしない | Hi-Z（消灯） | LOW（消灯） |
 | 7 | CAN_STB | 出力 | U206 STB、10 kΩプルアップ（R214）。HIGH=スタンバイ、LOW=通常 | HIGH（R214） | HIGH（スタンバイ） |
 | 8 | SD_D3 | 双方向 | R713 22 Ω経由でJ701 DAT3。SDMMC 1ビットでは入力（プルなし）にし、R708のプルアップでHIGH。SDSPIへ切り替える場合はCS | Hi-Z（SD電源はOFF） | 入力、プルなし |
 | 9 | SD_CLK | 出力 | R710 22 Ω経由でJ701 CLK | Hi-Z（SD電源はOFF） | 入力、プルなし |
@@ -220,7 +220,7 @@ Tailの実回路（Hard `db9ee20` の回路図）と共通の機能は同じGPIO
 | 2 | 38 | 該当なし（予備） |
 | 4 | 4 | 同一 |
 | 5 | 5 | 同一 |
-| 6 | 6 | 該当なし（予備） |
+| 6 | 6 | TAIL_OK LED |
 | 7 | 7 | 同一 |
 | 8 | 12 | Cockpit固有 |
 | 9 | 17 | Cockpit固有（TailはICS_TX） |
@@ -246,7 +246,7 @@ Tailの実回路（Hard `db9ee20` の回路図）と共通の機能は同じGPIO
 | 48 | 25 | Cockpit固有 |
 
 - 割当の考え方：操舵に必須のADC用SPIには、ADC兼用でなく、CAN（モジュールピン4〜7）・USB（13・14）から遠い右辺のGPIO38〜40と下辺のGPIO47を使う（CANから16 mm以上、USBから13 mm以上）。任意機能のmicroSDは、残りのうちモジュール下辺に集まるGPIO9・10・13・14・48と、DAT3用のGPIO8に置く。
-- ESP-IDFがSDで避けるよう挙げるGPIO（0・3・45・46・19／20・26〜37・43／44）はSDに使わない。GPIO1・2はアンテナ側の上端なので使わない。配置の都合でSDのピンを入れ替える場合は、予備（1・2・6・18）を含めて同じ条件で選び直す。ADCの4本は変えない。
+- ESP-IDFがSDで避けるよう挙げるGPIO（0・3・45・46・19／20・26〜37・43／44）はSDに使わない。GPIO1・2はアンテナ側の上端なので使わない。配置の都合でSDのピンを入れ替える場合は、予備（1・2・18）を含めて同じ条件で選び直す。ADCの4本は変えない。
 - 電源投入時のグリッチ（Espressif設計ガイドの表）：GPIO1〜18には約60 µsのLOWグリッチがある（GPIO15・16はXTAL_32K_P・XTAL_32K_Nの名で載る。GPIO18はHIGHのグリッチもある）。USBのGPIO19・20にもHIGHのグリッチがある。SDの信号（GPIO8〜10・13）は、この間SD電源がOFF（ENのGPIO14もLOWでOFF側）なので無害。GPIO15（WDI）とGPIO16（I2C_SCL）にもLOWのグリッチが出る（WDIの起動時の扱いは§6.1、確認はVER-203）。ADCのSPI（GPIO38〜40・47）とSD_CD_N（GPIO48）は、リセット後は入力・プルなしで、グリッチも無い。ADCのCS（GPIO47）はR641でHIGH（非選択）に保たれる。
 - GPIO39・40（ADC_SCLK・ADC_MOSI）はJTAG（MTCK・MTDO）と兼用。既定ではJTAGはUSB側なので、普通のGPIOとして使える（gpio_reset_pin()が必要との報告あり）。
 - GPIO47・48は、N16R8ではVDD_SPIが3.3 Vなので3.3 V I/Oになる。R8V／R16V品では1.8 Vになるので、型番を変えない。
@@ -256,7 +256,7 @@ Tailの実回路（Hard `db9ee20` の回路図）と共通の機能は同じGPIO
 使わないピン：
 
 - GPIO3・45・46（ストラップ）とGPIO35〜37（PSRAM）は外部回路へつながない。
-- GPIO1・2・6・18は予備（未接続）。GPIO1・2はESP32Coreに階層ピンがあるので、親シートで未接続（no-connect）にする（§2.2）。
+- GPIO1・2・18は予備（未接続）。GPIO1・2はESP32Coreに階層ピンがあるので、親シートで未接続（no-connect）にする（§2.2）。
 
 旧草案（v0.3）のGPIO6・7＝ジョイスティック、GPIO10・11＝トリム、GPIO40＝CAN_STB、GPIO9＝TPS2116 ST、GPIO1・2＝INA226 ALERTは廃止する。INA226のALERTはTailと同じく未接続。
 
@@ -1094,10 +1094,17 @@ VDD ─ R709 10 kΩ ─┬─ J701.9 検出スイッチ ─ J701.10 → GND（�
 | USB_SEL（D503） | 緑 | 同上（VIN1非選択時） | 220 Ω（R512） | Power |
 | STAT（D205） | 緑 | GPIO42 | 470 Ω（R208） | ESP32Core |
 | ERROR（D204） | 赤 | GPIO41 | 330 Ω（R207） | ESP32Core |
+| TAIL_OK（D210） | 緑 | GPIO6。Tailとの通信を示す（[2026-12-29追加](../decisions/records/2026-12-29_cockpit-tail-ok-led.md)） | 470 Ω（R217） | ESP32Core |
 | RESET（D206） | 黄 | TPS3823 RESETをU202で反転 | 330 Ω（R211） | ESP32Core |
 | CAN_EN（D207） | 緑 | TCAN3413 STBをU205で反転 | 470 Ω（R215） | ESP32Core |
 
 TailのICS_5V・ELE_PWR・RUD_PWRの3個は対応する回路が無いため削除する。トリム押下などの入力状態はLEDで示さない（ファームウェアがSTAT/ERRORの点滅パターンで表す）。
+
+TAIL_OKは、Tailと通信できているかを示す。CAN_ENはトランシーバが有効なことしか示さず、相手がいなくても点灯するため、別に設ける。点灯の条件は次の案とする【未凍結】。
+
+- Tailが送る状態フレームを、決めた時間内に受信している間だけ点灯する。時間は未定（Tailの状態フレームのIDと周期が未決定のため）。
+- 送信のACKでは判定しない。計測基板など、バスにいるほかのノードもACKを返すので、Tailがいなくても点灯してしまう。
+- 起動時、バスオフ、受信の途絶では消灯する。受信の途絶でERRORも点けるかは未定。
 
 microSD用のLEDは増やさない。記録の状態は地上でSTATの点滅パターンで示し、ERRORは使わない（§12.6の12）。
 
@@ -1551,7 +1558,7 @@ microSDの回路は§8.14、記録が満たすべき要件は [loggerの要件](
 | 削除（v1.0作業版から） | Q601（AO3401A）・R601（100 kΩ）。欠番とし、番号を再利用しない（§2.2） |
 | 番号の変更（v1.5） | 旧C520（USB LDO出力 100 µF）→ C212、旧C521（EN 100 nF）→ C520。C521は欠番。Tailと同じ番号にした（[2026-12-28決定](../decisions/records/2026-12-28_cockpit-ref-numbers.md)） |
 | DNPの扱い | R216とC518はKiCadで「DNP」「BOMから除外」「位置ファイルから除外」を設定し、LCSC欄は空にする。Fabrication Toolkitは "EXCLUDE DNP": true とし、JLCへ上げる前に生成したBOM・CPLにR216とC518が無いことを確認する。BOM・CPLはCockpitのKiCadから生成する（Tailの `review/2026-12-15/pcba_bom_draft.csv` は旧版なので使わない） |
-| 手実装品の扱い | 手実装品と取付穴（H101〜H104）は、KiCadで「位置ファイルから除外」を設定する。表面の座標ファイルは、PCBAの165点だけになる。J701は、ほかの手実装品（U201、J501など）と同じくKiCadのLCSC欄を空にし、JLCのBOM・CPLに載せない。部品はLCSC（C719027）かDigiKeyで別に購入する |
+| 手実装品の扱い | 手実装品と取付穴（H101〜H104）は、KiCadで「位置ファイルから除外」を設定する。表面の座標ファイルは、PCBAの167点だけになる。J701は、ほかの手実装品（U201、J501など）と同じくKiCadのLCSC欄を空にし、JLCのBOM・CPLに載せない。部品はLCSC（C719027）かDigiKeyで別に購入する |
 | Tail BOMに無い新規品目 | DMP3056L-7、ADS7038QRTERQ1（C2876384）、TPS2553DBVR（C55266）、Hirose DM3D-SF（C719027）、470 kΩ（C23178）、10 nF（C57112）、S03B-XASK-1。ほかはすべてTailと同じ品番。v1.0作業版で新規だったAO3401Aは削除した |
 | 定数・接続の変更 | R501：5 mΩ（C393074）→ 10 mΩ（C316229）。D505・R514：+BATT_CTRLからENノードへ（値は3.3 kΩのまま） |
 | v1.0作業版からの定数変更 | R604：10 kΩ → 5.1 kΩ（JOY_REFの分圧から自己診断Aへ。§8.4）。R611・R621：5.1 kΩ → 3.3 kΩ（§8.4） |
@@ -1789,6 +1796,7 @@ OPEN-01〜OPEN-11は試作で決めること、OPEN-12〜OPEN-20はファーム�
 | 2026-12-29 | v1.14 | [部品4種類を安い部品に替えた](../decisions/records/2026-12-29_cheaper-parts.md)。ボタン、USBコネクタ、R504、青色LED。フットプリントと配線の変更はない |
 | 2026-12-29 | v1.15 | [電源のTVSとESD保護の変更](../decisions/records/2026-12-29_tvs-esd-parts.md)。D501をSMBJ13Aに替え、ESD321をESD441に統一。フットプリントと配線の変更はない |
 | 2026-12-29 | v1.16 | [裏面のシルク](../decisions/records/2026-12-29_back-silk-logo.md)に、ロゴとクレジットを入れた。回路・部品・配線の変更はない |
+| 2026-12-29 | v1.17 | [Tailとの通信を示すLED](../decisions/records/2026-12-29_cockpit-tail-ok-led.md)（TAIL_OK、D210・R217、GPIO6）を加えた。ほかの部品と配線は動かしていない |
 
 ### 19.1 v0.3からの主な変更
 
@@ -1826,7 +1834,7 @@ v1.0は同じ日の作業版で、Docsには掲載していない。v1.1では�
 | 自己診断の分圧 | JOY_REF（JOY_SUPの1/2） | 相補の分圧ST_A 0.338・ST_B 0.662と、ST_GND | §8.5 |
 | 判定と保持 | 変化率30 V/s。候補の間は最後の正常値を保持 | 変化率は約100片側スパン/s（ばね戻りの測定後に凍結）。候補をラッチし、候補が立つ10 ms前の値を保持。解除は連続50 msの正常 | §8.5、§12.4 |
 | ADCの変換順序 | 5 chを連続モードで巡回 | 1 kHzの周期（1 ms）で8変換。各ワイパ・RTNの直前に、その窓の外にある定電圧chを置く | §8.7 |
-| GPIO | ADC1に1・2・8〜10、JOY_EN_Nに13 | ADCのSPIに38〜40・47、microSDに8〜10・13・14・48。予備は1・2・6・18 | §4.2 |
+| GPIO | ADC1に1・2・8〜10、JOY_EN_Nに13 | ADCのSPIに38〜40・47、microSDに8〜10・13・14・48。予備は1・2・18（GPIO6はv1.17でTAIL_OK LEDに使った） | §4.2 |
 | CAN診断【未凍結】 | 0x222は生存通知・診断カウンタ | ADC・SD・TWAIの診断、起動報告、イベントを加える（SDの有無にかかわらず行う） | §7.10 |
 | JLC在庫による部品差し替え | USB4105-GF-A、ESD2CAN24DBZRQ1、NCCの電解（C518〜C520）、SRP5030TA-3R3M、TL3342F160QG | フットプリントを変えない代替品（Tailと共通、2026-12-18本人決定） | §15.1 |
 

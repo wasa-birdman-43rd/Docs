@@ -4,8 +4,8 @@ template_version: 1
 id: tail_control_board_spec
 title: Tail操舵基板 設計仕様
 date: 2026-10-01
-updated: 2026-12-28
-version: v1.4
+updated: 2026-12-29
+version: v1.5
 status: 確定
 targets: [tail]
 author: masakinumata
@@ -36,6 +36,7 @@ summary: CANで操舵指令を受け、KRS-5034HV 2台をICSで動かす基板�
 - 2026-12-18に差し替えを決めた6品目（USB201、CR101、C405・C406・C518・C519、L501、SW201・SW202）は、KiCadのLCSC欄も新しい品番になっている（[部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)）。JLC用のBOMは出し直していない。
 - 2026-12-23に、`3488f5b` のPCBのデータをスクリプトで読み、全101ネットが途切れなくつながっていること、銅の間隔が設計ルールの0.2 mm以上であることを確かめた（USB201の位置決め穴の周りの4か所だけ0.195 mm）。
 - 2026-12-28に、`5c918a6` の内容をKiCad 10.0.9のERCとDRCで調べた。未配線と、回路図とPCBの不一致は0件。除外済みを除くエラーは、ERCが9件（電源記号とピン種別の設定が8件、使っていないGPIO7のシートピンが1件）、DRCが2件（C517とR518のGNDパッドで、ベタとつながる線が1本だけ）。ERCの9件は、同じ日に回路図の記号だけを直して0件にした（`db9ee20`、[Hardの変更](https://github.com/wasa-birdman-43rd/Hard/pull/5)）。部品、ネットの接続、PCBは `5c918a6` と同じ。実機は確認していない。
+- 2026-12-29に、USB201のGNDランドを短くした（[Hardの変更](https://github.com/wasa-birdman-43rd/Hard/pull/12)、[USBランドの修正](../decisions/records/2026-12-29_tail-usb-land.md)）。DRCで除外していた、位置決め穴の周りのエラー4件は無くなった。部品、ネットの接続、配線は変えていない。
 - 回路を決めた理由は `decisions/records/`、古い章番号と参照番号との対応は§19.1と§19.2にある。
 
 ### 1.2 実回路で見つかった注意点
@@ -393,6 +394,8 @@ MCUから見て、ICS_TX（GPIO9）とICS_EN（GPIO11）は出力、ICS_RX（GPI
 ### 8.5 USB-C
 
 コネクタ：**GCT USB4105-GF-A-120**（USB201、LCSC C5184243。2026-12-18にUSB4105-GF-A（C3020560）の欠品で変更。同じ図面・同じランドで、シェル固定脚が0.95 mmから1.20 mmになる。[部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)）
+
+ランド：GNDの端子（A1・B12、A12・B1）は、位置決め穴の側だけを0.06 mm短くする（1.15→1.09 mm）。メーカー推奨のままだと穴との間隔が0.194 mmで、基板の規則0.25 mmを満たさない（[USBランドの修正](../decisions/records/2026-12-29_tail-usb-land.md)）。
 
 動作モード：USB 2.0デバイス専用。
 
@@ -811,6 +814,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | 2026-12-28 | v1.2 | F401・F402を保持7 A品へ替え、C212とC520を足した（[発注前の修正](../decisions/records/2026-12-28_tail-pre-order-fixes.md)）。対象の実回路を `5c918a6` に変えた |
 | 2026-12-28 | v1.3 | 2026-12-23に決めた [loggerの記録方針](../decisions/records/2026-12-23_logger-policy.md) を反映。記録は基板内に残さず、状態を約50 HzでCANへ送る |
 | 2026-12-28 | v1.4 | [トリムの再同期と連番の決定](../decisions/records/2026-12-28_trim-resync.md) を反映。Tailは受けたトリムを保持し、CANで送り返す。回路・基板の変更はない |
+| 2026-12-29 | v1.5 | [USBランドの修正](../decisions/records/2026-12-29_tail-usb-land.md) を反映。USB201のGNDランドを0.06 mm短くした。回路・部品・配線の変更はない |
 
 ### 19.1 旧版の章番号との対応
 

@@ -5,7 +5,7 @@ id: cockpit_control_board_spec
 title: Cockpit操舵基板 設計仕様
 date: 2026-10-04
 updated: 2026-12-29
-version: v1.13
+version: v1.14
 status: 確定
 targets: [cockpit]
 author: masakinumata
@@ -272,7 +272,7 @@ v1.0作業版の内蔵ADC用の割当（GPIO1・2＝ワイパ、GPIO8＝JOY_REF�
 | +BATT_PROT | F501 → Q501 | +BATT_RAWからQ501の降下（0.33 Aで約23 mV）を引いた値 | 設計0.35 A（計算） | F501 PTC、Q501 逆接PMOS、D501 SMBJ14A |
 | +BATT | R501の後 | 同上 | 設計0.35 A（計算） | 上流と同じ |
 | +BATT_CTRL | FB501の後 | 同上 | 設計0.35 A（計算） | 上流と同じ |
-| VDD_LiPo | U501 LMR51420YDDCR → R502 | 3.21 / 3.315 / 3.42 V | 設計0.5 A | U501の過電流保護（値は未確認） |
+| VDD_LiPo | U501 LMR51420YDDCR → R502 | 3.22 / 3.327 / 3.43 V | 設計0.5 A | U501の過電流保護（値は未確認） |
 | VDD_USB | U204 AMS1117-3.3 | 標準3.3 V。最小と最大は未確認 | 未確認 | VBUSのD208 ESD441DPYR |
 | VDD | U504 TPS2116DRLR → R506 | 入力（VDD_LiPoかVDD_USB）による | 典型0.12〜0.21 A、ピーク約0.35 A（計算）。設計0.5 A | U203が2.86〜3.00 Vでリセット |
 | JOY_SUP | VDD → R602 120 Ω | 3.04〜3.32 V（計算） | 最大約1.5 mA（計算） | R602で電流を制限 |
@@ -302,8 +302,8 @@ J501 2S LiPo（VH 2極、1=BAT+、2=GND）
   FB501 MPZ2012S101ATD25（100 Ω@100 MHz）
   │ +BATT_CTRL ─ C519 100 µF/25 V、C502 10 µF/25 V、C503 100 nF
   ├─ SW501 → EN（R505 100 kΩ、C520 100 nF → GND、D505 CTRL（R514 3.3 kΩ））
-  U501 LMR51420YDDCR（1.1 MHz、L501 3.3 µH、FB 100 k / 22.1 k）
-  │ 3.315 V（C504・C505 10 µF）
+  U501 LMR51420YDDCR（1.1 MHz、L501 3.3 µH、FB 100 k / 22 k）
+  │ 3.327 V（C504・C505 10 µF）
   R502 10 mΩ（U503 INA226 0x45）
   │ VDD_LiPo ─ D506 BUCK（R515）
   U504 TPS2116 VIN1（優先）        USB VBUS → U204 AMS1117-3.3 → VDD_USB（C207 10 µF、C514 1 µF、C212 100 µF）→ VIN2
@@ -344,10 +344,10 @@ Tailと同一の回路・定数。2Sで成立することを確認した（TIデ
 | 項目 | 値 | 2Sでの確認 |
 |---|---|---|
 | IC | TI LMR51420YDDCR（U501、1.1 MHz・軽負荷時PFM、LCSC C5383002） | 推奨入力4.5〜36 V、絶対最大38 V。2S（6.0〜8.4 V）は範囲内 |
-| 出力 | 3.315 V（VREF 0.600 V、R503 100 kΩ / R504 22.1 kΩ） | 公差込み3.21〜3.42 V。下限でもTPS3823の上限3.00 Vより高い |
+| 出力 | 3.327 V（VREF 0.600 V、R503 100 kΩ / R504 22 kΩ。[2026-12-29変更](../decisions/records/2026-12-29_cheaper-parts.md)） | 公差込み3.22〜3.43 V。下限でもTPS3823の上限3.00 Vより高い |
 | インダクタ | Bourns SRP5030T-3R3M（L501、LCSC C189931、3.3 µH、Irms 5 A、Isat 8 A、DCR 38 mΩ）。SRP5030TA-3R3M（DCR 32 mΩ）の欠品で、同シリーズの非車載品へ替えた（2026-12-18、Tailと同じ）。外形・ランドは同じ | リップル電流は6.0 Vで0.41 A、8.4 Vで0.55 A（3Sの0.67 Aより小さい） |
 | 入力 | C502 10 µF/25 V 1206、C503 100 nF、C519 100 µF/25 V電解 | 未確認 |
-| 出力 | C504・C505 10 µF 0805 | TIの推奨表（1.1 MHz・3.3 V：3.3 µH、2×10 µF、100 k/22.1 k）と一致 |
+| 出力 | C504・C505 10 µF 0805 | TIの推奨表（1.1 MHz・3.3 V：3.3 µH、2×10 µF、100 k/22.1 k）と、R504以外は一致 |
 | ブートストラップ | C501 100 nF | 未確認 |
 | オン・オフ時間 | 6.0 Vで502/407 ns、8.4 Vで359/550 ns | 最小オン70 ns、最小オフ150 nsに対し十分な余裕 |
 | EN | SW501（SK-12D11VG3）で+BATT_CTRLへ、R505 100 kΩでGND、C520 100 nF（Tailと同じ）、**D505＋R514（CTRL LED、Tailから移設）** | ON時EN=6.0〜8.4 V（VIN+0.3 V以内、起動保証1.36 V超）。C520はR505と時定数10 ms。D505・R514が並列のため、OFF後に停止しきい値（1.08〜1.22 V）へ達するまでの保持は約8〜9 ms（LEDが無ければ約16〜20 ms）で、振動による接点の瞬断（ms以下）で降圧が再起動するのを防ぐ。C520はU501の5番ピン（EN）の近くに置く。Tailでは空きが無く離れた位置にあるので、複製の後に動かす（Tailと同じC14663、50 V） |
@@ -585,7 +585,7 @@ CAN診断は、microSDの有無にかかわらず強化する。計測基板がC
 | ジョイスティック入力（2軸） | J601・J602、上端3.3 kΩ、下端1 kΩ、ワイパ10 nF（§8.3、§8.4） | ワイパ6.5〜80.0 %FS、RTN 6.1〜8.3 %FS（計算） | 窓±3 %FS、RTN±5 %、変化率が約100片側スパン/s超。100 ms続いたら確定（§8.5） |
 | 外付けADC | U641 ADS7038QRTERQ1（§8.4） | ST_A 0.3377、ST_B 0.6623、ST_GND 0（設計値） | CRC、ID、自己診断、BOR、読み戻し、SPIのタイムアウト。100 ms続いたら確定（§8.6） |
 | エレベータートリム | J603、プルアップ10 kΩ、直列1 kΩ、100 nF（§8.11） | 開放でHIGH、押下でLOW | 3 sを超える連続押下で固着（§8.12） |
-| USB-C | USB201 GCT USB4105-GF-A-120（§8.13） | VBUS 5.0〜5.5 V | 検出しない |
+| USB-C | USB201 HRO TYPE-C-31-M-12（§8.13） | VBUS 5.0〜5.5 V | 検出しない |
 | microSD | J701 Hirose DM3D-SF、U701 TPS2553DBVR（§8.14） | CDがLOWでカード挿入。SDMMC 1ビット、初期値10 MHz | CD、ドライバの戻り値、欠落数（§12.6） |
 
 ### 8.1 ジョイスティックとADCの前提
@@ -968,15 +968,15 @@ VDD ─ R632 10 kΩ ─┬─ J603.3 TRIM_DOWN
 
 | 項目 | 内容 |
 |---|---|
-| コネクタ | GCT USB4105-GF-A-120（USB201、LCSC C5184243）。USB 2.0デバイス専用 |
+| コネクタ | HRO TYPE-C-31-M-12（USB201、LCSC C165948）。USB 2.0デバイス専用。ランドはGCT USB4105用で、GCT USB4105-GF-A-120も載る（[2026-12-29変更](../decisions/records/2026-12-29_cheaper-parts.md)） |
 | CC1 / CC2 | 各5.1 kΩでGND（R201/R202）＋ESD441DPYR（D209/D203） |
 | D+ / D− | 22 Ω直列（R204/R205）＋ESD321DPYR（D201/D202）→ GPIO20 / GPIO19 |
 | VBUS | ESD441DPYR（D208）、10 µF（C206）→ AMS1117-3.3（U204）→ VDD_USB（10 µF、C207） |
 | シールド | 330 Ω ∥ 100 nF（R206/C203）でGND |
 
-- USB4105-GF-A（固定脚0.95 mm）がJLC・LCSCとも在庫0だったため、同じ図面・同じランドの-120品（固定脚1.20 mm）を採用した（2026-12-18、Tailと同じ）。-120品の固定脚も1.6 mm基板を貫通しないので、めっき穴へのはんだ充填で固定する。
+- 手実装や交換にはGCT USB4105-GF-A-120も使える。経緯：USB4105-GF-A（固定脚0.95 mm）がJLC・LCSCとも在庫0だったため、同じ図面・同じランドの-120品（固定脚1.20 mm）を採用した（2026-12-18、Tailと同じ）。-120品の固定脚も1.6 mm基板を貫通しないので、めっき穴へのはんだ充填で固定する。
 - USB201のGNDランド（A1・B12、A12・B1）は、位置決め穴の側だけを0.06 mm短くする（1.15→1.09 mm）。メーカー推奨のままだと穴との間隔が0.194 mmで、基板の規則0.25 mmを満たさない（[再レビューの反映](../decisions/records/2026-12-29_cockpit-second-review.md)）。
-- 発注直前にJLCPCBでUSB4105-GF-A-120、ESD441DPYR（C53161160）の在庫をもう一度確認する。ESD441が欠品の場合、CC1/CC2（3.3 V系）はESD321DPYR（同一フットプリント）へ置き換えられるが、VBUS（5 V）にはVRWM 5.5 V以上の品を選ぶ。
+- 発注直前にJLCPCBでTYPE-C-31-M-12、ESD441DPYR（C53161160）の在庫をもう一度確認する。ESD441が欠品の場合、CC1/CC2（3.3 V系）はESD321DPYR（同一フットプリント）へ置き換えられるが、VBUS（5 V）にはVRWM 5.5 V以上の品を選ぶ。
 
 ### 8.14 診断記録用microSD（Storageシート）
 
@@ -1080,7 +1080,7 @@ VDD ─ R709 10 kΩ ─┬─ J701.9 検出スイッチ ─ J701.10 → GND（�
 
 状態: 要実測
 
-色の意味は共通規格（緑=通常・主電源、青=USB・補助、黄=過渡、赤=異常）に従う（[LEDの色の決定](../decisions/records/2026-12-12_led-colors.md)）。TailのLEDのうちCockpitに対応する回路があるものだけを残し、計12個とする。部品はすべて0805、Tailと同一品番。
+色の意味は共通規格（緑=通常・主電源、青=USB・補助、黄=過渡、赤=異常）に従う（[LEDの色の決定](../decisions/records/2026-12-12_led-colors.md)）。ただし、初回の基板では青を使わず、USB側の表示も緑にする（[2026-12-29変更](../decisions/records/2026-12-29_cheaper-parts.md)）。TailのLEDのうちCockpitに対応する回路があるものだけを残し、計12個とする。部品はすべて0805、Tailと同一品番。
 
 | LED | 色 | 接続・駆動 | 直列抵抗 | シート |
 |---|---|---|---|---|
@@ -1088,10 +1088,10 @@ VDD ─ R709 10 kΩ ─┬─ J701.9 検出スイッチ ─ J701.10 → GND（�
 | CTRL（D505） | 緑 | **SW501の後（ENノード）**。SW501がONの間だけ点灯 | 3.3 kΩ（R514） | Power |
 | BUCK（D506） | 緑 | 降圧出力シャント後のVDD_LiPo | 470 Ω（R515） | Power |
 | VDD（D508） | 緑 | ロジック電源VDD | 470 Ω（R517） | Power |
-| VBUS（D511） | 青 | USB VBUS | 1 kΩ（R520） | Power |
-| USB_3V3（D512） | 青 | AMS1117出力VDD_USB | 220 Ω（R521） | Power |
+| VBUS（D511） | 緑 | USB VBUS | 1 kΩ（R520） | Power |
+| USB_3V3（D512） | 緑 | AMS1117出力VDD_USB | 220 Ω（R521） | Power |
 | BAT_SEL（D502） | 緑 | TPS2116 STをU507で反転して駆動（VIN1選択時） | 470 Ω（R510） | Power |
-| USB_SEL（D503） | 青 | 同上（VIN1非選択時） | 220 Ω（R512） | Power |
+| USB_SEL（D503） | 緑 | 同上（VIN1非選択時） | 220 Ω（R512） | Power |
 | STAT（D205） | 緑 | GPIO42 | 470 Ω（R208） | ESP32Core |
 | ERROR（D204） | 赤 | GPIO41 | 330 Ω（R207） | ESP32Core |
 | RESET（D206） | 黄 | TPS3823 RESETをU202で反転 | 330 Ω（R211） | ESP32Core |
@@ -1103,7 +1103,7 @@ microSD用のLEDは増やさない。記録の状態は地上でSTATの点滅パ
 
 - **CTRL（D505）はTailと接続先を変える**（2026-12-18決定）。Tailの+BATT_CTRLのままだと、SW501を切ってもBATとCTRLの2個が点灯し続けて電池を消費する。CockpitではPTCが入力の先頭にあるため、BAT（+BATT）とCTRL（+BATT_CTRL）はほぼ同じ情報になる。そこでCTRLをENノードへ移して「SW ON」の表示にする。SW501を切ると、点灯して電池を消費するのはBATだけになる。
 - BAT・CTRLの抵抗はTailと同じ3.3 kΩとする。2S（6.0〜8.4 V）で約0.9〜1.7 mA（Vf 2.9 Vと仮定）。Tailで使う緑LED（KENTO KT-0805G）は高輝度品で、3.3 V駆動の緑（470 Ω、0.2〜1.5 mA）と同程度の明るさになる。SW501がOFFのときの消費はBATの約1.4 mAで、満充電の1000 mAhの電池なら約1か月で空になる。使用後の残量が少なければ1〜2週間で過放電域（3.0 V/セル未満）に入る（使用後は電池を外す、§14.1）。
-- Tailの監査で、3.3 V駆動の赤（ERROR、330 Ω）が最も暗く、青（220 Ω）は電圧の余裕が約0.2 Vしかないことが分かった。Tailの初号機で昼光下の視認性を確認し、Tailが抵抗値を変える場合はCockpitも同じ値にする（候補：R207 220 Ω、R512・R521 120 Ω）。
+- Tailの監査で、3.3 V駆動の赤（ERROR、330 Ω）が最も暗く、青（220 Ω）は電圧の余裕が約0.2 Vしかないことが分かった（青は2026-12-29に緑へ替えた）。Tailの初号機で昼光下の視認性を確認し、Tailが抵抗値を変える場合はCockpitも同じ値にする（候補：R207 220 Ω、R512・R521 120 Ω）。
 
 診断データはCANの0x022・0x222（§7.7、§7.10）とmicroSD（§12.6）に出す。
 
@@ -1142,7 +1142,7 @@ microSD用のLEDは増やさない。記録の状態は地上でSTATの点滅パ
 | J701 | Hirose DM3D-SF | 8 | DAT1 | R706でプルアップ。GPIOへつながない |
 | J701 | Hirose DM3D-SF | 9 | 検出スイッチ | R714 1 kΩ → GPIO48。検出スイッチの2端子は、どちらをGNDにしてもよい |
 | J701 | Hirose DM3D-SF | 10 | 検出スイッチのGND側 | GND |
-| USB201 | GCT USB4105-GF-A-120 | USB-Cの標準配列 | VBUS、D+、D−、CC1、CC2、GND | PC（§8.13） |
+| USB201 | HRO TYPE-C-31-M-12 | USB-Cの標準配列 | VBUS、D+、D−、CC1、CC2、GND | PC（§8.13） |
 
 ### 10.1 用途と実装
 
@@ -1155,7 +1155,7 @@ microSD用のLEDは増やさない。記録の状態は地上でSTATの点滅パ
 | J602 | エレベーター用ジョイスティック | JST XA S03B-XASK-1（横型） | 3 | 手実装 |
 | J603 | エレベータートリム UP/DOWN | JST XA S03B-XASK-1（横型） | 3 | 手実装 |
 | J701 | 診断記録用microSD | Hirose DM3D-SF（Push-Pull、検出スイッチ付き） | 8＋検出 | 手実装（B面） |
-| USB201 | 書込み・デバッグ・USB給電 | GCT USB4105-GF-A-120 | USB-C | PCBA |
+| USB201 | 書込み・デバッグ・USB給電 | HRO TYPE-C-31-M-12 | USB-C | PCBA |
 
 - I2C表示器（OLED）用コネクタは設けない（2026-12-18決定）。UARTデバッグヘッダもTailと同じく設けない（回路図の階層ピンのみ）。
 - CANだけを4極とし、3極のジョイスティック・トリムとハウジングの極数で誤挿入を防ぐ。ジョイスティック2個とトリムは同じ3極なので、シルク・ハーネスのラベル・色・長さで区別する（差し違えは運用で防ぐ。2026-12-18決定。§14.1）。
@@ -1514,14 +1514,14 @@ microSDの回路は§8.14、記録が満たすべき要件は [loggerの要件](
 | D611・D621・D631・D632 | ESD321DPYR | C2868952 | 入力ESD。PCBA | Tailと同じ品番 | 未確認 |
 | U701 | TI TPS2553DBVR（末尾-1品と取り違えない） | C55266（Extended） | SD電源スイッチ。PCBA | [microSD](../decisions/records/2026-12-18_cockpit-microsd.md) | 未確認 |
 | D701〜D704 | ESD321DPYR | C2868952 | microSD ESD。PCBA | [microSD](../decisions/records/2026-12-18_cockpit-microsd.md) | 未確認 |
-| USB201 | GCT USB4105-GF-A-120 | C5184243 | USBコネクタ。PCBA | [在庫による差し替え](../decisions/records/2026-12-18_jlc-common-parts.md) | 未確認 |
-| SW201・SW202 | E-Switch TL3342F260QG | C2886894 | ボタン。PCBA | [在庫による差し替え](../decisions/records/2026-12-18_jlc-common-parts.md) | 未確認 |
+| USB201 | HRO TYPE-C-31-M-12 | C165948 | USBコネクタ。PCBA | [部品の変更](../decisions/records/2026-12-29_cheaper-parts.md) | GCT USB4105-GF-A-120（C5184243） |
+| SW201・SW202 | XKB TS-1187A-B-A-B | C318884 | ボタン。PCBA | [部品の変更](../decisions/records/2026-12-29_cheaper-parts.md) | E-Switch TL3342F260QG（C2886894） |
 | SW501 | SK-12D11VG3 | なし（JLCで実装しない） | 電源スイッチ。手実装 | Tailと共通 | 未確認 |
 | J501 | JST B2P-VH | なし（JLCで実装しない） | 電源コネクタ。手実装 | Tailと共通 | 未確認 |
 | J101・J102 | JST S04B-XASK-1（横型） | なし（JLCで実装しない） | CANコネクタ。手実装 | [横型コネクタ](../decisions/records/2026-12-18_can-connector-side-entry.md) | 未確認 |
 | J601〜J603 | JST S03B-XASK-1（横型） | なし（JLCで実装しない） | 入力コネクタ。手実装 | [ジョイスティック入力](../decisions/records/2026-12-18_cockpit-joystick-circuit.md) | 未確認 |
 | J701 | Hirose DM3D-SF（Push-Pull、検出スイッチ付き） | C719027（LCSCかDigiKeyで別に購入） | microSDソケット。手実装（B面） | [ソケットの選定](../decisions/records/2026-12-29_cockpit-microsd-socket.md) | Amphenol 1140084168（C3195424、同じフットプリント） |
-| D2xx・D5xx | KENTO KT-0805G／B／Y、赤NCD0805R1（Tailと同一） | C2297ほか | LED。PCBA | Tailと共通 | 未確認 |
+| D2xx・D5xx | KENTO KT-0805G／Y、赤NCD0805R1（Tailと同一） | C2297ほか | LED。PCBA | Tailと共通 | 未確認 |
 
 部品はTail（Hard `db9ee20`）と同じ品番・LCSC番号を使う。2026-12-18にTailと共通で差し替えた6品目も、`db9ee20` では新しい品番になっている（§15.1、[在庫による差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)）。抵抗・コンデンサは0603中心のLCSC Basic品。LCSC番号は過去の調査値を含むため、発注時にJLCPCBの部品ページでMPN・在庫・Basic／Extendedを確認する。
 
@@ -1785,6 +1785,7 @@ OPEN-01〜OPEN-11は試作で決めること、OPEN-12〜OPEN-20はファーム�
 | 2026-12-29 | v1.11 | [microSD短絡時の扱い](../decisions/records/2026-12-29_cockpit-sd-series-resistor.md) を反映。§8.14に計算の結果を、VER-602に記録する値を加えた。回路・部品・基板の変更はない |
 | 2026-12-29 | v1.12 | [内層の銅箔](../decisions/records/2026-12-29_inner-copper-half-oz.md)を0.5 ozに改めた。回路・部品・配線の変更はない |
 | 2026-12-29 | v1.13 | [コンデンサ3種類を基本部品に替えた](../decisions/records/2026-12-29_basic-capacitors.md)。§8のLCSC品番を改めた。値、大きさ、配線の変更はない |
+| 2026-12-29 | v1.14 | [部品4種類を安い部品に替えた](../decisions/records/2026-12-29_cheaper-parts.md)。ボタン、USBコネクタ、R504、青色LED。フットプリントと配線の変更はない |
 
 ### 19.1 v0.3からの主な変更
 

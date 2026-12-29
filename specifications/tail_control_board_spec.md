@@ -5,7 +5,7 @@ id: tail_control_board_spec
 title: Tail操舵基板 設計仕様
 date: 2026-10-01
 updated: 2026-12-29
-version: v1.6
+version: v1.7
 status: 確定
 targets: [tail]
 author: masakinumata
@@ -114,7 +114,7 @@ MCUはESP32-S3-WROOM-1-N16R8（U201）。B面に手実装する。
 | +BATT | J501（3S LiPo）→ R501 | 最小と標準は未確認。最大12.6 V（満充電） | 共通経路10 A程度を検討の目安とする | D501 SMBJ14A（J501とR501の間）。基板上に主ヒューズと逆接保護は無い |
 | ELE_PWR、RUD_PWR | +BATT → R401 → F401、+BATT → R402 → F402 | +BATTと同じ | 各3.9 A（想定） | F401・F402 BSMD2920L-700-24V、D401・D403 SMBJ14A |
 | +BATT_CTRL | +BATT → F501 → FB501 | +BATTと同じ | F501の保持電流1.5 A | F501 1812L150/24MR。逆接保護は無い |
-| VDD_LiPo | U501 LMR51420YDDCR → R502 | 標準3.315 V。最小と最大は未確認 | 未確認 | U501の過電流保護（値は未確認） |
+| VDD_LiPo | U501 LMR51420YDDCR → R502 | 標準3.327 V。最小と最大は未確認 | 未確認 | U501の過電流保護（値は未確認） |
 | +5V（ICS用） | U505 TPS7B6950DBVR | 標準5 V。最小と最大は未確認 | 150 mA級 | F501をVDD_LiPoと共用 |
 | VDD_USB | U204 AMS1117-3.3 | 標準3.3 V。最小と最大は未確認 | 未確認 | VBUSのD208 ESD441DPYR |
 | VDD | U504 TPS2116DRLR → R506 | 入力（VDD_LiPoかVDD_USB）による | 未確認 | U203が2.86〜3.00 Vでリセット |
@@ -174,10 +174,10 @@ F501の直後、C519とU501・U505への分岐より手前に、FB501（0805）�
 |---|---|
 | IC | TI LMR51420YDDCR（U501） |
 | 入力 | +BATT_CTRL |
-| 出力 | 公称3.315 V（R502の前） |
+| 出力 | 公称3.327 V（R502の前） |
 | スイッチング周波数 | 1.1 MHz |
 | インダクタ | Bourns **SRP5030T-3R3M**（LCSC C189931）、3.3 µH、Irms 5 A、Isat 8 A、DCR 38 mΩ（2026-12-18にSRP5030TA-3R3Mの欠品で変更。同シリーズの非車載品で外形・ランドは同じ。[部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)） |
-| FB分圧抵抗（上側／下側） | R503 100 kΩ / R504 22.1 kΩ |
+| FB分圧抵抗（上側／下側） | R503 100 kΩ / R504 22 kΩ（[2026-12-29変更](../decisions/records/2026-12-29_cheaper-parts.md)） |
 | CB | C501 100 nF、CB-SW間 |
 | 入力コンデンサ | C502 10 µF（1206）、C503 100 nF、C519 100 µF電解 |
 | 出力コンデンサ | C504・C505 10 µF ×2（0805）。インダクタ、分圧抵抗とともに、TIの推奨表（1.1 MHz・3.3 V）と一致 |
@@ -322,7 +322,7 @@ CANコネクタはXA 4極とし、他のXA 3極とはハウジング形状を変
 | --- | --- | --- | --- |
 | ICS（サーボ2台） | 送信U301 TXU0101DBVR、受信U302 SN74LVC1G97DBVR、R302 2.2 kΩプルアップ（§8.3） | 115200 bps、8E1、非反転。SIOは5 V | 未定 |
 | サーボの電源 | 3S LiPo直結、シャント10 mΩ（§8.2、§5.9） | 各3.9 A想定（測定レンジは約±8.19 A） | 未定 |
-| USB-C | USB201 GCT USB4105-GF-A-120、直列22 Ω（§8.5） | USB 2.0デバイス | 検出しない |
+| USB-C | USB201 HRO TYPE-C-31-M-12、直列22 Ω（§8.5） | USB 2.0デバイス | 検出しない |
 
 ### 8.1 サーボとICS
 
@@ -393,7 +393,7 @@ MCUから見て、ICS_TX（GPIO9）とICS_EN（GPIO11）は出力、ICS_RX（GPI
 
 ### 8.5 USB-C
 
-コネクタ：**GCT USB4105-GF-A-120**（USB201、LCSC C5184243。2026-12-18にUSB4105-GF-A（C3020560）の欠品で変更。同じ図面・同じランドで、シェル固定脚が0.95 mmから1.20 mmになる。[部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)）
+コネクタ：**HRO TYPE-C-31-M-12**（USB201、LCSC C165948。[2026-12-29変更](../decisions/records/2026-12-29_cheaper-parts.md)）。ランドはGCT USB4105用で、手実装や交換にはGCT USB4105-GF-A-120（LCSC C5184243）も使える（2026-12-18にUSB4105-GF-A（C3020560）の欠品で変更。同じ図面・同じランドで、シェル固定脚が0.95 mmから1.20 mmになる。[部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md)）
 
 ランド：GNDの端子（A1・B12、A12・B1）は、位置決め穴の側だけを0.06 mm短くする（1.15→1.09 mm）。メーカー推奨のままだと穴との間隔が0.194 mmで、基板の規則0.25 mmを満たさない（[USBランドの修正](../decisions/records/2026-12-29_tail-usb-land.md)）。
 
@@ -437,6 +437,8 @@ LEDの色は全基板で共通にする。GPIOで動かすのはSTATとERRORだ�
 
 本番飛行時（USB未接続、正常な定常動作）には緑色のみが点灯・点滅する構成を目指す。黄色は継続的な正常通信や定常状態の表示に使用しない。点灯し続ける初期化などは正常完了と区別する。青色LEDは他色との輝度バランスに配慮する。
 
+CockpitとTailの初回の基板では青を使わず、USB側の表示も緑にする（[2026-12-29変更](../decisions/records/2026-12-29_cheaper-parts.md)）。USBをつないでいないときは、この3個は点灯しない。
+
 ### 9.2 テールのLED構成
 
 LEDは15個で、すべて0805。
@@ -447,13 +449,13 @@ LEDは15個で、すべて0805。
 | CTRL | D505 | 緑 | +BATT_CTRL（F501・FB501の後） | R514 3.3 kΩ |
 | BUCK | D506 | 緑 | R502後段（VDD_LiPo） | R515 470 Ω |
 | ICS_5V | D507 | 緑 | TPS7B6950出力（+5V） | R516 1 kΩ |
-| VBUS | D511 | 青 | USB VBUS | R520 1 kΩ |
-| USB_3V3 | D512 | 青 | AMS1117出力（VDD_USB） | R521 220 Ω |
+| VBUS | D511 | 緑 | USB VBUS | R520 1 kΩ |
+| USB_3V3 | D512 | 緑 | AMS1117出力（VDD_USB） | R521 220 Ω |
 | VDD | D508 | 緑 | R506後段のVDD | R517 470 Ω |
 | ELE_PWR | D509 | 緑 | F401の後（コネクタ側）。PTCが切れると消える | R518 3.3 kΩ |
 | RUD_PWR | D510 | 緑 | F402の後（コネクタ側）。PTCが切れると消える | R519 3.3 kΩ |
 | BAT_SEL | D502 | 緑 | TPS2116 STをU507で反転して駆動。VIN1を選択中に点灯 | R510 470 Ω |
-| USB_SEL | D503 | 青 | 同上。VIN1を選択していないときに点灯 | R512 220 Ω |
+| USB_SEL | D503 | 緑 | 同上。VIN1を選択していないときに点灯 | R512 220 Ω |
 | CAN_EN | D207 | 緑 | TCAN3413 STBをU205で反転。LOW（通常モード）で点灯 | R215 470 Ω |
 | STAT | D205 | 緑 | GPIO42。正常動作を、目で見える周期の点滅で示す | R208 470 Ω |
 | RESET | D206 | 黄 | TPS3823 RESETをU202で反転。リセット中に点灯 | R211 330 Ω |
@@ -502,7 +504,7 @@ USB未接続の正常運用でバッテリー側追加電流は約20～25 mAを�
 | J402 | JST B03B-XASK-1（縦型） | 1 | ICS_SIG | ラダーサーボ（サーボ側はKRS純正コネクタ） |
 | J402 | JST B03B-XASK-1（縦型） | 2 | RUD_PWR | ラダーサーボ（サーボ側はKRS純正コネクタ） |
 | J402 | JST B03B-XASK-1（縦型） | 3 | GND | ラダーサーボ（サーボ側はKRS純正コネクタ） |
-| USB201 | GCT USB4105-GF-A-120 | USB-Cの標準配列 | VBUS、D+、D−、CC1、CC2、GND | PC（§8.5） |
+| USB201 | HRO TYPE-C-31-M-12 | USB-Cの標準配列 | VBUS、D+、D−、CC1、CC2、GND | PC（§8.5） |
 
 ### 10.1 用途と配置
 
@@ -653,8 +655,8 @@ LCSC品番は、実回路のPCBの部品欄による。
 | C405・C406・C519 | ニチコン UCD1E101MCL1GS 100 µF/25 V | C250945 | 入力バルク | [部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md) | 未確認 |
 | C212 | ニチコン UCD1E101MCL1GS 100 µF/25 V | C250945 | U204の出力 | [発注前の修正](../decisions/records/2026-12-28_tail-pre-order-fixes.md) | 未確認 |
 | C520 | 100 nF 0603 | C14663 | SW501のENの保持 | [発注前の修正](../decisions/records/2026-12-28_tail-pre-order-fixes.md) | 未確認 |
-| USB201 | GCT USB4105-GF-A-120 | C5184243 | USB-Cコネクタ | [部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md) | USB4105-GF-A（固定脚0.95 mm） |
-| SW201・SW202 | E-Switch TL3342F260QG | C2886894 | BOOT、RESETボタン | [部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md) | TL3342F160QG |
+| USB201 | HRO TYPE-C-31-M-12 | C165948 | USB-Cコネクタ | [部品の変更](../decisions/records/2026-12-29_cheaper-parts.md) | GCT USB4105-GF-A-120（C5184243） |
+| SW201・SW202 | XKB TS-1187A-B-A-B | C318884 | BOOT、RESETボタン | [部品の変更](../decisions/records/2026-12-29_cheaper-parts.md) | E-Switch TL3342F260QG（C2886894） |
 | D201・D202 | ESD321DPYR | C2868952 | USB D+/D−のESD保護 | [実回路に合わせる決定](../decisions/records/2026-12-23_tail-spec-follows-board.md) | 未確認 |
 | D203・D208・D209・D402・D404 | ESD441DPYR | C53161160 | VBUS・CC・ICS_SIGのESD保護 | [実回路に合わせる決定](../decisions/records/2026-12-23_tail-spec-follows-board.md) | 未確認 |
 | U202・U205・U507 | SN74LVC1G14DBVR | C7835 | 状態表示のバッファ | [LEDの決定](../decisions/records/2026-12-12_led-visibility-and-buffers.md) | 未確認 |
@@ -694,7 +696,7 @@ VER-103〜VER-109は、2026-12-23にPCBのネットと配置を読んで、こ�
 | VER-201 | サーボを取り外す | サーボが接続されていない | 初回通電 | 未実施 |
 | VER-202 | 電流制限付き電源を使う | 電流制限を設定している。値は未定 | 初回通電 | 未実施 |
 | VER-203 | CONTROL_BAT | 未定（許容範囲を決める）。ネット名は+BATT_CTRL | 初回通電 | 未実施 |
-| VER-204 | 3.3V_MAIN | 公称3.315 V。許容範囲は未定。ネット名はVDD_LiPo | 初回通電 | 未実施 |
+| VER-204 | 3.3V_MAIN | 公称3.327 V。許容範囲は未定。ネット名はVDD_LiPo | 初回通電 | 未実施 |
 | VER-205 | 5V_ICS | 公称5 V。許容範囲は未定。ネット名は+5V | 初回通電 | 未実施 |
 | VER-206 | USB給電 | VDD_USBとVDDが出る。サーボ電源は出ない | 初回通電 | 未実施 |
 | VER-207 | TPS2116 | VDD_LiPoを優先し、着脱で切り替わる | 初回通電 | 未実施 |
@@ -816,6 +818,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | 2026-12-28 | v1.4 | [トリムの再同期と連番の決定](../decisions/records/2026-12-28_trim-resync.md) を反映。Tailは受けたトリムを保持し、CANで送り返す。回路・基板の変更はない |
 | 2026-12-29 | v1.5 | [USBランドの修正](../decisions/records/2026-12-29_tail-usb-land.md) を反映。USB201のGNDランドを0.06 mm短くした。回路・部品・配線の変更はない |
 | 2026-12-29 | v1.6 | [内層の銅箔](../decisions/records/2026-12-29_inner-copper-half-oz.md)を0.5 ozに改めた。回路・部品・配線の変更はない |
+| 2026-12-29 | v1.7 | [部品4種類を安い部品に替えた](../decisions/records/2026-12-29_cheaper-parts.md)。ボタン、USBコネクタ、R504、青色LED。フットプリントと配線の変更はない |
 
 ### 19.1 旧版の章番号との対応
 

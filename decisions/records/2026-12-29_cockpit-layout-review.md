@@ -5,9 +5,9 @@ id: 2026-12-29_cockpit-layout-review
 title: Cockpitの配線を見直し、R642をESP32側に置く
 date: 2026-12-29
 updated: 2026-12-29
-status: 提案
+status: 採用
 targets: [cockpit]
-decided_by: 未決定
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
 summary: 配線レビューを受けて、ADCのSPI、I2C、SDの配線を引き直す。MISOのプルアップR642をESP32側に、C506をU502の電源ピンの近くに置く
@@ -39,8 +39,8 @@ summary: 配線レビューを受けて、ADCのSPI、I2C、SDの配線を引き
 
 | 案 | 利点 | 欠点 | 結果 |
 | --- | --- | --- | --- |
-| 当てはまる所だけを直す | 電源まわりと部品の配置をほとんど変えない | 引き直した線の確認が要る | 検討中 |
-| 直さずに試作する | 作業がない | R642の問題は、試作では気付きにくい | 検討中 |
+| 当てはまる所だけを直す | 電源まわりと部品の配置をほとんど変えない | 引き直した線の確認が要る | 採用 |
+| 直さずに試作する | 作業がない | R642の問題は、試作では気付きにくい | 不採用 |
 
 ## 判断理由
 
@@ -57,7 +57,7 @@ summary: 配線レビューを受けて、ADCのSPI、I2C、SDの配線を引き
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.9 | §8.4の配置、§8.14の配線の表、§11.1の5 | 反映済み |
-| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/10) | Cockpitの基板データ | 未反映 |
+| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/10) | Cockpitの基板データ | 反映済み |
 
 ## 未決定のこと
 

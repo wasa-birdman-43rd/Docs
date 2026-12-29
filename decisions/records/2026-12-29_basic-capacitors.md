@@ -54,7 +54,7 @@ JLCPCBの実装では、特殊部品（Extended）1種類ごとに段取り費�
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.13 | §8のLCSC品番 | 反映済み |
-| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/13) | 回路図と基板のLCSC品番 | 未反映 |
+| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/13) | 回路図と基板のLCSC品番（`221e531`） | 反映済み |
 
 ## 未決定のこと
 

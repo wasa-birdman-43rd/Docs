@@ -51,7 +51,7 @@ summary: 費用を下げるため、電源のTVSを準基本部品のSMBJ13Aに�
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.15 | §4、§5、§8、§15 | 反映済み |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.8 | §5、§8.5、§15 | 反映済み |
-| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/15) | 回路図と基板の品番 | 未反映 |
+| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/15) | 回路図と基板の品番（`0d1bfbe`） | 反映済み |
 
 ## 未決定のこと
 

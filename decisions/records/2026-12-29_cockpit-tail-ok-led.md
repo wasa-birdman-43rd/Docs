@@ -46,7 +46,7 @@ CAN_EN（D207）はトランシーバが有効なことしか示さず、Tailが
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.17 | §4、§9、§15.2 | 反映済み |
-| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/17) | 回路図と基板 | 未反映 |
+| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/17) | 回路図と基板（`32d429f`） | 反映済み |
 | [Src](https://github.com/wasa-birdman-43rd/Src) | GPIO6の初期化と、受信に応じた点灯 | 未反映 |
 
 ## 未決定のこと

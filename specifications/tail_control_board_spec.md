@@ -5,7 +5,7 @@ id: tail_control_board_spec
 title: Tail操舵基板 設計仕様
 date: 2026-10-01
 updated: 2026-12-29
-version: v1.7
+version: v1.8
 status: 確定
 targets: [tail]
 author: masakinumata
@@ -111,8 +111,8 @@ MCUはESP32-S3-WROOM-1-N16R8（U201）。B面に手実装する。
 
 | 電源ネット | 供給元 | 電圧の最小・標準・最大 | 最大電流 | 保護 |
 | --- | --- | --- | --- | --- |
-| +BATT | J501（3S LiPo）→ R501 | 最小と標準は未確認。最大12.6 V（満充電） | 共通経路10 A程度を検討の目安とする | D501 SMBJ14A（J501とR501の間）。基板上に主ヒューズと逆接保護は無い |
-| ELE_PWR、RUD_PWR | +BATT → R401 → F401、+BATT → R402 → F402 | +BATTと同じ | 各3.9 A（想定） | F401・F402 BSMD2920L-700-24V、D401・D403 SMBJ14A |
+| +BATT | J501（3S LiPo）→ R501 | 最小と標準は未確認。最大12.6 V（満充電） | 共通経路10 A程度を検討の目安とする | D501 SMBJ13A（J501とR501の間）。基板上に主ヒューズと逆接保護は無い |
+| ELE_PWR、RUD_PWR | +BATT → R401 → F401、+BATT → R402 → F402 | +BATTと同じ | 各3.9 A（想定） | F401・F402 BSMD2920L-700-24V、D401・D403 SMBJ13A |
 | +BATT_CTRL | +BATT → F501 → FB501 | +BATTと同じ | F501の保持電流1.5 A | F501 1812L150/24MR。逆接保護は無い |
 | VDD_LiPo | U501 LMR51420YDDCR → R502 | 標準3.327 V。最小と最大は未確認 | 未確認 | U501の過電流保護（値は未確認） |
 | +5V（ICS用） | U505 TPS7B6950DBVR | 標準5 V。最小と最大は未確認 | 150 mA級 | F501をVDD_LiPoと共用 |
@@ -123,13 +123,13 @@ MCUはESP32-S3-WROOM-1-N16R8（U201）。B面に手実装する。
 
 ```text
 3S LiPo（満充電12.6 V）─ ハーネス側の主電源スイッチ ─ J501（JST VH 2極、1=BAT+、2=GND）
-  ├ D501 SMBJ14A → GND
+  ├ D501 SMBJ13A → GND
   R501 5 mΩ（U502 INA226 0x41）
   │ +BATT ─ C518 220 µF、D504 BAT（R513 3.3 kΩ）
   ├ R401 10 mΩ（U401 0x40）─ F401 PTC ─ ELE_PWR ─ J401
-  │                                       └ D401 SMBJ14A、C405 100 µF、D509 ELE_PWR（R518 3.3 kΩ）
+  │                                       └ D401 SMBJ13A、C405 100 µF、D509 ELE_PWR（R518 3.3 kΩ）
   ├ R402 10 mΩ（U402 0x44）─ F402 PTC ─ RUD_PWR ─ J402
-  │                                       └ D403 SMBJ14A、C406 100 µF、D510 RUD_PWR（R519 3.3 kΩ）
+  │                                       └ D403 SMBJ13A、C406 100 µF、D510 RUD_PWR（R519 3.3 kΩ）
   └ F501 PTC ─ FB501 ─ +BATT_CTRL ─ C519 100 µF、D505 CTRL（R514 3.3 kΩ）
         ├ SW501 → U501のEN（R505 100 kΩ、C520 100 nF → GND）
         ├ U501 LMR51420（3.3 V）─ R502 10 mΩ（U503 0x45）─ VDD_LiPo ─┐
@@ -408,7 +408,7 @@ CC:
 
 - D- -> ESP32-S3 GPIO19
 - D+ -> ESP32-S3 GPIO20
-- ESD保護：D+/D−にESD321DPYR（D201/D202）、VBUS・CC1・CC2にESD441DPYR（D208/D209/D203）
+- ESD保護：D+/D−（D201/D202）とVBUS・CC1・CC2（D208/D209/D203）にESD441DPYR（[2026-12-29変更](../decisions/records/2026-12-29_tvs-esd-parts.md)）
 - 各信号線に22 Ωの直列抵抗
 - GNDへのコンデンサは実回路に無い（フットプリントも無し）
 
@@ -650,14 +650,14 @@ LCSC品番は、実回路のPCBの部品欄による。
 | F501 | 1812L150/24MR | C142805 | 制御枝のPTC | [電源の決定](../decisions/records/2026-11-29_tail-power-sheet.md) | 未確認 |
 | FB501 | TDK MPZ2012S101ATD25 | C307776 | 制御電源のビーズ | [ビーズの実装](../decisions/records/2026-12-18_fb501-bead.md) | 0 Ω（CRCW08050000Z0EAHP） |
 | F401・F402 | BSMD2920L-700-24V | C48579159 | サーボ枝のPTC。保持電流は23 °Cで7.00 A、60 °Cで4.80 A、70 °Cで4.00 A | [発注前の修正](../decisions/records/2026-12-28_tail-pre-order-fixes.md) | 未確認 |
-| D401・D403・D501 | SMBJ14A | C315990 | 電源のTVS | [実回路に合わせる決定](../decisions/records/2026-12-23_tail-spec-follows-board.md) | 未確認 |
+| D401・D403・D501 | SMBJ13A | C19077567 | 電源のTVS | [部品の変更](../decisions/records/2026-12-29_tvs-esd-parts.md) | SMBJ14A（C315990） |
 | C518 | ニチコン UCD1E221MNL1GS 220 µF/25 V | C445468 | 入力バルク | [部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md) | 未確認 |
 | C405・C406・C519 | ニチコン UCD1E101MCL1GS 100 µF/25 V | C250945 | 入力バルク | [部品の差し替え](../decisions/records/2026-12-18_jlc-common-parts.md) | 未確認 |
 | C212 | ニチコン UCD1E101MCL1GS 100 µF/25 V | C250945 | U204の出力 | [発注前の修正](../decisions/records/2026-12-28_tail-pre-order-fixes.md) | 未確認 |
 | C520 | 100 nF 0603 | C14663 | SW501のENの保持 | [発注前の修正](../decisions/records/2026-12-28_tail-pre-order-fixes.md) | 未確認 |
 | USB201 | HRO TYPE-C-31-M-12 | C165948 | USB-Cコネクタ | [部品の変更](../decisions/records/2026-12-29_cheaper-parts.md) | GCT USB4105-GF-A-120（C5184243） |
 | SW201・SW202 | XKB TS-1187A-B-A-B | C318884 | BOOT、RESETボタン | [部品の変更](../decisions/records/2026-12-29_cheaper-parts.md) | E-Switch TL3342F260QG（C2886894） |
-| D201・D202 | ESD321DPYR | C2868952 | USB D+/D−のESD保護 | [実回路に合わせる決定](../decisions/records/2026-12-23_tail-spec-follows-board.md) | 未確認 |
+| D201・D202 | ESD441DPYR | C53161160 | USB D+/D−のESD保護 | [部品の変更](../decisions/records/2026-12-29_tvs-esd-parts.md) | ESD321DPYR（C2868952） |
 | D203・D208・D209・D402・D404 | ESD441DPYR | C53161160 | VBUS・CC・ICS_SIGのESD保護 | [実回路に合わせる決定](../decisions/records/2026-12-23_tail-spec-follows-board.md) | 未確認 |
 | U202・U205・U507 | SN74LVC1G14DBVR | C7835 | 状態表示のバッファ | [LEDの決定](../decisions/records/2026-12-12_led-visibility-and-buffers.md) | 未確認 |
 | SW501 | SK-12D11VG3 | なし（JLCで実装しない） | 降圧回路のスイッチ | [実回路に合わせる決定](../decisions/records/2026-12-23_tail-spec-follows-board.md) | 未確認 |
@@ -819,6 +819,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | 2026-12-29 | v1.5 | [USBランドの修正](../decisions/records/2026-12-29_tail-usb-land.md) を反映。USB201のGNDランドを0.06 mm短くした。回路・部品・配線の変更はない |
 | 2026-12-29 | v1.6 | [内層の銅箔](../decisions/records/2026-12-29_inner-copper-half-oz.md)を0.5 ozに改めた。回路・部品・配線の変更はない |
 | 2026-12-29 | v1.7 | [部品4種類を安い部品に替えた](../decisions/records/2026-12-29_cheaper-parts.md)。ボタン、USBコネクタ、R504、青色LED。フットプリントと配線の変更はない |
+| 2026-12-29 | v1.8 | [電源のTVSとESD保護の変更](../decisions/records/2026-12-29_tvs-esd-parts.md)。D401・D403・D501をSMBJ13Aに替え、ESD321をESD441に統一。フットプリントと配線の変更はない |
 
 ### 19.1 旧版の章番号との対応
 
@@ -905,8 +906,8 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | 対象 | 変更前の記述 | 実回路（今の記述） |
 | --- | --- | --- |
 | ICSの受信（U302） | SN74LVC1G97DBVRへ変更する方針。反映は未確認 | SN74LVC1G97DBVRに変更済み |
-| 入力のTVS（D501） | 制御系統用TVSの採否は未確定 | SMBJ14AがJ501とR501の間にある |
-| サーボ枝の保護 | 個別ヒューズの採否は未確定 | F401・F402（PTC）と、D401・D403（SMBJ14A）がある |
+| 入力のTVS（D501） | 制御系統用TVSの採否は未確定 | SMBJ13AがJ501とR501の間にある |
+| サーボ枝の保護 | 個別ヒューズの採否は未確定 | F401・F402（PTC）と、D401・D403（SMBJ13A）がある |
 | ICS_SIGのESD | 記述なし | D402・D404（ESD441DPYR）がある |
 | 逆接保護のPMOS | 採否は未確定 | 無い |
 | +BATTの入力バルク | 220 µFは未実装 | C518 220 µFがある |

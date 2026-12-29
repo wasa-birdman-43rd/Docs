@@ -5,12 +5,12 @@ id: 2026-12-29_cockpit-second-review
 title: Cockpitの再レビューを受けて、USBのランドと実装データを直す
 date: 2026-12-29
 updated: 2026-12-29
-status: 提案
+status: 採用
 targets: [cockpit]
-decided_by: 未決定
+decided_by: masakinumata
 supersedes: []
 superseded_by: []
-summary: USB201のGNDランドを0.06 mm短くして穴との間隔を確保し、手実装品と取付穴を座標ファイルから外す案
+summary: USB201のGNDランドを0.06 mm短くして穴との間隔を確保し、手実装品と取付穴を座標ファイルから外す
 ---
 
 # Cockpitの再レビューを受けて、USBのランドと実装データを直す
@@ -33,7 +33,7 @@ summary: USB201のGNDランドを0.06 mm短くして穴との間隔を確保し�
 
 | 案 | 利点 | 欠点 | 結果 |
 | --- | --- | --- | --- |
-| ランドを0.06 mm短くする | 基板の規則0.25 mmを満たす | メーカー推奨のランド（1.15 mm）と少し違う | 検討中 |
+| ランドを0.06 mm短くする | 基板の規則0.25 mmを満たす | メーカー推奨のランド（1.15 mm）と少し違う | 採用 |
 | 推奨のまま、工場に個別に確認する | 推奨のランドと同じ | 間隔が0.194 mmのまま残る | 不採用 |
 
 ## 判断理由
@@ -49,7 +49,7 @@ summary: USB201のGNDランドを0.06 mm短くして穴との間隔を確保し�
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.10 | §8.13のランド、§15.2の座標ファイル | 反映済み |
-| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/11) | Cockpitの基板データと、位置ファイルの設定 | 未反映 |
+| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/11) | Cockpitの基板データと、位置ファイルの設定 | 反映済み |
 
 ## 未決定のこと
 

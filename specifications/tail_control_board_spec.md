@@ -5,7 +5,7 @@ id: tail_control_board_spec
 title: Tail操舵基板 設計仕様
 date: 2026-10-01
 updated: 2026-12-30
-version: v1.11
+version: v1.12
 status: 確定
 targets: [tail]
 author: masakinumata
@@ -601,7 +601,7 @@ ICSの送受信の切替は§8.4、WDIの更新は§6、CANの起動手順は§7
 - 設定は2組保存し、両方とも使えないときだけサーボを駆動しない（同上）
 - 再起動の後、トリムが届かないときは、サーボの位置から操縦桿の分を引いた値をトリムとみなす。値は、設定に保存した発進時のトリムの±100目盛り以内に制限する（[2026-12-30決定](../decisions/records/2026-12-30_tail-restart-trim.md)。切り替えるまでの時間は未定）
 - 通常の操舵時は変化率を制限しない
-- Cockpitだけが再起動しても、保持しているトリムを0に戻さない。Tailも再起動したときは0から始める（[2026-12-28決定](../decisions/records/2026-12-28_trim-resync.md)）
+- Cockpitだけが再起動しても、保持しているトリムを0に戻さない。Tailも再起動したときは、保存した発進時のトリムから始める（[2026-12-30決定](../decisions/records/2026-12-30_both-restart-trim.md)）
 
 ## 14. 運用と整備
 
@@ -831,6 +831,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | 2026-12-29 | v1.9 | [裏面のシルク](../decisions/records/2026-12-29_back-silk-logo.md)に、ロゴとクレジットを入れた。回路・部品・配線の変更はない |
 | 2026-12-30 | v1.10 | [トリムを割合で送る決定](../decisions/records/2026-12-30_trim-ratio.md) と、[設定が壊れたときと起動直後の動作の決定](../decisions/records/2026-12-30_tail-settings-and-startup.md)、[整備ソフトの決定](../decisions/records/2026-12-30_maintenance-tool.md) を反映。回路・部品・基板の変更はない |
 | 2026-12-30 | v1.11 | [再起動後のトリムの扱い](../decisions/records/2026-12-30_tail-restart-trim.md) を反映し、OPEN-20を加えた。回路・部品・基板の変更はない |
+| 2026-12-30 | v1.12 | [両方が再起動したときは発進時のトリムから始める決定](../decisions/records/2026-12-30_both-restart-trim.md) を反映。回路・部品・基板の変更はない |
 
 ### 19.1 旧版の章番号との対応
 

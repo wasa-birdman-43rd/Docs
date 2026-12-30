@@ -5,7 +5,7 @@ id: cockpit_control_board_spec
 title: Cockpit操舵基板 設計仕様
 date: 2026-10-04
 updated: 2026-12-30
-version: v1.18
+version: v1.19
 status: 確定
 targets: [cockpit]
 author: masakinumata
@@ -489,7 +489,7 @@ CAN_ID = (Priority << 9) | (NodeID << 5) | MessageType
 | CAN ID | 優先度 | 種別 | 周期・送信条件 | 内容 |
 |---:|---:|---:|---|---|
 | 0x020 | 0 | 0x00 | 50 Hz | 操縦桿指令 |
-| 0x021 | 0 | 0x01 | 10 Hz＋変更時 | トリム指令 |
+| 0x021 | 0 | 0x01 | 50 Hz（[2026-12-30決定](../decisions/records/2026-12-30_tail-restart-trim.md)） | トリム指令 |
 | 0x022 | 0 | 0x02 | 10 Hz＋異常発生時 | コックピット状態（異常・有効フラグ） |
 | 0x220 | 1 | 0x00 | 10 Hz | 時刻同期 |
 | 0x221 | 1 | 0x01 | 10 Hz | 入力電源（U502） |
@@ -1798,6 +1798,7 @@ OPEN-01〜OPEN-11は試作で決めること、OPEN-12〜OPEN-20はファーム�
 | 2026-12-29 | v1.16 | [裏面のシルク](../decisions/records/2026-12-29_back-silk-logo.md)に、ロゴとクレジットを入れた。回路・部品・配線の変更はない |
 | 2026-12-29 | v1.17 | [Tailとの通信を示すLED](../decisions/records/2026-12-29_cockpit-tail-ok-led.md)（TAIL_OK、D210・R217、GPIO6）を加えた。ほかの部品と配線は動かしていない |
 | 2026-12-30 | v1.18 | [トリムを割合で送る決定](../decisions/records/2026-12-30_trim-ratio.md) を反映。トリムの範囲を±10000（トリムの範囲の±100 %）に変え、ボタンの動作の案を42代の速さに合わせた。回路・部品・基板の変更はない |
+| 2026-12-30 | v1.19 | [Tailの再起動後のトリムの扱い](../decisions/records/2026-12-30_tail-restart-trim.md) を反映。トリム指令の案を50 Hzに変えた。回路・部品・基板の変更はない |
 
 ### 19.1 v0.3からの主な変更
 

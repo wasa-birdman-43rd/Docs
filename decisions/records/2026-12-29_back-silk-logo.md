@@ -48,7 +48,7 @@ summary: 裏面のシルクに、鳥人間ロゴ、基板名、版、機能、�
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.16 | §11 | 反映済み |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.9 | §11 | 反映済み |
 | [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/16) | 裏面のシルク（`38c9222`） | 反映済み |
-| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/18) | 設計者の表記を消す | 未反映 |
+| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/18) | 設計者の表記を消す（`4c0c6a7`） | 反映済み |
 
 ## 未決定のこと
 

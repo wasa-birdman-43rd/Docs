@@ -4,8 +4,8 @@ template_version: 1
 id: cockpit_control_board_spec
 title: Cockpit操舵基板 設計仕様
 date: 2026-10-04
-updated: 2026-12-30
-version: v1.21
+updated: 2026-12-31
+version: v1.22
 status: 確定
 targets: [cockpit]
 author: masakinumata
@@ -1178,7 +1178,7 @@ microSD用のLEDは増やさない。記録の状態は地上でSTATの点滅パ
 | 層構成と厚さ | 4層、外層1 oz、内層0.5 oz（Tailと同一の積層。[2026-12-29決定](../decisions/records/2026-12-29_inner-copper-half-oz.md)）。板厚は1.6 mm（2026-12-18決定）。積層（Tailと同一）：L1 部品・信号／L2 連続GND／L3 電源・低速信号／L4 信号・電源。 |
 | 配置と配線の制約 | §11.1の優先順位による |
 | 部品面 | ESP32モジュールとmicroSDソケット（J701）はB面（手実装）。その他はF面、JLC PCBA |
-| 裏面のシルク | 鳥人間ロゴ、基板名、Rev 1.0、2026-12、機能、入力電圧（2S LiPo 8.4 V MAX）、設計者、HardリポジトリのURL（[2026-12-29決定](../decisions/records/2026-12-29_back-silk-logo.md)） |
+| 裏面のシルク | 鳥人間ロゴ、基板名、Rev 1.0、2026-12、機能、入力電圧（2S LiPo 8.4 V MAX）、HardリポジトリのURL（[2026-12-29決定](../decisions/records/2026-12-29_back-silk-logo.md)） |
 | 手実装品 | U201（ESP32）、J501、J101、J102、J601〜J603、J701（microSD、B面）、SW501 |
 
 ### 11.1 配置の優先順位
@@ -1802,6 +1802,7 @@ OPEN-01〜OPEN-11は試作で決めること、OPEN-12〜OPEN-20はファーム�
 | 2026-12-30 | v1.19 | [Tailの再起動後のトリムの扱い](../decisions/records/2026-12-30_tail-restart-trim.md) を反映。トリム指令の案を50 Hzに変えた。回路・部品・基板の変更はない |
 | 2026-12-30 | v1.20 | [両方が再起動したときは発進時のトリムから始める決定](../decisions/records/2026-12-30_both-restart-trim.md) を反映。回路・部品・基板の変更はない |
 | 2026-12-30 | v1.21 | [内蔵WDTを主、外部WDTを予備にする決定](../decisions/records/2026-12-30_faster-watchdog.md) を反映（§12.3、OPEN-21）。回路・部品・基板の変更はない |
+| 2026-12-31 | v1.22 | [裏面のシルク](../decisions/records/2026-12-29_back-silk-logo.md)から設計者の表記を消した。回路・部品・配線の変更はない |
 
 ### 19.1 v0.3からの主な変更
 

@@ -4,13 +4,13 @@ template_version: 1
 id: 2026-12-29_back-silk-logo
 title: CockpitとTailの裏面に、ロゴとクレジットのシルクを入れる
 date: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 status: 採用
 targets: [cockpit, tail]
 decided_by: masakinumata
 supersedes: []
 superseded_by: []
-summary: 裏面のシルクに、鳥人間ロゴ、基板名、版、機能、入力電圧、設計者、リポジトリのURLを入れる
+summary: 裏面のシルクに、鳥人間ロゴ、基板名、版、機能、入力電圧、リポジトリのURLを入れる
 ---
 
 # CockpitとTailの裏面に、ロゴとクレジットのシルクを入れる
@@ -20,7 +20,7 @@ summary: 裏面のシルクに、鳥人間ロゴ、基板名、版、機能、�
 | ID | 決定 | 適用範囲 |
 | --- | --- | --- |
 | DEC-01 | 裏面のシルクに、鳥人間ロゴ（高さ28 mm）と基板名の文字ロゴを入れる | Cockpit、Tail |
-| DEC-02 | クレジットに、基板名、版（Rev 1.0）、年月（2026-12）、機能、入力電圧、設計者、HardリポジトリのURLを書く。番号の記入欄と班名は入れない | Cockpit、Tail |
+| DEC-02 | クレジットに、基板名、版（Rev 1.0）、年月（2026-12）、機能、入力電圧、HardリポジトリのURLを書く。番号の記入欄、班名、設計者は入れない（設計者は2026-12-31に消した） | Cockpit、Tail |
 
 ## 背景
 
@@ -48,6 +48,7 @@ summary: 裏面のシルクに、鳥人間ロゴ、基板名、版、機能、�
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.16 | §11 | 反映済み |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.9 | §11 | 反映済み |
 | [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/16) | 裏面のシルク（`38c9222`） | 反映済み |
+| [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/18) | 設計者の表記を消す | 未反映 |
 
 ## 未決定のこと
 

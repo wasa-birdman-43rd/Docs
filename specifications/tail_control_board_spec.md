@@ -4,8 +4,8 @@ template_version: 1
 id: tail_control_board_spec
 title: Tail操舵基板 設計仕様
 date: 2026-10-01
-updated: 2026-12-30
-version: v1.15
+updated: 2026-12-31
+version: v1.16
 status: 確定
 targets: [tail]
 author: masakinumata
@@ -530,7 +530,7 @@ J101、J401、J402、USB201、SW501は右辺の近く、J501は下辺の近く�
 | 層構成と厚さ | 4層、外層1 oz、内層0.5 oz（[2026-12-29決定](../decisions/records/2026-12-29_inner-copper-half-oz.md)）、板厚1.6 mm |
 | 配置と配線の制約 | 最小の配線幅と銅の間隔は0.2 mm、ビアは径0.5 mm・穴0.3 mm。優先順位は§11.2 |
 | 部品面 | ESP32モジュール（U201）だけがB面。ほかはすべてF面 |
-| 裏面のシルク | 鳥人間ロゴ、基板名、Rev 1.0、2026-12、機能、入力電圧（3S LiPo 12.6 V MAX）、設計者、HardリポジトリのURL（[2026-12-29決定](../decisions/records/2026-12-29_back-silk-logo.md)） |
+| 裏面のシルク | 鳥人間ロゴ、基板名、Rev 1.0、2026-12、機能、入力電圧（3S LiPo 12.6 V MAX）、HardリポジトリのURL（[2026-12-29決定](../decisions/records/2026-12-29_back-silk-logo.md)） |
 | 手実装品 | U201、J101、J401、J402、J501、SW501 |
 
 ### 11.1 基板の層構成
@@ -837,6 +837,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | 2026-12-30 | v1.13 | OPEN-20に、[外部WDTを替える提案](../decisions/records/2026-12-30_faster-watchdog.md) を加えた。回路・部品・基板の変更はない |
 | 2026-12-30 | v1.14 | OPEN-20の推奨を、[内蔵WDTを主、TPS3823を予備にする案](../decisions/records/2026-12-30_faster-watchdog.md) に変えた。回路・部品・基板の変更はない |
 | 2026-12-30 | v1.15 | [内蔵WDTを主、外部WDTを予備にする決定](../decisions/records/2026-12-30_faster-watchdog.md) を反映（§6、OPEN-20）。回路・部品・基板の変更はない |
+| 2026-12-31 | v1.16 | [裏面のシルク](../decisions/records/2026-12-29_back-silk-logo.md)から設計者の表記を消した。回路・部品・配線の変更はない |
 
 ### 19.1 旧版の章番号との対応
 

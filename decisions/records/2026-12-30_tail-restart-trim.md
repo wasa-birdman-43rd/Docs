@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-30_tail-restart-trim
 title: Tailの再起動後のトリムの扱いを決定
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 status: 採用
 targets: [cockpit, tail]
 decided_by: masakinumata
@@ -25,6 +25,8 @@ summary: トリムを50 Hzで送り、届かないときは、サーボの位置
 | DEC-02 | 発進時のトリムを、Tailの設定に保存する。トリムが届かないときにだけ使う | Tail |
 | DEC-03 | 再起動の後、トリムが届かないときは、サーボの位置から操縦桿の分を引いた値をトリムとみなす。ただし、DEC-02の値の±100目盛り（サーボの目盛り）以内に制限する | Tail |
 | DEC-04 | 再起動を1 s以内に終わらせる方法を、課題として検討する | Cockpit、Tail |
+
+2026-12-31に、DEC-03の推定の前に、再起動で消えないRAMに残したトリムを使うと決めた（[記録](2026-12-31_tail-retained-state.md)）。
 
 ## 背景
 

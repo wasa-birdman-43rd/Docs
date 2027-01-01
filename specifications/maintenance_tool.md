@@ -10,7 +10,7 @@
 
 ## 1. この文書の役割
 
-書込み、設定、点検、診断を、VSCodeを使わずに行うためのPC用ソフトの設計をまとめる。PC用ソフトの実装はまだ始めていない。ファームウェアの側は、§11の `hello` と `status` を [Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9) で作っている（マージ前、実機は未確認）。
+書込み、設定、点検、診断を、VSCodeを使わずに行うためのPC用ソフトの設計をまとめる。PC用ソフトの実装はまだ始めていない。ファームウェアの側は、§11の `hello` と `status` を [Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9) で作った（実機は未確認）。
 
 - 「決定」と書いたものは2026-12-30に決めた。理由は [整備ソフトの決定](../decisions/records/2026-12-30_maintenance-tool.md)、[正方向の決定](../decisions/records/2026-12-30_steering-direction.md)、[トリムの決定](../decisions/records/2026-12-30_trim-ratio.md)、[Tailの設定と起動直後の決定](../decisions/records/2026-12-30_tail-settings-and-startup.md) を参照。2026-12-31に、[調整の項目](../decisions/records/2026-12-31_tuning-items.md) と [AIによる診断](../decisions/records/2026-12-31_ai-diagnosis.md) を加えて決めた。
 - 「既定」は、ほかの仕様書ですでに決まっている事項を指す。
@@ -310,7 +310,7 @@ TailはUSBをつながずに変える。CockpitがPCから受けた変更をCAN�
 
 ### 7.6 サーボ本体の設定
 
-KRS-5034HV（ICS3.6）は、サーボの中にも動きの設定を持つ。整備ソフトで読み、比べ、書けるようにする（案）。根拠は [ICS3.5/3.6ソフトウェアマニュアル](https://kondo-robot.com/w/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_9.pdf) と [項目の解説](https://kondo-robot.com/faq/ics3-5-explain) で、実機では未確認である。
+KRS-5034HV（ICS3.6）は、サーボの中にも動きの設定を持つ。整備ソフトで読み、比べ、書けるようにする（案）。根拠は [ICS3.5/3.6ソフトウェアマニュアル](https://kondo-robot.com/kpc/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_9.pdf) と [項目の解説](https://kondo-robot.com/faq/ics3-5-explain) で、実機では未確認である。
 
 | 項目 | 範囲 | 働き | 扱い（案） |
 | --- | --- | --- | --- |
@@ -554,7 +554,7 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 
 `jog` は、1回押すと決まった量（5または50目盛り。仮）だけ動く。押している間だけ動く方式より、中立を細かく合わせやすい。動く速さはファームウェア側で制限する。「中立へ」も同じ速さで動かし、`Esc` で途中の位置に止める。自己診断用のコマンドは未定である。
 
-`hello` と `status` の項目（案）。舵の状態、電圧、電流は、それを扱う部分を作るときに `status` へ足す。
+`hello` と `status` の項目（案）。サーボの項目は [Src PR #10](https://github.com/wasa-birdman-43rd/Src/pull/10) で作っている。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
 
 | コマンド | キー | 意味 |
 | --- | --- | --- |
@@ -568,6 +568,8 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 | | `watchdog` | 内蔵タスクWDTを始められたら1 |
 | | `settings` | 保存した設定。`ok`、`only_copy`（片方の組しか使えない）、`invalid`（Tailだけ。値が範囲外）、`none`（使える組が無い） |
 | | `rudder_calibrated`、`elevator_calibrated` | Cockpitだけ。軸の校正が使えれば1 |
+| | `rudder_position`、`elevator_position` | Tailだけ。サーボの位置 [ICSの目盛り]。直前の通信で読めなければ-1 |
+| | `rudder_no_reply`、`elevator_no_reply` | Tailだけ。サーボの返信が無いか、使えなかった回数 |
 | | `steering_count` | 操舵のタスクが仕事を終えた回数。正常なら1 sに約100増える |
 | | `main_stack_free`、`steering_stack_free`、`monitor_stack_free` | 各タスクのスタックの、これまでで最も少なかった空き（バイト） |
 

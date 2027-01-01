@@ -809,7 +809,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | [TI LMR51420](https://www.ti.com/lit/ds/symlink/lmr51420.pdf) | 未確認 | ENのしきい値、ソフトスタート、推奨定数（§1.2、§5.4） |
 | [BHFUSE BSMD2920シリーズ](https://atta.szlcsc.com/upload/public/pdf/source/20251202/2D140583C18301D4DC4BE1CDCD5E0A54.pdf) | Revision 2025 | 保持電流と温度による低下（§1.2） |
 | [JST XAコネクタ](https://mouser.com/datasheet/2/1530/eXA_WW-3394033.pdf) | 未確認 | 定格電流（§1.2） |
-| [近藤科学 ICS3.5/3.6 ソフトウェアマニュアル 2.9](https://kondo-robot.com/w/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_9.pdf) | 2.9 | pp.9–11（ICSの通信。§8.4） |
+| [近藤科学 ICS3.5/3.6 ソフトウェアマニュアル 2.9](https://kondo-robot.com/kpc/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_9.pdf) | 2.9 | pp.9–11（ICSの通信。§8.4） |
 | [TI INA226 データシート](https://www.ti.com/lit/ds/symlink/ina226.pdf) | 未確認 | 電流監視（§5.8、§5.9） |
 | [SN74LVC1G14](https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf) | 未確認 | 状態監視用バッファ（§9.3） |
 | [TPS2116](https://www.ti.com/lit/ds/symlink/tps2116.pdf) | 未確認 | 電源切替のST（§5.7、§9.3） |

@@ -53,7 +53,7 @@ Tailの設定は2組保存すると決めた（[2026-12-30の決定](2026-12-30_
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.17 | §13.1 | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §10.1、§12 | 反映済み |
 | [整備ソフト](../../specifications/maintenance_tool.md) §7 | 保存先 | 反映済み |
-| Src | 区画の表と、保存の処理 | 未反映 |
+| Src | 区画の表と、保存の処理（[PR #6](https://github.com/wasa-birdman-43rd/Src/pull/6)） | 反映済み |
 
 ## 未決定のこと
 

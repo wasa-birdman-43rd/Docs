@@ -47,7 +47,7 @@ ADC異常は、100 msの間に10フレーム以上の異常で候補になり、
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.23 | §8.6、§17 | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §12 | 反映済み |
-| Src | ADC異常の判定 | 未反映 |
+| Src | ADC異常の判定（[PR #5](https://github.com/wasa-birdman-43rd/Src/pull/5)） | 反映済み |
 
 ## 未決定のこと
 

@@ -7,7 +7,7 @@ date: 2026-12-18
 updated: 2026-12-23
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: [2026-10-12_cockpit-draft-power-gpio]
 superseded_by: []
 summary: 共通機能はTailと同じGPIO、ADCのSPIは38〜40と47、microSDは8〜10、13、14、48とする

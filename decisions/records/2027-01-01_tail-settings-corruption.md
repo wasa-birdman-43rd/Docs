@@ -7,7 +7,7 @@ date: 2027-01-01
 updated: 2027-01-01
 status: 採用
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: TailはRAM上の設定を1つだけ持ち、使う前にCRCを確かめ、合わなければサーボへ送らずに再起動する

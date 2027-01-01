@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: microSDの信号線はL1だけで引かず、L1とL4の両方で引く。CLKはGNDで囲まない。仕様書を実際の配線に合わせる

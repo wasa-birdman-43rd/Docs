@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 電池接続時の突入電流がQ501のパルス定格20 Aを超え得るので、C518（220 µF）を未実装にする

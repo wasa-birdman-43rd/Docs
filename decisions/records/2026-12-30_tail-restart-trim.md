@@ -7,7 +7,7 @@ date: 2026-12-30
 updated: 2026-12-31
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: トリムを50 Hzで送り、届かないときは、サーボの位置から推定した値を発進時のトリムの±100目盛り以内に制限して使う

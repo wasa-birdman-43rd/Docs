@@ -7,7 +7,7 @@ date: 2026-12-31
 updated: 2027-01-01
 status: 採用
 targets: [measurement]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: いつでも発注できる計測基板を用意する。センサーを選び、スマホはBLE、CANは受信専用とする

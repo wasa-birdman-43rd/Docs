@@ -7,7 +7,7 @@ date: 2026-10-02
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: TailはESP32-S3-WROOM-1-N16R8とFreeRTOSを使い、CAN受信を最優先にする

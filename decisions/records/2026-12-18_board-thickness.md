@@ -7,7 +7,7 @@ date: 2026-12-18
 updated: 2026-12-23
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: [2026-09-30_tail-board-thickness]
 superseded_by: []
 summary: 基板厚はCockpit、Tailとも1.6 mm。2026-09-30の1.2 mmを置き換える

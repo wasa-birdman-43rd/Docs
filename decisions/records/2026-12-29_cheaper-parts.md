@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: ボタン、USBコネクタ、降圧回路の分圧抵抗、青色LEDを、フットプリントを変えずに安い部品へ替える

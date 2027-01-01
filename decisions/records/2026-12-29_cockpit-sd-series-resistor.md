@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: microSDの短絡でVDDが数µsの間3.00 Vを下回り得る計算だが、直列抵抗は足さず、試作のVER-602で測る

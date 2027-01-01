@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: USB201のGNDランドを0.06 mm短くして穴との間隔を確保し、手実装品と取付穴を座標ファイルから外す

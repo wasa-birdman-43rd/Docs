@@ -7,7 +7,7 @@ date: 2026-12-30
 updated: 2026-12-30
 status: 採用
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: Tailの設定は2組保存して両方使えないときだけ駆動せず、起動直後は実位置が指令に追いつくまで変化率を制限する

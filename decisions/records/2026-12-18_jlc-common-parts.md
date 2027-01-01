@@ -7,7 +7,7 @@ date: 2026-12-18
 updated: 2026-12-28
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 欠品か僅少の6品目を、フットプリントを変えない代替品へ差し替える

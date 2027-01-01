@@ -7,7 +7,7 @@ date: 2026-12-28
 updated: 2026-12-28
 status: 採用
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: F401・F402を保持7 A品へ替え、U204の出力に100 µF、SW501のENに100 nFを足す

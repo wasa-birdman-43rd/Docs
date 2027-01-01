@@ -7,7 +7,7 @@ date: "{{試験日。実施前なら予定日}}"
 updated: "{{最後に更新した日}}"
 status: "{{実施前／合格／不合格／判定保留}}"
 targets: ["{{cockpit／tail／measurement／harness／system}}"]
-author: "{{GitHubのユーザー名}}"
+author: "{{書いた人の班や役割。例：電装班}}"
 summary: "{{結論を1文で。実施前なら「未実施」と目的}}"
 ---
 

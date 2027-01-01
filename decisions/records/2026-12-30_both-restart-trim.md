@@ -7,7 +7,7 @@ date: 2026-12-30
 updated: 2026-12-30
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: CockpitとTailの両方が再起動したときは、トリムを0ではなく、Tailに保存した発進時のトリムから始める

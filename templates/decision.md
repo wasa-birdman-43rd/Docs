@@ -7,7 +7,7 @@ date: "{{決定日。提案なら提案日}}"
 updated: "{{最後に更新した日}}"
 status: "{{提案／採用／置換済み／撤回}}"
 targets: ["{{cockpit／tail／measurement／harness／system}}"]
-decided_by: "{{決めた人のGitHubのユーザー名。提案なら「未決定」}}"
+decided_by: "{{決めた人の班や役割（例：電装班）。提案なら「未決定」}}"
 supersedes: []
 superseded_by: []
 summary: "{{決定を1文で}}"

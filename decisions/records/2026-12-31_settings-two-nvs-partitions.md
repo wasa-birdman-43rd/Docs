@@ -7,7 +7,7 @@ date: 2026-12-31
 updated: 2026-12-31
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 設定はNVSの区画を2つに分けて1組ずつ保存する。まずこの方法を試し、起動時の書込みなどが問題なら専用の形式に替える

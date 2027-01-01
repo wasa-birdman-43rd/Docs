@@ -7,7 +7,7 @@ date: 2026-12-30
 updated: 2026-12-30
 status: 採用
 targets: [cockpit, tail, measurement]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: ラダーは後縁が右、エレベーターは後縁が上を＋とし、サーボの取付けの違いはTailの設定で吸収する

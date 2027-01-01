@@ -7,7 +7,7 @@ date: 2026-12-18
 updated: 2026-12-23
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: USB接続中に電池を抜くかSW501を切るとリセットされ得る。飛行中は影響しないので許容する

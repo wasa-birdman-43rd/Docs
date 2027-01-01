@@ -7,7 +7,7 @@ date: 2026-12-31
 updated: 2026-12-31
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: ADC異常の候補は新しい異常が連続50 ms無ければ解除し、そのとき100 msの窓の計数を消す

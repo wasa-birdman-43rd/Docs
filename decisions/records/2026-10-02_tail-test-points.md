@@ -7,7 +7,7 @@ date: 2026-10-02
 updated: 2026-12-23
 status: 置換済み
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: [2026-12-23_tail-spec-follows-board]
 summary: 専用テストポイントはBAT+、3V3_LOGIC、5V_ICS、GNDの4点だけとする

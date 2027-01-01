@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: USB201のGNDランドを0.06 mm短くして、位置決め穴との間隔を0.25 mm以上にする。Cockpitと同じ修正

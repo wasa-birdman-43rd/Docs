@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: CockpitとTailの銅箔は外層1 oz、内層0.5 ozとする。仕様書の「内層とも1 oz」を改める

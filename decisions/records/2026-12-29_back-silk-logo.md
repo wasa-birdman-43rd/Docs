@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-31
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 裏面のシルクに、鳥人間ロゴ、基板名、版、機能、入力電圧、リポジトリのURLを入れる

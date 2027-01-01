@@ -7,7 +7,7 @@ date: 2026-10-12
 updated: 2026-12-23
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: CockpitはESP32-S3を直接載せた操舵専用基板とし、ジョイスティック2個とエレベータートリムを持つ

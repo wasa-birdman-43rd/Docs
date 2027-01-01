@@ -8,7 +8,7 @@ updated: "{{最後に更新した日}}"
 status: "{{調査中／対策中／対策済み／対策しない}}"
 severity: "{{高／中／低}}"
 targets: ["{{cockpit／tail／measurement／harness／system}}"]
-author: "{{GitHubのユーザー名}}"
+author: "{{書いた人の班や役割。例：電装班}}"
 summary: "{{症状、原因、現在の状態を1文で}}"
 ---
 

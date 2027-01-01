@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 配線レビューを受けて、ADCのSPI、I2C、SDの配線を引き直す。MISOのプルアップR642をESP32側に、C506をU502の電源ピンの近くに置く

@@ -7,7 +7,7 @@ date: 2026-12-23
 updated: 2026-12-23
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: CockpitとTailのファームウェアは、PlatformIOとESP-IDF v5.5.3で開発し、Srcで管理する

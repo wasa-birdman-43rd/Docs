@@ -7,7 +7,7 @@ date: 2026-12-31
 updated: 2026-12-31
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: トリムの1回の量と長押しの速さはTF中に変えないので、調整モードから外す。舵の中立の1回±50目盛りの制限はやめる

@@ -7,7 +7,7 @@ date: 2026-12-18
 updated: 2026-12-23
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: XA 3極は横型、RTNを監視、ワイパは10 nF、上端抵抗は3.3 kΩ。差し違えは運用で防ぐ

@@ -8,7 +8,7 @@ updated: 2027-01-01
 version: v0.15
 status: 草案
 targets: [measurement]
-author: masakinumata
+author: 電装班
 summary: センサーと操舵CANを記録し、スマホと地上局へ送る基板。使うセンサーはおおむね決まり、回路、GPIO、記録形式は提案の段階
 ---
 

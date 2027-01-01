@@ -7,7 +7,7 @@ date: 2026-12-23
 updated: 2026-12-23
 status: 採用
 targets: [cockpit, tail, measurement]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: Tailは記録を基板内に残さずCANで約50 Hz送り、容量が足りなくなったら古いデータから上書きし、USB給電の整備中も記録し、時刻同期にsession_idを載せ、Cockpitの記録にPSRAMを使わない

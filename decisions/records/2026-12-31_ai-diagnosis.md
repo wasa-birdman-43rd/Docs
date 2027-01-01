@@ -7,7 +7,7 @@ date: 2026-12-31
 updated: 2026-12-31
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 整備ソフトの情報をAIへ渡し、診断を任せられるようにする。直接つなぐ方法が難しければ、記録を渡す方法でもよい

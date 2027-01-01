@@ -7,7 +7,7 @@ date: 2000-01-02
 updated: 2000-01-02
 status: 判定保留
 targets: [example]
-author: example-user
+author: 電装班
 summary: 架空の記入例。R2の交換後、3.3 V電源は3.31 Vで合格。負荷試験は電子負荷が無く未実施
 ---
 

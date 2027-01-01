@@ -8,7 +8,7 @@ updated: 2027-01-01
 version: v1.19
 status: 確定
 targets: [tail]
-author: masakinumata
+author: 電装班
 summary: CANで操舵指令を受け、KRS-5034HV 2台をICSで動かす基板。回路とPCBは実回路に合わせて確定、CANメッセージとファームウェアは未凍結
 ---
 

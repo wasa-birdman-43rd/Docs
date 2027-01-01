@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 費用を下げるため、電源のTVSを準基本部品のSMBJ13Aに替え、ESD321をESD441に統一する

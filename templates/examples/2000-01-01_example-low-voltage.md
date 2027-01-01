@@ -8,7 +8,7 @@ updated: 2000-01-02
 status: 対策済み
 severity: 中
 targets: [example]
-author: example-user
+author: 電装班
 summary: 架空の記入例。帰還抵抗R2の誤実装で3.3 V電源が3.05 Vになった。R2を交換し、再試験で3.31 Vに直った
 ---
 

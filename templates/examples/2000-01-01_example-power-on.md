@@ -7,7 +7,7 @@ date: 2000-01-01
 updated: 2000-01-02
 status: 不合格
 targets: [example]
-author: example-user
+author: 電装班
 summary: 架空の記入例。入力電流は基準内だったが、3.3 V電源が3.05 Vで下限を下回った
 ---
 

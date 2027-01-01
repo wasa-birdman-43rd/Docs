@@ -7,7 +7,7 @@ date: 2026-12-31
 updated: 2026-12-31
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 操縦桿の入力異常の候補の間は、変化率を、最後に採用した値との差を経過時間で割って求め、操作中の1回の雑音で舵が0にならないようにする

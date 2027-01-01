@@ -8,7 +8,7 @@ updated: "{{最後に更新した日}}"
 version: "{{v0.1}}"
 status: "{{草案／確定／廃止}}"
 targets: ["{{cockpit／tail／measurement}}"]
-author: "{{GitHubのユーザー名}}"
+author: "{{書いた人の班や役割。例：電装班}}"
 summary: "{{この基板の役割と、設計がどこまで決まっているかを1文で}}"
 ---
 

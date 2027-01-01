@@ -7,7 +7,7 @@ date: 2026-12-28
 updated: 2026-12-30
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: トリムはCockpitが絶対値で送り、Cockpitの再起動の直後だけTailから読み戻す。両方が再起動したときの扱いは2026-12-30に置き換えた。0x020の連番は送るたびに1進める

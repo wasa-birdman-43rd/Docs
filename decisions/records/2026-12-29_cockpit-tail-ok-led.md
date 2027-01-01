@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 緑のLED（TAIL_OK、D210）と470 Ω（R217）をGPIO6につなぎ、Tailから受信できている間に点灯させる

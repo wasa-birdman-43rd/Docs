@@ -8,7 +8,7 @@ updated: 2026-12-31
 version: v1.25
 status: 確定
 targets: [cockpit]
-author: masakinumata
+author: 電装班
 summary: 2本のジョイスティックを読み、操舵指令をCANでTailへ送る基板。回路とPCBは確定、CANメッセージとファームウェアは未凍結
 ---
 

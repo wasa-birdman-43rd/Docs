@@ -7,7 +7,7 @@ date: 2026-12-31
 updated: 2026-12-31
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: Cockpitがパニックか内蔵WDTで再起動したときだけ中立待ちを省き、ADCの自己診断の合格と50 msの正常で操縦桿の指令を有効にする

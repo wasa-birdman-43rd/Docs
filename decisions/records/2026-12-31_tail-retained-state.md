@@ -7,7 +7,7 @@ date: 2026-12-31
 updated: 2026-12-31
 status: 採用
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: Tailは最後に送った舵の位置と最後に受けたトリムを再起動で消えないRAMに残し、パニックか内蔵WDTによる再起動の後に使う

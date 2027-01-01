@@ -7,7 +7,7 @@ date: 2026-12-31
 updated: 2026-12-31
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 操舵の値の破損を見つけた周期は0x020を送らず、3周期続けば再起動し、校正値の破損はNVSから読み直して合格するまで両軸を0にする

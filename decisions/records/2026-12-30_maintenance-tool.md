@@ -7,7 +7,7 @@ date: 2026-12-30
 updated: 2026-12-30
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 運用時にVSCodeを使わないためのPC用ソフトをSrcの中に作り、舵の中立の設定、サーボの単独動作、診断を入れる

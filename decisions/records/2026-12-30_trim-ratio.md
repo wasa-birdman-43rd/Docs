@@ -7,7 +7,7 @@ date: 2026-12-30
 updated: 2026-12-30
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: トリム指令は±10000をトリムの範囲の±100 %とし、サーボの目盛りへはTailの設定で直す

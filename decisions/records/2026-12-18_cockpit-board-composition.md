@@ -7,7 +7,7 @@ date: 2026-12-18
 updated: 2026-12-23
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: [2026-10-12_cockpit-draft-power-gpio]
 superseded_by: []
 summary: INA226は3個、計測基板用CANコネクタを追加、I2C表示器なし、外形はTailと同じとする

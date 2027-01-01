@@ -7,7 +7,7 @@ date: 2026-12-30
 updated: 2026-12-30
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: ESP32-S3の内蔵WDTで操舵の停止を0.2 s程度で見つけて再起動する。外部のTPS3823は予備として残し、部品は替えない

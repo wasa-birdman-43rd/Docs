@@ -7,7 +7,7 @@ date: 2026-10-02
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 3S LiPoから2つのサーボ枝と制御枝へスター配線し、サーボの経路に逆接MOSFETやTVSを直列に入れない

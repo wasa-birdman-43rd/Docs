@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit, tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 10 µF 0805、1 µF 0603、10 µF 1206を、段取り費がかからないJLCPCBの基本部品に替える

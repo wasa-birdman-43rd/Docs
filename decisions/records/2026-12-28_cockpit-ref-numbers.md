@@ -7,7 +7,7 @@ date: 2026-12-28
 updated: 2026-12-28
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: USB LDO出力の100 µFをC212、ENの100 nFをC520とし、CockpitのKiCadはTailの5c918a6から複製する。回路と定数は変えない

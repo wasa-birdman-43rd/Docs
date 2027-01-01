@@ -7,7 +7,7 @@ date: 2026-12-29
 updated: 2026-12-29
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: 手はんだしやすく、同じフットプリントに載る代替品があるので、J701をMolex 104031-0811からHirose DM3D-SFに変える

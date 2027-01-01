@@ -7,7 +7,7 @@ date: 2026-12-16
 updated: 2026-12-23
 status: 置換済み
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: [2026-12-18_fb501-bead]
 summary: 制御電源の入口にFB501を設け、初期は0 Ωとした。2026-12-18に初回からビーズを実装すると変更

@@ -7,7 +7,7 @@ date: 2026-12-23
 updated: 2026-12-28
 status: 採用
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: [2026-10-02_tail-test-points]
 superseded_by: []
 summary: Tailの回路、部品、PCBはHardの実回路を正とし、仕様書をそれに合わせる。専用テストポイントは設けない

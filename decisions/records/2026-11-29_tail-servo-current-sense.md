@@ -7,7 +7,7 @@ date: 2026-11-29
 updated: 2026-12-23
 status: 採用
 targets: [tail]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: ラダーとエレベーターの正電源に10 mΩシャントを個別に入れ、INA226で測る

@@ -7,7 +7,7 @@ date: 2026-12-18
 updated: 2026-12-23
 status: 採用
 targets: [cockpit]
-decided_by: masakinumata
+decided_by: 電装班
 supersedes: []
 superseded_by: []
 summary: ジョイスティックは車載版ADS7038QRTERQ1でSPIから読み、給電スイッチQ601は削除する

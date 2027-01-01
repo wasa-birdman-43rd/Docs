@@ -52,7 +52,7 @@ summary: 操舵の値の破損を見つけた周期は0x020を送らず、3周�
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.25 | §12.6の規則15、§13、§17 | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §12 | 反映済み |
-| Src | 照合と、見つけた後の動作 | 未反映 |
+| Src | DEC-03（校正値の読み直し）は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作っている（マージ前）。DEC-01とDEC-02は、CANの送信と一緒に作る | 未反映 |
 
 ## 未決定のこと
 

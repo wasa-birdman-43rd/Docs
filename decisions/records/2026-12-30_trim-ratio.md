@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-30_trim-ratio
 title: トリムをトリムの範囲に対する割合で送る
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2027-01-01
 status: 採用
 targets: [cockpit, tail]
 decided_by: 電装班
@@ -56,7 +56,7 @@ CAN IDは凍結していない。
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.18 | §7.6、§8.12、§16.5 | 反映済み |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.10 | §7.1 | 反映済み |
 | [トリムの再同期の決定](2026-12-28_trim-resync.md) の動作の案、[Tailの状態を送るCANメッセージ（提案）](2026-12-23_tail-status-can.md) の0x245 | 範囲を±10000に変える | 反映済み |
-| Src | トリムの変換と範囲の制限 | 未反映 |
+| Src | トリムの変換と範囲の制限（[Src PR #4](https://github.com/wasa-birdman-43rd/Src/pull/4)） | 反映済み |
 
 ## 未決定のこと
 

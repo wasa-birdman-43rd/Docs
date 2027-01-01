@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-31_cockpit-restart-neutral
 title: 内蔵WDTとパニックによる再起動の後は、中立待ちを省く
 date: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 status: 採用
 targets: [cockpit]
 decided_by: 電装班
@@ -49,7 +49,8 @@ Cockpitが飛行中に再起動すると、操縦桿を中立へ戻すまで、�
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.23 | §8.8、§12.4、§13、§17 | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §7.3、§12 | 反映済み |
-| Src | 起動の処理 | 未反映 |
+| Src | 再起動の理由で、中立待ちを省くかを決める（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)） | 反映済み |
+| Src | ADCの自己診断との組合せ。ADCを作るまで、入力は始まらない | 未反映 |
 
 ## 未決定のこと
 

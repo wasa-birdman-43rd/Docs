@@ -49,7 +49,7 @@ summary: TailはRAM上の設定を1つだけ持ち、使う前にCRCを確かめ
 | --- | --- | --- |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.19 | §13の表 | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §12 | 反映済み |
-| Src | CRCの検査と再起動 | 未反映 |
+| Src | CRCの検査と再起動（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)） | 反映済み |
 
 ## 未決定のこと
 

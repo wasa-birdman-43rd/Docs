@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-29_tvs-esd-parts
 title: 電源のTVSをSMBJ13Aに替え、ESD保護をESD441に統一する
 date: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-01
 status: 採用
 targets: [cockpit, tail]
 decided_by: 電装班
@@ -20,7 +20,7 @@ summary: 費用を下げるため、電源のTVSを準基本部品のSMBJ13Aに�
 | ID | 決定 | 適用範囲 |
 | --- | --- | --- |
 | DEC-01 | 電源のTVSを、SMBJ14A（C315990）からSMBJ13A（C19077567、準基本部品）に替える | Tail D401・D403・D501、Cockpit D501 |
-| DEC-02 | ESD321DPYR（C2868952）を使う場所を、ESD441DPYR（C53161160）に統一する | Tail D201・D202、Cockpit D201・D202・D611・D621・D631・D632・D701〜D704 |
+| DEC-02 | ESD321DPYR（C2868952）を使う場所を、ESD441DPYR（C53161160）に統一する（[2027-01-01に、在庫不足のため変更](2027-01-01_esd-stock.md)） | Tail D201・D202、Cockpit D201・D202・D611・D621・D631・D632・D701〜D704 |
 
 ## 背景
 

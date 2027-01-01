@@ -5,7 +5,7 @@ id: tail_control_board_spec
 title: Tail操舵基板 設計仕様
 date: 2026-10-01
 updated: 2027-01-01
-version: v1.19
+version: v1.20
 status: 確定
 targets: [tail]
 author: 電装班
@@ -116,7 +116,7 @@ MCUはESP32-S3-WROOM-1-N16R8（U201）。B面に手実装する。
 | +BATT_CTRL | +BATT → F501 → FB501 | +BATTと同じ | F501の保持電流1.5 A | F501 1812L150/24MR。逆接保護は無い |
 | VDD_LiPo | U501 LMR51420YDDCR → R502 | 標準3.327 V。最小と最大は未確認 | 未確認 | U501の過電流保護（値は未確認） |
 | +5V（ICS用） | U505 TPS7B6950DBVR | 標準5 V。最小と最大は未確認 | 150 mA級 | F501をVDD_LiPoと共用 |
-| VDD_USB | U204 AMS1117-3.3 | 標準3.3 V。最小と最大は未確認 | 未確認 | VBUSのD208 ESD441DPYR |
+| VDD_USB | U204 AMS1117-3.3 | 標準3.3 V。最小と最大は未確認 | 未確認 | VBUSのD208 TPD1E05U06DPYR |
 | VDD | U504 TPS2116DRLR → R506 | 入力（VDD_LiPoかVDD_USB）による | 未確認 | U203が2.86〜3.00 Vでリセット |
 
 ### 5.1 主電源
@@ -195,7 +195,7 @@ SW501を切っても+5Vは出る。サーボ本体の電源には使わない。
 ### 5.6 USB給電
 
 ```text
-USB VBUS（C206 10 µF、D208 ESD441DPYR）
+USB VBUS（C206 10 µF、D208 TPD1E05U06DPYR）
   -> U204 AMS1117-3.3
   -> VDD_USB（C207 10 µF、C212 100 µF、C514 1 µF）
   -> U504のVIN2
@@ -364,7 +364,7 @@ CANコネクタはXA 4極とし、他のXA 3極とはハウジング形状を変
 | R302 | ICS_SIG → 5V_ICS、2.2 kΩ |
 | R301 | ICS_TX → 3.3V_LOGIC、10 kΩ |
 | R304 | ICS_RX → 3.3V_LOGIC、10 kΩ |
-| ESD | D402（J401側）・D404（J402側） ESD441DPYR、ICS_SIG–GND |
+| ESD | D402（J401側）・D404（J402側） TPD1E05U06DPYR、ICS_SIG–GND |
 | デカップリング | U301のVCCA/VCCBにC301/C302、U302のVCC–GNDにC303。各100 nF、電源ピンから約1.7 mm |
 | UART | 115200 bps、8E1、非反転。実サーボ設定と照合 |
 
@@ -410,7 +410,7 @@ CC:
 
 - D- -> ESP32-S3 GPIO19
 - D+ -> ESP32-S3 GPIO20
-- ESD保護：D+/D−（D201/D202）とVBUS・CC1・CC2（D208/D209/D203）にESD441DPYR（[2026-12-29変更](../decisions/records/2026-12-29_tvs-esd-parts.md)）
+- ESD保護：D+/D−（D201/D202）とCC1・CC2（D209/D203）にESD321DPYR、VBUS（D208）にTPD1E05U06DPYR（[在庫による変更](../decisions/records/2027-01-01_esd-stock.md)）
 - 各信号線に22 Ωの直列抵抗
 - GNDへのコンデンサは実回路に無い（フットプリントも無し）
 
@@ -668,8 +668,8 @@ LCSC品番は、実回路のPCBの部品欄による。
 | C520 | 100 nF 0603 | C14663 | SW501のENの保持 | [発注前の修正](../decisions/records/2026-12-28_tail-pre-order-fixes.md) | 未確認 |
 | USB201 | HRO TYPE-C-31-M-12 | C165948 | USB-Cコネクタ | [部品の変更](../decisions/records/2026-12-29_cheaper-parts.md) | GCT USB4105-GF-A-120（C5184243） |
 | SW201・SW202 | XKB TS-1187A-B-A-B | C318884 | BOOT、RESETボタン | [部品の変更](../decisions/records/2026-12-29_cheaper-parts.md) | E-Switch TL3342F260QG（C2886894） |
-| D201・D202 | ESD441DPYR | C53161160 | USB D+/D−のESD保護 | [部品の変更](../decisions/records/2026-12-29_tvs-esd-parts.md) | ESD321DPYR（C2868952） |
-| D203・D208・D209・D402・D404 | ESD441DPYR | C53161160 | VBUS・CC・ICS_SIGのESD保護 | [実回路に合わせる決定](../decisions/records/2026-12-23_tail-spec-follows-board.md) | 未確認 |
+| D201〜D203・D209 | ESD321DPYR | C2868952 | USB D+/D−・CCのESD保護 | [在庫による変更](../decisions/records/2027-01-01_esd-stock.md) | ESD441DPYR（C53161160） |
+| D208・D402・D404 | TPD1E05U06DPYR | C436349 | VBUS・ICS_SIGのESD保護 | [在庫による変更](../decisions/records/2027-01-01_esd-stock.md) | ESD441DPYR（C53161160） |
 | U202・U205・U507 | SN74LVC1G14DBVR | C7835 | 状態表示のバッファ | [LEDの決定](../decisions/records/2026-12-12_led-visibility-and-buffers.md) | 未確認 |
 | SW501 | SK-12D11VG3 | なし（JLCで実装しない） | 降圧回路のスイッチ | [実回路に合わせる決定](../decisions/records/2026-12-23_tail-spec-follows-board.md) | 未確認 |
 | J401・J402 | JST B03B-XASK-1 | なし（JLCで実装しない） | サーボコネクタ | [XA 3極の決定](../decisions/records/2026-11-29_tail-servo-connector-fixed.md) | なし |
@@ -843,6 +843,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | 2026-12-31 | v1.17 | [最後の位置とトリムを残す決定](../decisions/records/2026-12-31_tail-retained-state.md) と [設定用のNVSの区画の決定](../decisions/records/2026-12-31_settings-two-nvs-partitions.md) を反映（§13.1）。回路・部品・基板の変更はない |
 | 2026-12-31 | v1.18 | 停止時の再起動の記述を、[内蔵WDTを主とする決定](../decisions/records/2026-12-30_faster-watchdog.md) に合わせて直した（§3、§13）。回路・部品・基板の変更はない |
 | 2027-01-01 | v1.19 | [RAM上の設定が壊れたときの決定](../decisions/records/2027-01-01_tail-settings-corruption.md) を反映（§13）。回路・部品・基板の変更はない |
+| 2027-01-01 | v1.20 | ESD保護の品番を、[在庫による変更](../decisions/records/2027-01-01_esd-stock.md)でESD441DPYRからESD321DPYRとTPD1E05U06DPYRに替えた（§5、§8.5、§15）。フットプリントと配線の変更はない |
 
 ### 19.1 旧版の章番号との対応
 
@@ -931,7 +932,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | ICSの受信（U302） | SN74LVC1G97DBVRへ変更する方針。反映は未確認 | SN74LVC1G97DBVRに変更済み |
 | 入力のTVS（D501） | 制御系統用TVSの採否は未確定 | SMBJ13AがJ501とR501の間にある |
 | サーボ枝の保護 | 個別ヒューズの採否は未確定 | F401・F402（PTC）と、D401・D403（SMBJ13A）がある |
-| ICS_SIGのESD | 記述なし | D402・D404（ESD441DPYR）がある |
+| ICS_SIGのESD | 記述なし | D402・D404（TPD1E05U06DPYR）がある |
 | 逆接保護のPMOS | 採否は未確定 | 無い |
 | +BATTの入力バルク | 220 µFは未実装 | C518 220 µFがある |
 | INA226（サーボ枝）のデカップリング | 各10 µF + 100 nF | 各100 nFだけ |

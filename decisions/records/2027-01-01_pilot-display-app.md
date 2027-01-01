@@ -47,7 +47,7 @@ summary: 専用のAndroidスマホを使い、HTMLで作った画面をCapacitor
 | ChromeのページはBLEの相手を覚えず、読み直すと選び直しになる | 推定 | [仕様](https://raw.githubusercontent.com/WebBluetoothCG/web-bluetooth/main/index.bs) と、覚える機能が既定で無効なこと。実機では試していない |
 | CapacitorのBLEの部品が保守されている | 資料 | [@capacitor-community/bluetooth-le](https://registry.npmjs.org/@capacitor-community%2fbluetooth-le) 9.0.0（2026-12-16） |
 | 無料の登録で入れたiPhoneのアプリは7日で切れる | 資料 | [Appleの比較表](https://developer.apple.com/support/compare-memberships/) |
-| adbで入れるアプリは、2027年1月に始まるAndroidの開発者確認の対象外 | 資料 | [AndroidのFAQ](https://developer.android.com/developer-verification/guides/faq) |
+| adbで入れるアプリは、2026年9月に一部の地域で始まり2027年に広がるAndroidの開発者確認の対象外 | 資料 | [AndroidのFAQ](https://developer.android.com/developer-verification/guides/faq) |
 | 個人のスマホを使うと、通知や着信が割り込む | 推定 | 専用機なら、アカウントを入れずに画面を固定できる |
 
 ## 影響

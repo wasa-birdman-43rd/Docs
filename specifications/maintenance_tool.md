@@ -1,6 +1,6 @@
 # 操舵基板の整備ソフト
 
-更新日: 2026-12-31  
+更新日: 2027-01-01  
 文書状態: **草案（未凍結）**  
 対象: コックピット操舵基板（Cockpit）／テール操舵基板（Tail）／整備用PC
 
@@ -359,7 +359,7 @@ KRS-5034HV（ICS3.6）は、サーボの中にも動きの設定を持つ。整�
 
 ### 8.1 書込みパッケージ
 
-Srcの今のCIは、`bootloader.bin`、`partitions.bin`、`firmware.bin`、ELFを90日間だけ保存する。運用には短いので、飛行に使う版はReleaseに置き、分割したままの `.bin` と `manifest.json` を1つのzipにまとめる。`manifest.json` には、基板の種類、gitハッシュ、設定形式の版、通信の版、各ファイルの書込み先とSHA-256を入れる。
+SrcのCIは、分割したままの `bootloader.bin`、`partitions.bin`、`firmware.bin` と `manifest.json` を1つのzipにまとめ、ELFと一緒に90日間だけ保存する。運用には短いので、飛行に使う版はReleaseに置く。`manifest.json` には、基板の種類、gitハッシュ、設定形式の版、通信の版、各ファイルの書込み先とSHA-256を入れる。
 
 | ファイル | 書込み先 |
 | --- | --- |

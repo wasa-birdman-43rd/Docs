@@ -23,7 +23,7 @@
 | 試験項目・過去のBBM計画 | [試験資料の目次](tests/README.md) |
 | 試験記録、不具合、設計判断、基板仕様の書き方 | [文書テンプレート](templates/README.md) |
 | KiCadプロジェクトを開きたい | [Hardの基板一覧](https://github.com/wasa-birdman-43rd/Hard#readme) |
-| ファームウェアのコード、ビルド方法 | [Src](https://github.com/wasa-birdman-43rd/Src#readme)（非公開。organizationのメンバー向け） |
+| ファームウェアのコード、ビルド方法 | [Src](https://github.com/wasa-birdman-43rd/Src#readme) |
 
 ## 現在の設計状況
 

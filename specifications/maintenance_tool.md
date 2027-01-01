@@ -369,7 +369,7 @@ Srcの今のCIは、`bootloader.bin`、`partitions.bin`、`firmware.bin`、ELF�
 
 - NVSは `0x9000` から24 KBにある（標準の `partitions_singleapp_large.csv` の配置。実装前にビルド結果で確認する）。1つに結合したbinは、隙間を埋めるデータでこの領域を上書きし得るので使わない。
 - 全消去は通常の画面に出さない。
-- Srcは非公開なので、exeにGitHubのトークンを埋め込まない。zipは班員が各自の権限で取得し、ソフトではファイルを選ぶだけとする。
+- exeにGitHubのトークンを埋め込まない。zipは班員がSrcのReleasesから取得し、ソフトではファイルを選ぶだけとする。Srcは2027-01-01に公開したので、公開したReleaseはサインインなしで取得できる。
 - 版に `-dirty` が付くパッケージは、警告を出す。
 
 ### 8.2 手順

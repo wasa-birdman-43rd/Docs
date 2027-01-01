@@ -367,7 +367,7 @@ SrcのCIは、分割したままの `bootloader.bin`、`partitions.bin`、`firmw
 | `partitions.bin` | `0x8000` |
 | `firmware.bin` | `0x10000` |
 
-- NVSは `0x9000` から24 KBにある（標準の `partitions_singleapp_large.csv` の配置。実装前にビルド結果で確認する）。1つに結合したbinは、隙間を埋めるデータでこの領域を上書きし得るので使わない。
+- 標準のNVSは `0x9000` から24 KB、設定（`cfg_a`、`cfg_b`）はアプリの後ろにある。位置は、Srcの `firmware/common/partitions.csv` を正とする。1つに結合したbinは、隙間を埋めるデータでこれらの領域を上書きし得るので使わない。
 - 全消去は通常の画面に出さない。
 - exeにGitHubのトークンを埋め込まない。zipは班員がSrcのReleasesから取得し、ソフトではファイルを選ぶだけとする。Srcは2027-01-01に公開したので、公開したReleaseはサインインなしで取得できる。
 - 版に `-dirty` が付くパッケージは、警告を出す。

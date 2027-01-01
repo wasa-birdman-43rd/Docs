@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-23_tail-status-can
 title: Tailの状態を送るCANメッセージ（提案）
 date: 2026-12-23
-updated: 2026-12-30
+updated: 2027-01-01
 status: 提案
 targets: [tail, cockpit, measurement]
 decided_by: 未決定
@@ -172,6 +172,7 @@ Cockpitが再起動した直後に読み戻すためのフレーム。いつ再�
 - 電源のフラグのビット割当
 - 0x020の番号が、Cockpitの再起動で0へ戻ったときに、欠落数（0x242）へ数えない方法
 - Cockpitにも同じ形の起動報告（0x22F）を設けるか
+- 実位置（0x249）の100 %が、操縦桿の範囲の端と、トリムを含む全範囲のどちらを指すか。操縦桿の範囲の端にすると、トリムを含む位置は100 %を大きく超え、int16の上限（327.67 %）に入らないことがある。42代のエレベーターの値（操縦桿±400、トリム±1300。[整備ソフトの設計 §12](../../specifications/maintenance_tool.md)）では、最大425 %になる（2027-01-01、[追走用の画面](../../specifications/pilot_display.md)を作るときに見つけた）
 
 ## 見直す条件
 

@@ -10,13 +10,15 @@
 | コックピットのジョイスティック、トリム、電源、CAN | [コックピット操舵基板の設計仕様](specifications/cockpit_control_board_spec.md) |
 | テールのサーボ、ICS、電源、電流計測 | [テール操舵基板の設計仕様](specifications/tail_control_board_spec.md) |
 | センサー、記録、スマホとLoRaへの送信（草案） | [計測基板の設計仕様](specifications/measurement_board_spec.md) |
-| パイロットのスマホに出す画面の4案、追走用のアプリ、地図と軌跡、傾き、風、禁止区域の警告（草案） | [パイロット用のスマホ表示アプリ](specifications/pilot_display.md) |
+| パイロットのスマホに出す画面の5案、追走用のアプリ、地図と軌跡、傾き、風、禁止区域の警告（草案） | [パイロット用のスマホ表示アプリ](specifications/pilot_display.md) |
 | GNDの電位差、温度、信号の波形などの計算結果 | [操舵基板の解析](specifications/steering_board_analysis.md) |
 | どこまで回路図に反映済みか | [コックピット・テールの回路図照合](specifications/schematic_review.md) |
 | CANの配線、通信仕様、未決定のID | [操舵CAN共通仕様](specifications/steering_can_interface.md) ／ [CAN ID台帳](interface/can_id_list.md) |
 | 飛行記録で何を残すか、3台の分担 | [loggerの要件](specifications/logger_requirements.md) |
 | 書込み、舵の中立の設定、点検、診断をPCで行うソフト（草案） | [操舵基板の整備ソフト](specifications/maintenance_tool.md) |
 | ファームウェアのタスク、状態、再起動の後の動き、進める順（草案） | [操舵基板のファームウェア設計](specifications/firmware_design.md) |
+| 実際の航空機の操縦系から取り入れること、まねしないこと（調査と提案） | [実機から参考にすること](specifications/aircraft_reference.md) |
+| コードの書き方の決まりと、その理由 | [コーディング規則の決定](decisions/records/2027-01-01_coding-rules.md) |
 | 飛行中にテールが再起動したときの危険の比較（計算） | [Tailの飛行中の再起動の計算](specifications/tail_restart_analysis.md) |
 | 標準使用部品・型番・LCSC品番・調達先 | [43代鳥人間 電装標準使用部品表](https://docs.google.com/spreadsheets/d/1PDnIVh5GBuDvMYLkREUNBIih_oc7Fb2CPZKs0JUhPpE/edit)（Googleスプレッドシート） |
 | 予算案の作成、購入前の残額確認、立替精算 | [電装班の予算の立て方・使い方](budget/README.md) |

@@ -127,7 +127,17 @@ Tailには、再起動の後にトリムが届かず、残したRAMも使えな�
 | 5 | [Boeing：737 MAXのソフトウェアの変更](https://boeing.com/Commercial/737max/737-max-update/737-max-software-updates) |
 | 6 | [FAA AC 25.671-1 操縦系（2024年）](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_25.671-1.pdf) |
 | 7 | A320の重大インシデント：[Flight Safety Foundationの解説（2003年）](https://flightsafety.org/amb/amb_nov-dec03.pdf)、[Flying誌の記事](https://www.flyingmag.com/?p=18783) |
-| 8 | [NASAの論文（1986年）](https://ntrs.nasa.gov/citations/19860018620)。規格の値の引用による。論文は、許される遅れは反応の形でも変わるとしている |
+| 8 | NASAの資料2件（1986年）。[1件目](https://ntrs.nasa.gov/api/citations/19860021266/downloads/19860021266.pdf) の表3で、規格の値を確かめた。[2件目](https://ntrs.nasa.gov/citations/19860018620) は、許される遅れは反応の形でも変わるとしている。規格の原本は読んでいない |
 | 9 | [ATSB AO-2008-070](https://www.atsb.gov.au/node/4915) |
+
+### 6.1 読んだ範囲
+
+資料によって、読んだ深さが違う。設計の根拠として詳しく使うときは、原本を読み直す。
+
+| 読んだ範囲 | 資料 |
+| --- | --- |
+| コードを直接読んだ（関係する部分だけ） | 2 |
+| 必要な点だけを抜き出して読んだ。全文は読んでいない | 1、4の25.677、6、8と、[コーディング規則](../decisions/records/2027-01-01_coding-rules.md) の元にした3つの規格 |
+| 検索結果の抜粋だけを読んだ。調査報告書などの本文は読んでいない | 3、4の25.703、5、7、9と、コーディング規則に書いた787の改善命令 |
 
 ほかの鳥人間チームの操舵のソフトウェアは、1回の検索では見つからなかった。詳しくは調べていない。

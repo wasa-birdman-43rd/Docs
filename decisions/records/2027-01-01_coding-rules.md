@@ -96,7 +96,7 @@ Srcの `tests/check_rules.py` が、コンパイラの警告、静的解析（cl
 
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
-| Src | `AGENTS.md`、`tests/check_rules.py`、`.clang-tidy`、Check（[PR #11](https://github.com/wasa-birdman-43rd/Src/pull/11)） | 未反映 |
+| Src | `AGENTS.md`、`tests/check_rules.py`、`.clang-tidy`、Check（[PR #11](https://github.com/wasa-birdman-43rd/Src/pull/11)） | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §3から規則へリンクする | 反映済み |
 
 ## 未決定のこと

@@ -49,7 +49,7 @@ UPかDOWNの線がGNDに短絡すると、ボタンを押し続けたのと同�
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.29 | §8.12、§13、§16.5 | 反映済み |
 | [整備ソフト](../../specifications/maintenance_tool.md) | §12.3 | 反映済み |
-| Src | トリムの判断（[PR #11](https://github.com/wasa-birdman-43rd/Src/pull/11)） | 未反映 |
+| Src | トリムの判断（[PR #11](https://github.com/wasa-birdman-43rd/Src/pull/11)） | 反映済み |
 
 ## 未決定のこと
 

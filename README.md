@@ -10,7 +10,7 @@
 | コックピットのジョイスティック、トリム、電源、CAN | [コックピット操舵基板の設計仕様](specifications/cockpit_control_board_spec.md) |
 | テールのサーボ、ICS、電源、電流計測 | [テール操舵基板の設計仕様](specifications/tail_control_board_spec.md) |
 | センサー、記録、スマホとLoRaへの送信（草案） | [計測基板の設計仕様](specifications/measurement_board_spec.md) |
-| パイロットのスマホに出す画面の4案、追走用のアプリ、地図と軌跡、風、禁止区域の警告（草案） | [パイロット用のスマホ表示アプリ](specifications/pilot_display.md) |
+| パイロットのスマホに出す画面の4案、追走用のアプリ、地図と軌跡、傾き、風、禁止区域の警告（草案） | [パイロット用のスマホ表示アプリ](specifications/pilot_display.md) |
 | GNDの電位差、温度、信号の波形などの計算結果 | [操舵基板の解析](specifications/steering_board_analysis.md) |
 | どこまで回路図に反映済みか | [コックピット・テールの回路図照合](specifications/schematic_review.md) |
 | CANの配線、通信仕様、未決定のID | [操舵CAN共通仕様](specifications/steering_can_interface.md) ／ [CAN ID台帳](interface/can_id_list.md) |

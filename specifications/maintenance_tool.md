@@ -565,7 +565,7 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 | | `settings_version` | 設定形式の版 |
 | `status` | `uptime_ms` | 起動からの時間 |
 | | `reset_reason` | 再起動の理由。ESP-IDF v5.5.3の `esp_reset_reason()` の値（1：電源投入か外部WDT、4：パニック、5：割込みWDT、6：タスクWDT、9：電圧低下、11：USBからの再起動。書込みの直後など） |
-| | `watchdog` | 内蔵タスクWDTを始められたら1 |
+| | `watchdog` | 内蔵タスクWDTが、操舵のタスクと異常監視のタスクを見張っていれば1（[Src PR #11](https://github.com/wasa-birdman-43rd/Src/pull/11) から。それより前は、WDTを始められたら1） |
 | | `settings` | 保存した設定。`ok`、`only_copy`（片方の組しか使えない）、`invalid`（Tailだけ。値が範囲外）、`none`（使える組が無い） |
 | | `rudder_calibrated`、`elevator_calibrated` | Cockpitだけ。軸の校正が使えれば1 |
 | | `steering_count` | 操舵のタスクが仕事を終えた回数。正常なら1 sに約100増える |
@@ -636,7 +636,7 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 
 - 決め方：地上で0.1 sと0.4 sを比べ、次に走行試験で確かめる。走行の途中では変えず、使った値を試験記録に残す。飛行に使う値を決めたら、その値のまま走行試験を重ねて慣れる。
 - 平滑化は、入力異常の判定より後に入れる。判定を遅らせないためである。
-- 長押しの上限3 s（Cockpit §8.12）では、1回の長押しで75 %まで動く。端まで動かすには押し直す。
+- 1回の押下で動くのは、範囲の30 %（仮）までである（[2027-01-01決定](../decisions/records/2027-01-01_trim-press-limit.md)、Cockpit §8.12）。中立から端までは4回押す。
 
 ## 13. Tailの起動直後の補足
 

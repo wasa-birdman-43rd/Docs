@@ -4,8 +4,8 @@ template_version: 1
 id: tail_control_board_spec
 title: Tail操舵基板 設計仕様
 date: 2026-10-01
-updated: 2026-12-31
-version: v1.18
+updated: 2027-01-01
+version: v1.19
 status: 確定
 targets: [tail]
 author: masakinumata
@@ -592,6 +592,7 @@ ICSの送受信の切替は§8.4、WDIの更新は§6、CANの起動手順は§7
 | ICS_SIGの短絡 | サーボの無応答 | 未定 | 両軸の通信が止まる。ファームウェアの動作は未定 | 短絡の解消 |
 | 設定の片方が使えない | 起動時に版とCRCを検査 | 起動時 | もう片方の設定で操舵を続け、異常を知らせる | 設定の保存し直し |
 | 設定の両方が使えない | 同上 | 起動時 | サーボを駆動せず、異常を知らせる | 設定の保存し直し |
+| RAM上の設定の破損 | 使う前のCRCの検査 | 操舵の1周期 | サーボへ送らず、再起動する（[2027-01-01決定](../decisions/records/2027-01-01_tail-settings-corruption.md)） | ESP32の再起動 |
 | サーボの無応答、INA226の異常 | 未定 | 未定 | 未定 | 未定 |
 
 ### 13.1 フェイルセーフ
@@ -841,6 +842,7 @@ OPEN-18は、2026-12-23に実回路を読んで見つけた点である。（推
 | 2026-12-31 | v1.16 | [裏面のシルク](../decisions/records/2026-12-29_back-silk-logo.md)から設計者の表記を消した。回路・部品・配線の変更はない |
 | 2026-12-31 | v1.17 | [最後の位置とトリムを残す決定](../decisions/records/2026-12-31_tail-retained-state.md) と [設定用のNVSの区画の決定](../decisions/records/2026-12-31_settings-two-nvs-partitions.md) を反映（§13.1）。回路・部品・基板の変更はない |
 | 2026-12-31 | v1.18 | 停止時の再起動の記述を、[内蔵WDTを主とする決定](../decisions/records/2026-12-30_faster-watchdog.md) に合わせて直した（§3、§13）。回路・部品・基板の変更はない |
+| 2027-01-01 | v1.19 | [RAM上の設定が壊れたときの決定](../decisions/records/2027-01-01_tail-settings-corruption.md) を反映（§13）。回路・部品・基板の変更はない |
 
 ### 19.1 旧版の章番号との対応
 

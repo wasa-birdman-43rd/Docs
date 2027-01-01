@@ -1,6 +1,6 @@
 # 操舵基板のファームウェア設計
 
-更新日: 2026-12-31  
+更新日: 2027-01-01  
 文書状態: **草案（未凍結）**  
 対象: コックピット操舵基板（Cockpit）／テール操舵基板（Tail）
 
@@ -111,7 +111,7 @@ tests/host/          logic、core、protocol、settingsの試験
 - 書く側は待たない。1つの箱に書くタスクは1つだけとする。
 - 読む側は、書く側が途中で割り込まれていても、1つ前の完全な値を読める。読む間に2回以上書き換わったら読み直し、3回失敗したら「読めなかった」と返す。
 - 箱には、書いた時刻と更新の番号を必ず入れる。読む側は、値と一緒に古さを確かめる。
-- 操舵指令と設定には検査用のCRCも付け、使う直前に照合する（[Cockpit仕様 §12.6](cockpit_control_board_spec.md#126-診断記録microsd) の規則15）。
+- Cockpitの操舵指令と、両基板の設定には検査用のCRCも付け、使う直前に照合する（[Cockpit仕様 §12.6](cockpit_control_board_spec.md#126-診断記録microsd) の規則15）。
 
 1つの鍵を取り合う方法にしないのは、コア0の処理がコア1の操舵を待たせることを避けるためである。
 
@@ -385,6 +385,7 @@ Cockpitが飛行中に再起動すると、操縦桿を中立へ戻すまで、�
 | DES-06 | 入力異常の候補の間の比べ方（Cockpit OPEN-23） | **決定済み**：最後に採用した値との差を、経過時間で割る（[理由](../decisions/records/2026-12-31_input-fault-compare.md)） | なし |
 | DES-07 | ADC異常の候補の解除（Cockpit OPEN-24） | **決定済み**：新しい異常が50 ms無ければ解除し、計数を消す（[理由](../decisions/records/2026-12-31_adc-fault-release.md)） | なし |
 | DES-08 | RAM上の値の破損を見つけたとき（Cockpit OPEN-26） | **決定済み**：その周期は送らず、3周期続けば再起動させる（[理由](../decisions/records/2026-12-31_ram-corruption.md)） | なし |
+| DES-09 | TailのRAM上の設定が壊れたとき | **決定済み**：使う前にCRCを確かめ、合わなければ再起動する（[理由](../decisions/records/2027-01-01_tail-settings-corruption.md)） | なし |
 
 Cockpit OPEN-22（ADCのSPIの実装）は、ESP-IDFに決めたので、仕様書の推奨(a)のESP-IDFの `spi_master` を前提にした。OPEN-27（記録が原因の再起動の繰り返し）は、段階9までに決めればよい。
 

@@ -222,14 +222,14 @@ KiCadで回路図と基板を描くときの、全基板に共通のルール。
 
 ## 6. 今の3枚との差
 
-2027-01-01に、TailとCockpitはHard [`cb45de3`](https://github.com/wasa-birdman-43rd/Hard/tree/cb45de3)、計測基板は [`6eb8273`](https://github.com/wasa-birdman-43rd/Hard/tree/6eb8273) のデータで調べた。3枚とも未発注である。**直すかどうかは決まっていない。**「先に検討」は、発熱、故障、製造の不良につながり得るものを指す。
+2027-01-01に、TailとCockpitはHard [`cb45de3`](https://github.com/wasa-birdman-43rd/Hard/tree/cb45de3)、計測基板は [`6eb8273`](https://github.com/wasa-birdman-43rd/Hard/tree/6eb8273) のデータで調べた。TailのPCB-06、PCB-10、PCB-15は、同じ日に[直した後](https://github.com/wasa-birdman-43rd/Hard/pull/25)の [`faed33c`](https://github.com/wasa-birdman-43rd/Hard/tree/faed33c) の値である。3枚とも未発注である。**直すかどうかは決まっていない。**「先に検討」は、発熱、故障、製造の不良につながり得るものを指す。
 
 ### 6.1 先に検討するもの
 
 | 基板 | ルール | 今の状態 |
 | --- | --- | --- |
-| Tail | PCB-06 | サーボ2台の共通部分に細い所がある。J501とR501の間が3.44 mm、R501の先（x=147.5付近）が3.85 mm。7.8 Aで温度の上がり方は約19 °Cと16 °C（長い線と見た計算。くびれは短いので、実際は低い見込み） |
-| Tail | PCB-10 | ビアの穴から0.1 mm以内にあるパッドが28か所。うち12か所は穴が掛かるか、縁に接している（C202、C209、C303、C517、L501、R202、U301、U503、U504、U505、USB201の2か所） |
+| Tail | PCB-06 | サーボ2台の共通部分を広げたが、ルールに少し届かない。電流が通る最も狭い幅は、J501からR501が4.5 mm（下限は5.0 mm）、R501からR401とR402が5.1 mmで、8 mm未満の区間が約5.5 mm続く。U502の足と電流検出の線があり、これ以上は広げにくい。7.8 Aで温度の上がり方は約12 °Cと10 °C（長い線と見た計算。実測は未確認） |
+| Tail | PCB-10 | U301の5番ピン（ICS_EN）に、ビアの穴が掛かっている。直すには、周りの部品か配線を動かす必要がある。直さずに作るときは、実装後にはんだの量を目で確かめる |
 | Tail | PCB-03 | 裏面のRUD_PWRの線が、取付穴H103の縁から1.53 mm。M3の座金（外径7 mm）の下に入る |
 | 計測基板 | SCH-21 | J301〜J305の信号と、J401のアンテナの線にESD保護が無い。理由の記録も無い |
 | 計測基板 | PCB-22 | U503の検出ピンが、5 Vのベタに直接つながっている |
@@ -252,6 +252,7 @@ KiCadで回路図と基板を描くときの、全基板に共通のルール。
 | 計測基板 | PCB-12 | `+BATT_CTRL` のベタが、ほかのネットから0.25〜0.28 mmの所が3か所ある |
 | 計測基板 | PCB-18 | ピトー管のセンサーU401のパスコンC401が6.8 mm離れている |
 | 計測基板 | PCB-30 | 裏面に年月が無い |
+| Tail | PCB-15 | USB201のA1とB12のGNDパッドから、GNDビアまで約1.9 mmある。近くに置ける場所がない。A12とB1の側は近い |
 | Cockpit | PCB-10 | U201の6番パッドとビアの穴の間が0.08 mm |
 | Cockpit、計測 | PCB-04 | 45°と90°以外の線がある（Cockpit約46 mm、計測約71 mm。主にGNDの短い線） |
 | Tail | PCB-29 | J101の表面に役割（CAN）が無い |
@@ -280,7 +281,7 @@ KiCadで回路図と基板を描くときの、全基板に共通のルール。
 | PCB-10 | 決定、案 | 穴をパッドに掛けないことは、[Cockpitの決定DEC-04](../decisions/records/2026-12-29_cockpit-layout-review.md)を全基板に広げた。0.1 mmは案で、Cockpitを直した後の間隔に合わせた |
 | PCB-11、PCB-28 | 資料 | [JLCPCBの製造条件](https://jlcpcb.com/capabilities/pcb-capabilities)（2027-01-01に確認）。部品の穴と線は0.28 mm以上（0.35 mmを推奨）、パッドの穴どうしは0.45 mm以上、文字は高さ1.0 mm、太さ0.15 mm以上。ビアと部品の穴の間隔は書かれていないので、0.45 mmは厳しい側に取った |
 | PCB-14、PCB-18 | 今の3枚 | 計測基板の設定と、3枚の実際の距離から決めた案 |
-| PCB-15 | 計算 | 1 mmは3枚の実際の距離に合わせた案。5 mmは、無線の2.4 GHzの基板の中での波長（約60 mm）の10分の1より短い。今の3枚は約2.5 mmの間隔で、GNDビアがTail 390、Cockpit 419、計測基板571本ある。ルールより多いが、減らす必要はない |
+| PCB-15 | 計算 | 1 mmは3枚の実際の距離に合わせた案。5 mmは、無線の2.4 GHzの基板の中での波長（約60 mm）の10分の1より短い。今の3枚は約2.5 mmの間隔で、GNDビアがTail 387、Cockpit 419、計測基板571本ある。ルールより多いが、減らす必要はない |
 | PCB-20 | 資料 | [TIのESD保護の配置の手引き](https://www.ti.com/lit/pdf/slva680)。5 mmは今の3枚の距離に合わせた案 |
 | PCB-21 | 資料 | [EspressifのESP32-S3の設計の手引き](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html) |
 | PCB-23 | 仕様、資料 | [Tail仕様の§11](tail_control_board_spec.md#11-pcb)とCockpit仕様の部品面を、全基板に広げた。両面の実装が高いことは、[microSDのソケットの決定](../decisions/records/2026-12-29_cockpit-microsd-socket.md)の背景にある |

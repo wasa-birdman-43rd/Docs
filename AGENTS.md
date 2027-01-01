@@ -7,6 +7,7 @@
 | 知りたいこと | 正とする場所 |
 | --- | --- |
 | 現在の設計 | `specifications/`。CANの共通事項は `specifications/steering_can_interface.md` を優先する |
+| 回路図と基板の描き方 | `specifications/board_design_rules.md`。基板の仕様書に違う値があるときは、仕様書を優先する |
 | CAN ID | `interface/can_id_list.md`。未凍結のIDを実装や文書で確定扱いにしない |
 | 決めた理由 | `decisions/records/`（1件1ファイル） |
 | 実測した事実 | `tests/records/` |

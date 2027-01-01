@@ -22,6 +22,7 @@
 | 飛行中にテールが再起動したときの危険の比較（計算） | [Tailの飛行中の再起動の計算](specifications/tail_restart_analysis.md) |
 | 標準使用部品・型番・LCSC品番・調達先 | [43代鳥人間 電装標準使用部品表](https://docs.google.com/spreadsheets/d/1PDnIVh5GBuDvMYLkREUNBIih_oc7Fb2CPZKs0JUhPpE/edit)（Googleスプレッドシート） |
 | 予算案の作成、購入前の残額確認、立替精算 | [電装班の予算の立て方・使い方](budget/README.md) |
+| 回路図と基板の描き方、配線の幅、ビア、KiCadの設定（草案） | [回路図と基板の設計ルール](specifications/board_design_rules.md) |
 | なぜその構成を選んだか | [設計判断の記録](decisions/electrical_design_decisions.md)（一覧） |
 | 試験項目・過去のBBM計画 | [試験資料の目次](tests/README.md) |
 | 試験記録、不具合、設計判断、基板仕様の書き方 | [文書テンプレート](templates/README.md) |

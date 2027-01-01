@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-31_measurement-board
 title: 計測基板のセンサー、スマホとの接続、CANの動作
 date: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 status: 採用
 targets: [measurement]
 decided_by: masakinumata
@@ -28,6 +28,8 @@ summary: いつでも発注できる計測基板を用意する。センサー�
 | DEC-07 | USBだけで動かすときも、センサーに5 Vを出す | 計測基板 |
 | DEC-08 | LoRaはE220-900T22S(JP) R2を使い、SMAコネクタで外部アンテナへつなぐ | 計測基板 |
 | DEC-09 | 印ボタンは付けない | 計測基板 |
+| DEC-10 | J301〜J305のコネクタとSDP810は手はんだにする（2027-01-01決定） | 計測基板 |
+| DEC-11 | ESD保護は、USBの5 V（D208）だけESD441DPYRとし、3.3 V系の7個はESD321DPYRにする（2027-01-01決定） | 計測基板 |
 
 センサーの型番の一部、GPIO、回路は提案であり、[計測基板の設計仕様](../../specifications/measurement_board_spec.md) に書く。
 
@@ -53,6 +55,8 @@ summary: いつでも発注できる計測基板を用意する。センサー�
 | スマホを無線にする | 方針 | 2026-12-31の本人の希望 |
 | LoRaの型番と外部アンテナ（DEC-08） | 方針 | 2026-12-31の本人の指定。理由は記録なし |
 | 印ボタンを付けない（DEC-09） | 方針 | 2026-12-31の本人の指定。理由は記録なし |
+| コネクタとSDP810を手はんだにする（DEC-10） | 資料 | Cockpitのコネクタも手はんだである。J305のS07B-XASK-1はJLCPCBの在庫が0個（2026-12-31に確認） |
+| ESD保護を分ける（DEC-11） | 資料 | JLCPCBの在庫はESD441DPYRが22個、ESD321DPYRが97,933個（2026-12-31に確認）。[ESD321のデータシート](https://www.ti.com/lit/ds/symlink/esd321.pdf)のVRWMは3.6 Vで、ランドとピン配置はESD441DPYRと同じ。5 VのVBUSには使えない |
 
 ## 影響
 

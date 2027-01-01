@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-31_tail-retained-state
 title: Tailの最後の位置とトリムを、再起動で消えないRAMに残す
 date: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 status: 採用
 targets: [tail]
 decided_by: 電装班
@@ -49,7 +49,7 @@ Tailが飛行中に再起動し、トリムが届かないときは、位置か�
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.17 | §13.1 | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §6.4、§12 | 反映済み |
 | [Tailの再起動後のトリムの扱い](2026-12-30_tail-restart-trim.md) | 推定の前に、残した値を使うことを加える | 反映済み |
-| Src | 保存と読出し | 未反映 |
+| Src | 保存と読出し（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)） | 反映済み |
 
 ## 未決定のこと
 

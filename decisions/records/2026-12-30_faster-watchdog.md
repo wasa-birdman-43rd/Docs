@@ -62,7 +62,8 @@ summary: ESP32-S3の内蔵WDTで操舵の停止を0.2 s程度で見つけて再�
 | Hard | なし | 不要 |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.15 §6 | 内蔵WDTの対象と時間 | 反映済み |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.21 §12.3、§17 | 同上 | 反映済み |
-| Src | TWDTとIWDTの設定、パニック時の処理 | 未反映 |
+| Src | TWDTとIWDTの設定（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)） | 反映済み |
+| Src | パニックの表示を止める、飛行用のビルド設定 | 未反映 |
 
 実装で守ること：
 

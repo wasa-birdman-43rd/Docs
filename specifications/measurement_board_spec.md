@@ -5,7 +5,7 @@ id: measurement_board_spec
 title: 計測基板 設計仕様
 date: 2026-12-31
 updated: 2027-01-01
-version: v0.19
+version: v0.20
 status: 草案
 targets: [measurement]
 author: 電装班
@@ -402,7 +402,7 @@ ESP32-S3のI2Cを2本とも使い、飛行データのセンサーと、それ�
 | J401 | COSMTEC S-037-TGG | 該当なし | LoRaのアンテナ | [秋月電子 102569](https://akizukidenshi.com/catalog/g/g102569/)で買える | 未定 |
 | J301〜J305 | JST XA横型。J301はS06B-XASK-1、J302はS05B-XASK-1、J303とJ304はS03B-XASK-1、J305はS07B-XASK-1 | C263755、C265396、C491707、C491724の順 | 外部センサー | 手はんだ（決定、2027-01-01）。J305（C491724）はJLCPCBとLCSCの在庫が0個（2027-01-01に再確認）なので、別の販売店で買う | 未定 |
 | D208 | TPD1E05U06DPYR | C436349 | USBの5 VのESD保護 | 5.5 Vまで使える。[決定](../decisions/records/2026-12-31_measurement-board.md)（2027-01-01） | ESD441DPYR（C53161160） |
-| D201〜D203、D209、D701〜D703 | ESD321DPYR | C2868952 | USBの信号とmicroSDのESD保護 | 3.6 Vまで使える。[決定](../decisions/records/2026-12-31_measurement-board.md)（2027-01-01） | ESD441DPYR |
+| D201〜D203、D209、D301〜D303、D701〜D703 | ESD321DPYR | C2868952 | USB、GNSS（J301）、microSDの信号のESD保護 | 3.6 Vまで使える。UM982の信号の電圧は、つなぐ前に現物で確かめる。[決定](../decisions/records/2026-12-31_measurement-board.md)（2027-01-01） | ESD441DPYR |
 | 基板外 | MB1360 | 該当なし | 対水面高度 | 決定（2026-12-31） | 未定 |
 | 基板外 | EE-SX4009-P1 | 該当なし | プロペラ回転数 | フォトセンサー方式は決定。品番は提案 | EE-SX4009-P10（コネクタがMolex） |
 | 基板外 | DRV5013ADQLPG | 該当なし | 風車の回転 | 提案 | 未定 |
@@ -484,3 +484,4 @@ JLCPCBでの実装（2027-01-01に確認）：
 | 2027-01-01 | v0.17 | スマホへ送るデータの形の案（パイロット用のスマホ表示アプリ）へのリンクを追加 |
 | 2027-01-01 | v0.18 | §15に、JLCPCBの実装方法の制約（U403とU404はスタンダード実装のみ）と、部品の在庫を追加。回路・部品・基板の変更はない |
 | 2027-01-01 | v0.19 | 記録のタスクをウォッチドッグの監視対象から外すことと、BMI323の測定範囲を決定（[DEC-13、DEC-14](../decisions/records/2026-12-31_measurement-board.md)） |
+| 2027-01-01 | v0.20 | J301（GNSS）の信号3本のESD保護（D301〜D303）を追加（[DEC-15](../decisions/records/2026-12-31_measurement-board.md)） |

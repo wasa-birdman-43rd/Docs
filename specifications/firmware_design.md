@@ -382,11 +382,11 @@ Cockpitが飛行中に再起動すると、操縦桿を中立へ戻すまで、�
 | DES-03 | 設定の保存場所 | **決定済み**：NVSの区画を2つに分ける。まず試す（§10.1） | なし |
 | DES-04 | CANのIDとペイロードの凍結 | 今の案に、§9の3点を足して凍結する | 段階6 |
 | DES-05 | 起動時に舵の位置を読めなかったとき | サーボのスピード設定を下げてから目標へ動かす。できるかは実機で確かめる | 段階4 |
-| DES-06 | 入力異常の候補の間の比べ方（Cockpit OPEN-23） | **決定済み**：最後に採用した値との差を、経過時間で割る（[理由](../decisions/records/2026-12-31_input-fault-compare.md)） | なし |
+| DES-06 | 入力異常の候補の間の比べ方（Cockpit OPEN-23） | **決定済み**：最後の正常な値との差を、経過時間で割る（DES-10で一部を変更。[理由](../decisions/records/2026-12-31_input-fault-compare.md)） | なし |
 | DES-07 | ADC異常の候補の解除（Cockpit OPEN-24） | **決定済み**：新しい異常が50 ms無ければ解除し、計数を消す（[理由](../decisions/records/2026-12-31_adc-fault-release.md)） | なし |
 | DES-08 | RAM上の値の破損を見つけたとき（Cockpit OPEN-26） | **決定済み**：その周期は送らず、3周期続けば再起動させる（[理由](../decisions/records/2026-12-31_ram-corruption.md)） | なし |
 | DES-09 | TailのRAM上の設定が壊れたとき | **決定済み**：使う前にCRCを確かめ、合わなければ再起動する（[理由](../decisions/records/2027-01-01_tail-settings-corruption.md)） | なし |
-| DES-10 | 操縦桿の線の接触不良が続いたとき（Cockpit OPEN-30） | 候補の間も、正常な値が来るたびに変化率の基準を進める（[提案](../decisions/records/2027-01-01_loose-wiper.md)） | SrcのPR #5のマージ |
+| DES-10 | 操縦桿の線の接触不良が続いたとき（Cockpit OPEN-30） | **決定済み**：候補の間も、正常な値が来るたびに変化率の基準を進める（[理由](../decisions/records/2027-01-01_loose-wiper.md)） | なし |
 
 Cockpit OPEN-22（ADCのSPIの実装）は、ESP-IDFに決めたので、仕様書の推奨(a)のESP-IDFの `spi_master` を前提にした。OPEN-27（記録が原因の再起動の繰り返し）は、段階9までに決めればよい。
 

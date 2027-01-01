@@ -10,7 +10,7 @@
 
 ## 1. この文書の役割
 
-書込み、設定、点検、診断を、VSCodeを使わずに行うためのPC用ソフトの設計をまとめる。PC用ソフトの実装はまだ始めていない。ファームウェアの側は、§11の `hello` と `status` を [Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9) で作った（実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った（実機は未確認）。Tailの設定の読み書きは [Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15) で作った（実機は未確認）。Cockpitの整備モード、校正、設定の読み書きは [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作っている（マージ前、実機は未確認）。今は、画面の代わりに、Srcの `tools/board_usb.py` をコマンドで使う。
+書込み、設定、点検、診断を、VSCodeを使わずに行うためのPC用ソフトの設計をまとめる。PC用ソフトの実装はまだ始めていない。ファームウェアの側は、§11の `hello` と `status` を [Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9) で作った（実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った（実機は未確認）。Tailの設定の読み書きは [Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15) で作った（実機は未確認）。Cockpitの整備モード、校正、設定の読み書きは [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作った（実機は未確認）。今は、画面の代わりに、Srcの `tools/board_usb.py` をコマンドで使う。
 
 - 「決定」と書いたものは2026-12-30に決めた。理由は [整備ソフトの決定](../decisions/records/2026-12-30_maintenance-tool.md)、[正方向の決定](../decisions/records/2026-12-30_steering-direction.md)、[トリムの決定](../decisions/records/2026-12-30_trim-ratio.md)、[Tailの設定と起動直後の決定](../decisions/records/2026-12-30_tail-settings-and-startup.md) を参照。2026-12-31に、[調整の項目](../decisions/records/2026-12-31_tuning-items.md) と [AIによる診断](../decisions/records/2026-12-31_ai-diagnosis.md) を加えて決めた。
 - 「既定」は、ほかの仕様書ですでに決まっている事項を指す。
@@ -609,7 +609,7 @@ Cockpitの設定の項目。操縦桿の値はADCの16 bitのコードで、0〜
 
 - 設定が無いとき、校正の値は0、ほかは§7.4の始める値を返す。両軸の校正がそろうまで保存できない。
 
-`hello` と `status` の項目（案）。Tailの `maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った。Cockpitの操縦桿と整備モードの項目は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作っている。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
+`hello` と `status` の項目（案）。Tailの `maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った。Cockpitの操縦桿と整備モードの項目は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作った。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
 
 | コマンド | キー | 意味 |
 | --- | --- | --- |
@@ -637,7 +637,7 @@ Cockpitの設定の項目。操縦桿の値はADCの16 bitのコードで、0〜
 | | `rudder`、`rudder_rtn`、`elevator`、`elevator_rtn` | 操縦桿とRTNの値 |
 | | `rudder_spread`、`elevator_spread` | 平均した間の、操縦桿の値の最大と最小の差 |
 | | `self_test_a`、`self_test_b`、`ground_a`、`ground_b` | 自己診断の値（ST_A、ST_B、2回読むST_GND） |
-| | `bad_frames` | CRCかチャネルIDが合わなかったSPIフレームの数 |
+| | `bad_frames` | CRCかチャネルIDが合わなかったSPIフレームの数。正常でも、読み始めに1増える（模型での結果。実機は未確認） |
 | | `begin_count` | ADCを初期化した回数。正常なら1 |
 
 ### 11.3 ファームウェアへの組込み方

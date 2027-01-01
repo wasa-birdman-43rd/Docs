@@ -10,7 +10,7 @@
 
 ## 1. この文書の役割
 
-仕様書に分かれている動作を、どのタスク、状態、部品（モジュール）で実現するかをまとめる。判断の処理（§2の1）と設定の保存（§10.1）は、CockpitとTailの分をSrcに書き、PC上で試験している。起動の順序と内蔵・外部のウォッチドッグも組み込み、操舵の判断を10 msごとに動かしている（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)。エミュレーターで確認、実機は未確認）。USBの `hello` と `status` に答え（[Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9)。同じく実機は未確認）、Tailとサーボの通信（§6.5）は [Src PR #10](https://github.com/wasa-birdman-43rd/Src/pull/10) で作った（同じく実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った（同じく実機は未確認）。Tailの設定をUSBで読み書きする部分は [Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15) で作った（同じく実機は未確認）。CockpitのADC、整備モード、校正、設定の読み書きは [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作っている（マージ前、実機は未確認）。CANはまだ作っていないので、整備モードのほかに舵を動かす指令は出ない。
+仕様書に分かれている動作を、どのタスク、状態、部品（モジュール）で実現するかをまとめる。判断の処理（§2の1）と設定の保存（§10.1）は、CockpitとTailの分をSrcに書き、PC上で試験している。起動の順序と内蔵・外部のウォッチドッグも組み込み、操舵の判断を10 msごとに動かしている（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)。エミュレーターで確認、実機は未確認）。USBの `hello` と `status` に答え（[Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9)。同じく実機は未確認）、Tailとサーボの通信（§6.5）は [Src PR #10](https://github.com/wasa-birdman-43rd/Src/pull/10) で作った（同じく実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った（同じく実機は未確認）。Tailの設定をUSBで読み書きする部分は [Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15) で作った（同じく実機は未確認）。CockpitのADC、整備モード、校正、設定の読み書きは [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作った（同じく実機は未確認）。CANはまだ作っていないので、整備モードのほかに舵を動かす指令は出ない。
 
 - 「既定」は、仕様書か設計判断の記録ですでに決まっている事項を指す。何も付いていないものは案で、数値も含めて決まっていない。
 - 回路、CANのID、故障時の動作の正本は、それぞれの仕様書とする。食い違ったら仕様書を優先する。

@@ -50,7 +50,7 @@ DEC-02は、Cockpitからトリムも届かない場合に効く。返信の無�
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §6.4、§12 | 反映済み |
-| Src | 読めている舵を待たせない（[Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14)） | 未反映 |
+| Src | 読めている舵を待たせない（[Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14)） | 反映済み |
 
 ## 未決定のこと
 

@@ -10,7 +10,7 @@
 
 ## 1. この文書の役割
 
-書込み、設定、点検、診断を、VSCodeを使わずに行うためのPC用ソフトの設計をまとめる。PC用ソフトの実装はまだ始めていない。ファームウェアの側は、§11の `hello` と `status` を [Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9) で作った（実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作っている（マージ前、実機は未確認）。
+書込み、設定、点検、診断を、VSCodeを使わずに行うためのPC用ソフトの設計をまとめる。PC用ソフトの実装はまだ始めていない。ファームウェアの側は、§11の `hello` と `status` を [Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9) で作った（実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った（実機は未確認）。Tailの設定の読み書きは [Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15) で作っている（マージ前、実機は未確認）。今は、画面の代わりに、Srcの `tools/board_usb.py` をコマンドで使う。
 
 - 「決定」と書いたものは2026-12-30に決めた。理由は [整備ソフトの決定](../decisions/records/2026-12-30_maintenance-tool.md)、[正方向の決定](../decisions/records/2026-12-30_steering-direction.md)、[トリムの決定](../decisions/records/2026-12-30_trim-ratio.md)、[Tailの設定と起動直後の決定](../decisions/records/2026-12-30_tail-settings-and-startup.md) を参照。2026-12-31に、[調整の項目](../decisions/records/2026-12-31_tuning-items.md) と [AIによる診断](../decisions/records/2026-12-31_ai-diagnosis.md) を加えて決めた。
 - 「既定」は、ほかの仕様書ですでに決まっている事項を指す。
@@ -542,13 +542,12 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 | --- | --- | --- | --- |
 | `hello` | 種類、MAC、版、USBの形式の版、設定形式の版。通信（CAN）の版は、凍結の後に足す | 不要 | 共通 |
 | `status` | 状態、電圧、電流、カウンタ | 不要 | 共通 |
-| `get` | 設定の読出し | 不要 | 共通 |
+| `get` | `axis=rudder`（か `elevator`）の設定を全部読む。整備モードで変えた後は、仮の設定を返す | 不要 | 共通（Cockpitは未実装） |
 | `maint_enter` | 整備モードに入る。断るときは理由を返す | — | 共通 |
 | `maint_keep` | 生存通知 | 必要 | 共通 |
 | `maint_exit` | 再起動して通常へ戻る | 必要 | 共通 |
-| `set` | 仮の設定を変える | 必要 | 共通 |
-| `commit` | 検査してNVSへ保存する | 必要 | 共通 |
-| `revert` | 仮の設定を捨てる | 必要 | 共通 |
+| `set` | 仮の設定を1つ変える。`axis=rudder item=center to=7550` の形 | 必要 | 共通（Cockpitは未実装） |
+| `commit` | 仮の設定を検査し、NVSへ保存する。かかった時間を `save_ms` で返す | 必要 | 共通（Cockpitは未実装） |
 | `cal_capture` | 左・中立・右（前・中立・手前）のどれかを取り込む | 必要 | Cockpit |
 | `jog` | `axis=rudder`（か `elevator`）の舵を、`to=位置` へゆっくり動かす。動かすのは1台だけで、もう1台はその場で止まる | 必要 | Tail |
 | `jog_stop` | 動いている舵を、途中の位置で止める | 必要 | Tail |
@@ -565,8 +564,28 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 | `not_in_maintenance` | 整備モードに入っていない |
 | `cannot_move` | 位置が範囲外か、その舵のサーボから返信が無い |
 | `no_answer` | 操舵のタスクが0.1 s以内に答えなかった |
+| `bad_argument` | `get` か `set` で、軸か項目の名前が無いか、値が16 bitの整数でない |
+| `invalid_rudder`、`invalid_elevator` | その軸の値が範囲外か、組合せが正しくない（下限＜中立＜上限など）。何も保存していない |
+| `save_failed` | NVSへの書込みか、読み戻しの照合に失敗した。保存し直す |
 
-`hello` と `status` の項目（案）。`maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作っている。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
+設定の読み書き（案）：
+
+- 変えた値は、`commit` で保存し、再起動した後に使う。保存せずに整備モードを抜ければ、再起動で捨てられる。このため、仮の設定を捨てる専用のコマンドは作らない。
+- `set` と `commit` は、生存通知としても扱う。
+- PCは、`get` で読んだ値を控えとしてファイルに残す。書き込むときは、控えの基板の種類、MAC、設定形式の版が、つないだ基板と同じことを確かめる。
+
+Tailの設定の項目（単位は、書いていなければICSの目盛り）：
+
+| `item` | 意味 |
+| --- | --- |
+| `center` | 舵の中立 |
+| `lower`、`upper` | 下限、上限。3500〜11500で、下限＜中立＜上限 |
+| `direction` | 舵面の向き。1か-1 |
+| `stick_plus`、`stick_minus` | 操縦桿をいっぱいに倒したときの移動量。＋側と−側。どちらも1〜8000 |
+| `trim_range` | トリムが±100 %のときの移動量。0〜8000。トリムの無い軸は0 |
+| `launch_trim` | 発進時のトリム。−10000〜+10000で、10000が100 % |
+
+`hello` と `status` の項目（案）。`maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
 
 | コマンド | キー | 意味 |
 | --- | --- | --- |

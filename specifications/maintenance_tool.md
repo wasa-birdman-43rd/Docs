@@ -161,7 +161,7 @@ UM-centerの `docs/UI.md` に従う。2つのソフトを同じ感覚で使え�
 | 入る条件 | USB接続中のコマンド（既定） | USB接続中のコマンド、かつサーボの指令が止まっていること |
 | 操舵指令 | 0指令を送る（既定） | CANの操舵指令を適用せず、入った時点の位置を保つ（決定） |
 | サーボの単独動作 | できない | 1台ずつ、範囲と速さを制限して動かす（最初から入れることは決定） |
-| CANの状態送信 | 続ける。整備中のフラグを立てる | 同左 |
+| CANの状態送信 | 0x020は0・無効で続ける。トリムが決まっていれば0x021も続ける。整備中の印は未決定 | 0x245は2つのビットを0にして続ける。整備中の印は未決定 |
 | WDI | 通常と同じ条件で反転する | 同左 |
 
 Tailが整備モードから再起動すると、サーボは保持位置からCockpitの指令位置へ動く。このときも、追いつくまで変化率を制限する（決定。[Tail仕様 §13.1](tail_control_board_spec.md#131-フェイルセーフ)）。
@@ -184,7 +184,7 @@ Tailが整備モードから再起動すると、サーボは保持位置からC
 | Tail | 操縦桿の範囲、トリムの範囲 | サーボの目盛りで別々に持つ（決定。値は未定。§12.2） |
 
 - 向きの設定は役割を分ける。操縦桿側の違いはCockpit、舵面側の違いはTailで直す（決定）。両方で同じ反転をすると、原因が分からなくなる。
-- 正方向や値の意味を変えるときは、通信の版を上げる。CockpitとTailの通信の版が違えば、点検で異常とする。片方の基板だけ更新して、舵が逆に動くことを防ぐためである。版を送るフレームは未凍結である。
+- 正方向や値の意味を変えるときは、通信の版を上げる。CockpitとTailの通信の版が違えば、点検で異常とする。片方の基板だけ更新して、舵が逆に動くことを防ぐためである。版は0x020、0x021、0x245に入れて送り、違う版のフレームは捨てる（[2027-01-01決定](../decisions/records/2027-01-01_can-steering-frames.md)）。
 - 設定に出さない項目：CANタイムアウト（300 ms）、トリム位置へ戻す時間（0.7 s）、異常判定の窓、WDIの条件。安全に関わるので、コードの変更とレビューを通す。
 
 ### 7.1 保存の手順
@@ -527,7 +527,7 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 異常:  $<番号> err code=<種類>*<CRC16>
 ```
 
-- 1行は最大512バイト（改行を除く）。応答が返るまで次の要求を送らない。
+- 1行は最大1024バイト（改行を除く）。応答が返るまで次の要求を送らない。
 - 測定値は整数とし、単位はキー名に含める（例：`vbat_mv=7850`）。種類や版などの文字は、空白、`$`、`*` を含まない1語とする。
 - CRCはCRC-16/CCITT-FALSE（多項式0x1021、初期値0xFFFF）とし、`$` と `*` の間に対して計算して、16進4桁で書く。Pythonの標準の `binascii.crc_hqx` で計算できる。
 - CRCが合わない要求は実行せず、応答もしない。PCのソフトは、2 s（仮）待って届かなければ送り直す。
@@ -542,7 +542,7 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 
 | コマンド | 内容 | 整備モード | 基板 |
 | --- | --- | --- | --- |
-| `hello` | 種類、MAC、版、USBの形式の版、設定形式の版。通信（CAN）の版は、凍結の後に足す | 不要 | 共通 |
+| `hello` | 種類、MAC、版、USBの形式の版、設定形式の版、通信（CAN）の版 | 不要 | 共通 |
 | `status` | 状態、電圧、電流、カウンタ | 不要 | 共通 |
 | `get` | `axis=` で選んだ組の設定を全部読む。組は `rudder` と `elevator`、Cockpitはほかに `trim` と `self_test`。整備モードで変えた後は、仮の設定を返す | 不要 | 共通 |
 | `adc` | 操縦桿とADCの値を、0.1 s（仮）ごとの平均で返す | 不要 | Cockpit |
@@ -609,7 +609,7 @@ Cockpitの設定の項目。操縦桿の値はADCの16 bitのコードで、0〜
 
 - 設定が無いとき、校正の値は0、ほかは§7.4の始める値を返す。両軸の校正がそろうまで保存できない。
 
-`hello` と `status` の項目（案）。Tailの `maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った。Cockpitの操縦桿と整備モードの項目は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作った。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
+`hello` と `status` の項目（案）。Tailの `maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った。Cockpitの操縦桿と整備モードの項目は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で、CANとトリムの項目は [Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19) で作った。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
 
 | コマンド | キー | 意味 |
 | --- | --- | --- |
@@ -618,21 +618,32 @@ Cockpitの設定の項目。操縦桿の値はADCの16 bitのコードで、0〜
 | | `version` | 版。起動ログの `version` と同じ |
 | | `usb_version` | USBの形式とコマンドの版。今は1 |
 | | `settings_version` | 設定形式の版 |
+| | `protocol_version` | 通信（CAN）の版。今は1。CockpitとTailで同じでなければ、舵は動かない |
 | `status` | `uptime_ms` | 起動からの時間 |
 | | `reset_reason` | 再起動の理由。ESP-IDF v5.5.3の `esp_reset_reason()` の値（1：電源投入か外部WDT、3：整備モードを抜けた、4：パニック、5：割込みWDT、6：タスクWDT、9：電圧低下、11：USBからの再起動。書込みの直後など） |
 | | `usb_rejected` | 形式かCRCが合わず、捨てた要求の数。応答が無かったとき、要求が壊れて届いたのかを見分ける |
 | | `watchdog` | 内蔵タスクWDTが、操舵のタスクと異常監視のタスクを見張っていれば1（[Src PR #11](https://github.com/wasa-birdman-43rd/Src/pull/11) から。それより前は、WDTを始められたら1） |
 | | `settings` | 保存した設定。`ok`、`only_copy`（片方の組しか使えない）、`invalid`（Tailだけ。値が範囲外）、`none`（使える組が無い） |
 | | `maintenance` | 整備モードなら1 |
-| | `rudder_state`、`elevator_state` | Cockpitだけ。軸の状態。`uncalibrated`（校正が使えない）、`waiting`（中立待ち）、`active`（有効）、`holding`（異常の候補で保持）、`fault`（異常で0） |
+| | `rudder_state`、`elevator_state` | Tail：舵の状態。`waiting`（指令かトリムを待っている）、`catch_up`（速さを制限して追いつく途中）、`normal`（指令のとおり）、`returning`（トリムの位置へ戻す途中）、`at_trim`（トリムの位置で待機）。Cockpit：軸の状態。`uncalibrated`（校正が使えない）、`waiting`（中立待ち）、`active`（有効）、`holding`（異常の候補で保持）、`fault`（異常で0） |
 | | `rudder_fault`、`elevator_fault` | Cockpitだけ。入力の異常の種類。`none`、`too_high`、`too_low`（校正の範囲の外）、`jump`（急変）、`rtn`、`adc` |
 | | `rudder_command`、`elevator_command` | Cockpitだけ。操縦桿の指令。−10000〜+10000で、10000が100 % |
+| | `trim` | エレベーターのトリム。−10000〜+10000で、10000が100 %。Cockpitでは、Tailから値をもらうまで `none` |
+| | `trim_stuck` | Cockpitだけ。トリムのボタンのどちらかが、押されたままと判定されていれば1 |
+| | `tail_ok` | Cockpitだけ。Tailから0.5 s以内に届いていれば1。TAIL_OKのLEDと同じ |
+| | `command_corrupted` | Cockpitだけ。操舵の指令がRAM上で壊れていて、送らなかった回数 |
+| | `trim_source` | Tailだけ。トリムの出どころ。`unknown`（まだ無い）、`estimated`（舵の位置から推定）、`retained`（再起動の前に受けた値）、`received`（Cockpitから受けた値） |
+| | `can` | CANの状態。`active`（正常）、`warning`、`passive`（誤りが多い。相手がいないときも）、`bus_off`（誤りが多すぎて止まっている）、`failed`（始められなかった） |
+| | `can_rejected` | 長さ、通信の版、値の範囲のどれかが合わず、捨てたフレームの数 |
+| | `can_not_sent` | 前の送信が終わっていないか、CANが止まっていて、送らなかった回数 |
+| | `can_recover_count` | CANを始め直した回数 |
 | | `input_count` | Cockpitだけ。ADC・入力のタスクが仕事を終えた回数。正常なら1 sに約1000増える |
 | | `rudder_position`、`elevator_position` | Tailだけ。サーボの位置 [ICSの目盛り]。直前の通信で読めなければ-1 |
 | | `rudder_target`、`elevator_target` | Tailだけ。整備モードで舵を止める位置 [ICSの目盛り]。整備モードでないか、サーボの返信が無ければ-1 |
 | | `rudder_no_reply`、`elevator_no_reply` | Tailだけ。サーボの返信が無いか、使えなかった回数 |
 | | `steering_count` | 操舵のタスクが仕事を終えた回数。正常なら1 sに約100増える |
-| | `main_stack_free`、`input_stack_free`（Cockpitだけ）、`steering_stack_free`、`monitor_stack_free` | 各タスクのスタックの、これまでで最も少なかった空き（バイト） |
+| | `can_count` | Cockpitだけ。CAN・トリムのタスクが仕事を終えた回数。正常なら1 sに約200増える |
+| | `main_stack_free`、`input_stack_free` と `can_stack_free`（Cockpitだけ）、`steering_stack_free`、`monitor_stack_free` | 各タスクのスタックの、これまでで最も少なかった空き（バイト） |
 | `adc` | `valid` | 平均した間に、ADCの異常が1回も無ければ1 |
 | | `rudder`、`rudder_rtn`、`elevator`、`elevator_rtn` | 操縦桿とRTNの値 |
 | | `rudder_spread`、`elevator_spread` | 平均した間の、操縦桿の値の最大と最小の差 |

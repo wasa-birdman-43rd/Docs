@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-29_cockpit-tail-ok-led
 title: CockpitにTailとの通信を示すLEDを加える
 date: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-01
 status: 採用
 targets: [cockpit]
 decided_by: 電装班
@@ -47,11 +47,11 @@ CAN_EN（D207）はトランシーバが有効なことしか示さず、Tailが
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.17 | §4、§9、§15.2 | 反映済み |
 | [Hard](https://github.com/wasa-birdman-43rd/Hard/pull/17) | 回路図と基板（`32d429f`） | 反映済み |
-| [Src](https://github.com/wasa-birdman-43rd/Src) | GPIO6の初期化と、受信に応じた点灯 | 未反映 |
+| [Src](https://github.com/wasa-birdman-43rd/Src) | GPIO6の初期化と、受信に応じた点灯（[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19)） | 反映済み |
 
 ## 未決定のこと
 
-- 消灯と判定するまでの時間（Tailの状態フレームのIDと周期が未決定）。
+- 消灯と判定するまでの時間：0.5 s（仮）に決まった（[2027-01-01決定](2027-01-01_can-steering-frames.md)）。
 - 受信の途絶でERRORも点けるか。
 
 ## 見直す条件

@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-30_tail-settings-and-startup
 title: Tailの設定が壊れたときと、起動直後の動作を決定
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2027-01-01
 status: 採用
 targets: [tail]
 decided_by: 電装班
@@ -54,7 +54,7 @@ Tailの仕様には、設定が壊れていたときの動作と、起動直後�
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.10 | §13の表、§13.1 | 反映済み |
-| Src | 設定の2組保存と、起動直後の変化率制限 | 未反映 |
+| Src | 設定の2組保存（[Src PR #6](https://github.com/wasa-birdman-43rd/Src/pull/6)、[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)）と、起動直後の変化率制限（[Src PR #4](https://github.com/wasa-birdman-43rd/Src/pull/4)、[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19)） | 反映済み |
 
 ## 未決定のこと
 

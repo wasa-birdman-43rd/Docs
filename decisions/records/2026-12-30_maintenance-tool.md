@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-30_maintenance-tool
 title: 操舵基板の整備ソフトの方針を決定
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2027-01-01
 status: 採用
 targets: [cockpit, tail]
 decided_by: 電装班
@@ -58,7 +58,8 @@ summary: 運用時にVSCodeを使わないためのPC用ソフトをSrcの中に
 | --- | --- | --- |
 | [操舵基板の整備ソフト](../../specifications/maintenance_tool.md) | 設計の草案を新しく作る | 反映済み |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.10 | §14に整備モードの動作を加える | 反映済み |
-| Src | ソフトとファームウェアの実装 | 未反映 |
+| Src | ファームウェアの実装（[Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14)、[Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15)、[Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17)） | 反映済み |
+| Src | PC用ソフトの実装 | 未反映 |
 
 ## 未決定のこと
 

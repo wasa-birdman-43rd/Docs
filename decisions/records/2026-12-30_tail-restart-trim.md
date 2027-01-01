@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-30_tail-restart-trim
 title: Tailの再起動後のトリムの扱いを決定
 date: 2026-12-30
-updated: 2026-12-31
+updated: 2027-01-01
 status: 採用
 targets: [cockpit, tail]
 decided_by: 電装班
@@ -59,7 +59,7 @@ Tailだけが飛行中に再起動すると、RAMに持っているトリムが�
 | [操舵CAN共通仕様](../../specifications/steering_can_interface.md) §3 | トリムの送信頻度を加える | 反映済み |
 | [整備ソフト](../../specifications/maintenance_tool.md) | §7、§9、§13 | 反映済み |
 | [トリムの再同期の決定](2026-12-28_trim-resync.md) の動作の案 | Tailだけが再起動したときの動作を、この決定に合わせる | 反映済み |
-| Src | 送信の頻度、発進時のトリムの保存、推定 | 未反映 |
+| Src | 送信の頻度（[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19)）、発進時のトリムの保存、推定（[Src PR #4](https://github.com/wasa-birdman-43rd/Src/pull/4)） | 反映済み |
 
 ## 未決定のこと
 

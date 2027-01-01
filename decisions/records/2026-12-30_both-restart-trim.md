@@ -60,7 +60,7 @@ DEC-01を実現する手順。[2027-01-01に決定した](2027-01-01_can-steerin
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.20 | §8.12、§13.2 | 反映済み |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.12 | §13.1 | 反映済み |
 | [Tailの状態を送るCANメッセージ（提案）](2026-12-23_tail-status-can.md) | 0x245に、発進時の値を示すビットを加える | 反映済み |
-| Src | 起動時のトリムの決め方 | 未反映 |
+| Src | 起動時のトリムの決め方（[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19)） | 反映済み |
 
 ## 未決定のこと
 

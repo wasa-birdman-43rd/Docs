@@ -50,7 +50,7 @@ Cockpitが飛行中に再起動すると、操縦桿を中立へ戻すまで、�
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.23 | §8.8、§12.4、§13、§17 | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §7.3、§12 | 反映済み |
 | Src | 再起動の理由で、中立待ちを省くかを決める（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)） | 反映済み |
-| Src | ADCの自己診断との組合せ。ADCを作るまで、入力は始まらない | 未反映 |
+| Src | ADCの自己診断との組合せ。ADCを作るまで、入力は始まらない（[Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17)） | 反映済み |
 
 ## 未決定のこと
 

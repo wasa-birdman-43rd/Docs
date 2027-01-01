@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-30_steering-direction
 title: ラダーとエレベーターの正方向を舵面の向きで決定
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2027-01-01
 status: 採用
 targets: [cockpit, tail, measurement]
 decided_by: 電装班
@@ -49,7 +49,7 @@ summary: ラダーは後縁が右、エレベーターは後縁が上を＋と�
 | --- | --- | --- |
 | [操舵CAN共通仕様](../../specifications/steering_can_interface.md) §3、§5 | 決定を§3へ加え、未決定事項から除く | 反映済み |
 | [Tailの状態を送るCANメッセージ（提案）](2026-12-23_tail-status-can.md) | 未決定のことから正方向を除く | 反映済み |
-| Src | 符号の変換と、向きの設定 | 未反映 |
+| Src | 符号の変換と、向きの設定（Tailは [Src PR #4](https://github.com/wasa-birdman-43rd/Src/pull/4)、Cockpitは [Src PR #5](https://github.com/wasa-birdman-43rd/Src/pull/5)） | 反映済み |
 
 ## 未決定のこと
 

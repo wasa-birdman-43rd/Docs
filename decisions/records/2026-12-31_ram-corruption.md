@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-31_ram-corruption
 title: CockpitのRAM上の値の破損を見つけたら、その周期は送らず、3周期続けば再起動する
 date: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 status: 採用
 targets: [cockpit]
 decided_by: 電装班
@@ -52,7 +52,7 @@ summary: 操舵の値の破損を見つけた周期は0x020を送らず、3周�
 | --- | --- | --- |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.25 | §12.6の規則15、§13、§17 | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) | §12 | 反映済み |
-| Src | DEC-03（校正値の読み直し）は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作った。DEC-01とDEC-02は、CANの送信と一緒に作る | 未反映 |
+| Src | DEC-03（校正値の読み直し）は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作った。DEC-01とDEC-02は [Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19) で作った。DEC-02は、報告を止めて内蔵WDTを待つのではなく、パニックですぐに再起動する。回数は、0x222を決めるまで `status` で読む | 反映済み |
 
 ## 未決定のこと
 

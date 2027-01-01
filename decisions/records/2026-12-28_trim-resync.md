@@ -70,7 +70,7 @@ Cockpitだけが飛行中に再起動すると、Cockpitのトリムは初期値
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.4 | §7.5、§7.6、§8.12、§12.5、§13.2、§16、§17 | 反映済み |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.4 | §7.1、§13.1、§17 | 反映済み |
 | [Tailの状態を送るCANメッセージ（提案）](2026-12-23_tail-status-can.md) | 読み戻し用の0x245を案に加える（記録全体は提案のまま） | 反映済み |
-| Src | トリムの保持、読み戻し、連番の実装 | 未反映 |
+| Src | トリムの保持、読み戻し、連番の実装（[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19)） | 反映済み |
 
 ## 未決定のこと
 

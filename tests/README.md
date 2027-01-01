@@ -4,6 +4,7 @@
 
 | 確認すること | 参照先 |
 | --- | --- |
+| **操舵のファームウェアを、実機で初めて動かすときの順番** | [実機で初めて動かす手順](steering_first_run.md) |
 | 設計と回路図の照合、試験前に解消する差分 | [回路図照合](../specifications/schematic_review.md) |
 | コックピットの電源、USB、ADC、CAN、トリム | [コックピットの初回試作検証](../specifications/cockpit_control_board_spec.md#16-検証項目) |
 | テールの電源、ICS、電流監視、2サーボ負荷 | [テールの検証チェックリスト](../specifications/tail_control_board_spec.md#16-検証項目) |

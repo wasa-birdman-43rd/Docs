@@ -10,7 +10,7 @@
 
 ## 1. この文書の役割
 
-書込み、設定、点検、診断を、VSCodeを使わずに行うためのPC用ソフトの設計をまとめる。PC用ソフトの実装はまだ始めていない。ファームウェアの側は、§11の `hello` と `status` を [Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9) で作った（実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った（実機は未確認）。Tailの設定の読み書きは [Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15) で作っている（マージ前、実機は未確認）。今は、画面の代わりに、Srcの `tools/board_usb.py` をコマンドで使う。
+書込み、設定、点検、診断を、VSCodeを使わずに行うためのPC用ソフトの設計をまとめる。PC用ソフトの実装はまだ始めていない。ファームウェアの側は、§11の `hello` と `status` を [Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9) で作った（実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った（実機は未確認）。Tailの設定の読み書きは [Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15) で作った（実機は未確認）。Cockpitの整備モード、校正、設定の読み書きは [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作っている（マージ前、実機は未確認）。今は、画面の代わりに、Srcの `tools/board_usb.py` をコマンドで使う。
 
 - 「決定」と書いたものは2026-12-30に決めた。理由は [整備ソフトの決定](../decisions/records/2026-12-30_maintenance-tool.md)、[正方向の決定](../decisions/records/2026-12-30_steering-direction.md)、[トリムの決定](../decisions/records/2026-12-30_trim-ratio.md)、[Tailの設定と起動直後の決定](../decisions/records/2026-12-30_tail-settings-and-startup.md) を参照。2026-12-31に、[調整の項目](../decisions/records/2026-12-31_tuning-items.md) と [AIによる診断](../decisions/records/2026-12-31_ai-diagnosis.md) を加えて決めた。
 - 「既定」は、ほかの仕様書ですでに決まっている事項を指す。
@@ -172,7 +172,7 @@ Tailが整備モードから再起動すると、サーボは保持位置からC
 
 | 基板 | 項目 | 根拠・備考 |
 | --- | --- | --- |
-| Cockpit | 各軸の最小・中立・最大、RTN、自己診断値 | 既定。校正画面でだけ取得し、手入力は許さない |
+| Cockpit | 各軸の最小・中立・最大、RTN、自己診断値 | 既定。校正画面でだけ取得し、手入力は許さない。控えを同じ基板へ戻すときだけ、ファイルから書く（案） |
 | Cockpit | 操縦桿の向き | 桿の取付けと配線の違いだけを吸収する。校正の結果から自動で決まる（§7.3） |
 | Cockpit | 操舵感（決定）：指令の時定数、不感帯、効き、中央の穏やかさ、トリムの1回の量と長押しの速さ | 項目と範囲は§7.4、始める値は§12.3 |
 | Cockpit | 低電圧警告のしきい値 | 初期案は7.0 V、6.6 V |
@@ -219,10 +219,12 @@ Tailが整備モードから再起動すると、サーボは保持位置からC
 
 - 向きは、取り込んだ値の大小から自動で決める。正逆を手で選ばせないので、選び間違いが起きない。
 - 校正中は両軸の値を同時に表示する。ラダーの操縦桿を倒したのにエレベーターの値が動けば、J601とJ602の差し違えと分かる。どちらを動かしているかを人が知っている校正中だけできる確認である。
-- 取り込めるのは、値が安定しているときだけとする。ばらつきの境目は、実機で測って決める。
+- 取り込むのは、要求が届いた後に測った0.1 s分（仮）の平均とする。その間の最大と最小の差が0.5 %FS（仮）を超えたら取り込まない。境目は、実機で測って決める。
+- ADCの異常、自己診断の値の範囲外、線の外れや短絡（[決定](../decisions/records/2027-01-01_calibration-range.md)）があるときも取り込まない。
 - 電池で動いていないとき（GPIO21がLOW）は取り込ませない。校正は実際に使う電源で行う既定のためである。
 - 保存の条件は、両端の幅が規定以上、中立が幅の40〜60 %（既定）とする。幅の規定値は未定である。計算上の幅は64.9〜73.4 %FS（Cockpit §8.5）。
 - RTNと自己診断値も同時に保存する（既定）。
+- 自己診断値は、一度記録すると、記録値±0.4 %FS（仮）で検査する（Cockpit §8.5）。分圧の抵抗を交換して値がこれを超えて変わると、ADC異常になり、校正も断る。このときは、控えの `self_test` の2つの値を0にして `write` で書き、未記録に戻してから校正し直す。抵抗を交換していないのに変わったときは、故障として原因を調べる。
 
 ### 7.4 操舵感
 
@@ -542,13 +544,14 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 | --- | --- | --- | --- |
 | `hello` | 種類、MAC、版、USBの形式の版、設定形式の版。通信（CAN）の版は、凍結の後に足す | 不要 | 共通 |
 | `status` | 状態、電圧、電流、カウンタ | 不要 | 共通 |
-| `get` | `axis=rudder`（か `elevator`）の設定を全部読む。整備モードで変えた後は、仮の設定を返す | 不要 | 共通（Cockpitは未実装） |
+| `get` | `axis=` で選んだ組の設定を全部読む。組は `rudder` と `elevator`、Cockpitはほかに `trim` と `self_test`。整備モードで変えた後は、仮の設定を返す | 不要 | 共通 |
+| `adc` | 操縦桿とADCの値を、0.1 s（仮）ごとの平均で返す | 不要 | Cockpit |
 | `maint_enter` | 整備モードに入る。断るときは理由を返す | — | 共通 |
 | `maint_keep` | 生存通知 | 必要 | 共通 |
 | `maint_exit` | 再起動して通常へ戻る | 必要 | 共通 |
-| `set` | 仮の設定を1つ変える。`axis=rudder item=center to=7550` の形 | 必要 | 共通（Cockpitは未実装） |
-| `commit` | 仮の設定を検査し、NVSへ保存する。かかった時間を `save_ms` で返す | 必要 | 共通（Cockpitは未実装） |
-| `cal_capture` | 左・中立・右（前・中立・手前）のどれかを取り込む | 必要 | Cockpit |
+| `set` | 仮の設定を1つ変える。`axis=rudder item=center to=7550` の形 | 必要 | 共通 |
+| `commit` | 仮の設定を検査し、NVSへ保存する。かかった時間を `save_ms` で返す | 必要 | 共通 |
+| `cal_capture` | 操縦桿の今の値を、仮の設定へ取り込む。`axis=rudder point=minus` の形。`point` は `minus`（左か前）、`center`（中立）、`plus`（右か手前）。自己診断の値も一緒に取り込む | 必要 | Cockpit |
 | `jog` | `axis=rudder`（か `elevator`）の舵を、`to=位置` へゆっくり動かす。動かすのは1台だけで、もう1台はその場で止まる | 必要 | Tail |
 | `jog_stop` | 動いている舵を、途中の位置で止める | 必要 | Tail |
 
@@ -564,14 +567,19 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 | `not_in_maintenance` | 整備モードに入っていない |
 | `cannot_move` | 位置が範囲外か、その舵のサーボから返信が無い |
 | `no_answer` | 操舵のタスクが0.1 s以内に答えなかった |
-| `bad_argument` | `get` か `set` で、軸か項目の名前が無いか、値が16 bitの整数でない |
-| `invalid_rudder`、`invalid_elevator` | その軸の値が範囲外か、組合せが正しくない（下限＜中立＜上限など）。何も保存していない |
+| `bad_argument` | `get`、`set`、`cal_capture` で、組、項目、点の名前が無いか、値が16 bitの整数でない |
+| `invalid_rudder`、`invalid_elevator` | その軸の値が範囲外か、組合せが正しくない（下限＜中立＜上限など）。Cockpitでは、校正していない軸も含む。何も保存していない |
+| `invalid_trim` | トリムの値が範囲外。何も保存していない。Cockpitだけ |
+| `adc_fault` | 校正の値を測る間に、ADCか自己診断の値に異常があった |
+| `not_on_battery` | 電池で動いていない（GPIO21がLOW）ので、校正の値を取り込まない |
+| `implausible` | 操縦桿の値が、正常な回路では出ない範囲にある。線の外れや短絡 |
+| `unstable` | 校正の値を測る間に、値が揺れた |
 | `save_failed` | NVSへの書込みか、読み戻しの照合に失敗した。保存し直す |
 
 設定の読み書き（案）：
 
 - 変えた値は、`commit` で保存し、再起動した後に使う。保存せずに整備モードを抜ければ、再起動で捨てられる。このため、仮の設定を捨てる専用のコマンドは作らない。
-- `set` と `commit` は、生存通知としても扱う。
+- `set`、`commit`、`cal_capture` は、生存通知としても扱う。
 - PCは、`get` で読んだ値を控えとしてファイルに残す。書き込むときは、控えの基板の種類、MAC、設定形式の版が、つないだ基板と同じことを確かめる。
 
 Tailの設定の項目（単位は、書いていなければICSの目盛り）：
@@ -585,7 +593,23 @@ Tailの設定の項目（単位は、書いていなければICSの目盛り）�
 | `trim_range` | トリムが±100 %のときの移動量。0〜8000。トリムの無い軸は0 |
 | `launch_trim` | 発進時のトリム。−10000〜+10000で、10000が100 % |
 
-`hello` と `status` の項目（案）。`maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
+Cockpitの設定の項目。操縦桿の値はADCの16 bitのコードで、0〜65536が操縦桿の電源の0〜100 %にあたる。割合は10000を100 %とする。範囲の根拠は§7.3と§7.4：
+
+| 組 | `item` | 意味 |
+| --- | --- | --- |
+| `rudder`、`elevator` | `minus`、`center`、`plus` | 校正で取り込んだ、−の端（左か前）、中立、＋の端（右か手前）の値。向きは、`minus` と `plus` の大小で決まる |
+| | `minus_rtn`、`center_rtn`、`plus_rtn` | そのときのRTNの値 |
+| | `smoothing_ms` | なめらかさ（時定数）[ms]。0〜500 |
+| | `deadband` | 中央の不感帯。0〜1000 |
+| | `gain` | 効き。3000〜10000 |
+| | `softness` | 中央の穏やかさ。0〜6000 |
+| `trim` | `step` | トリムの1回の量。50〜500 |
+| | `per_second` | トリムの長押しで1 sに変わる量。500〜5000 |
+| `self_test` | `a`、`b` | 校正のときの自己診断の値 |
+
+- 設定が無いとき、校正の値は0、ほかは§7.4の始める値を返す。両軸の校正がそろうまで保存できない。
+
+`hello` と `status` の項目（案）。Tailの `maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った。Cockpitの操縦桿と整備モードの項目は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作っている。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
 
 | コマンド | キー | 意味 |
 | --- | --- | --- |
@@ -599,13 +623,22 @@ Tailの設定の項目（単位は、書いていなければICSの目盛り）�
 | | `usb_rejected` | 形式かCRCが合わず、捨てた要求の数。応答が無かったとき、要求が壊れて届いたのかを見分ける |
 | | `watchdog` | 内蔵タスクWDTが、操舵のタスクと異常監視のタスクを見張っていれば1（[Src PR #11](https://github.com/wasa-birdman-43rd/Src/pull/11) から。それより前は、WDTを始められたら1） |
 | | `settings` | 保存した設定。`ok`、`only_copy`（片方の組しか使えない）、`invalid`（Tailだけ。値が範囲外）、`none`（使える組が無い） |
-| | `rudder_calibrated`、`elevator_calibrated` | Cockpitだけ。軸の校正が使えれば1 |
-| | `maintenance` | Tailだけ。整備モードなら1 |
+| | `maintenance` | 整備モードなら1 |
+| | `rudder_state`、`elevator_state` | Cockpitだけ。軸の状態。`uncalibrated`（校正が使えない）、`waiting`（中立待ち）、`active`（有効）、`holding`（異常の候補で保持）、`fault`（異常で0） |
+| | `rudder_fault`、`elevator_fault` | Cockpitだけ。入力の異常の種類。`none`、`too_high`、`too_low`（校正の範囲の外）、`jump`（急変）、`rtn`、`adc` |
+| | `rudder_command`、`elevator_command` | Cockpitだけ。操縦桿の指令。−10000〜+10000で、10000が100 % |
+| | `input_count` | Cockpitだけ。ADC・入力のタスクが仕事を終えた回数。正常なら1 sに約1000増える |
 | | `rudder_position`、`elevator_position` | Tailだけ。サーボの位置 [ICSの目盛り]。直前の通信で読めなければ-1 |
 | | `rudder_target`、`elevator_target` | Tailだけ。整備モードで舵を止める位置 [ICSの目盛り]。整備モードでないか、サーボの返信が無ければ-1 |
 | | `rudder_no_reply`、`elevator_no_reply` | Tailだけ。サーボの返信が無いか、使えなかった回数 |
 | | `steering_count` | 操舵のタスクが仕事を終えた回数。正常なら1 sに約100増える |
-| | `main_stack_free`、`steering_stack_free`、`monitor_stack_free` | 各タスクのスタックの、これまでで最も少なかった空き（バイト） |
+| | `main_stack_free`、`input_stack_free`（Cockpitだけ）、`steering_stack_free`、`monitor_stack_free` | 各タスクのスタックの、これまでで最も少なかった空き（バイト） |
+| `adc` | `valid` | 平均した間に、ADCの異常が1回も無ければ1 |
+| | `rudder`、`rudder_rtn`、`elevator`、`elevator_rtn` | 操縦桿とRTNの値 |
+| | `rudder_spread`、`elevator_spread` | 平均した間の、操縦桿の値の最大と最小の差 |
+| | `self_test_a`、`self_test_b`、`ground_a`、`ground_b` | 自己診断の値（ST_A、ST_B、2回読むST_GND） |
+| | `bad_frames` | CRCかチャネルIDが合わなかったSPIフレームの数 |
+| | `begin_count` | ADCを初期化した回数。正常なら1 |
 
 ### 11.3 ファームウェアへの組込み方
 

@@ -5,7 +5,7 @@ id: cockpit_control_board_spec
 title: Cockpit操舵基板 設計仕様
 date: 2026-10-04
 updated: 2027-01-01
-version: v1.29
+version: v1.30
 status: 確定
 targets: [cockpit]
 author: 電装班
@@ -864,13 +864,13 @@ J601.3 RUD_WIPER ─┬─ D611 ESD321DPYR → GND
   - spi_bus_initialize(SPI2_HOST, …, SPI_DMA_DISABLED)、spics_io_num=47、queue_size=1。
   - 初期化時にspi_device_acquire_busでバスを占有したままにする。
   - SPI_TRANS_USE_TXDATA／RXDATA、length=32（RSTの直後からCRC_ENを書くまでは24。§8.8）。
-  - spi_device_polling_start／endに1 tickのタイムアウトを付ける。タイムアウトはADC異常として扱う。
+  - spi_device_polling_endに1 tickのタイムアウトを付ける。タイムアウトはADC異常として扱う。spi_device_polling_startにはportMAX_DELAYしか渡せない（ESP-IDF v5.5.3の制限）。SPI2を占有しておくので、始める側で待つことは無い。タイムアウトした後は、初期化し直すまでADCを使わない。
   - CONFIG_FREERTOS_HZ＝1000とする（1 tick＝1 ms。ESP-IDFの既定の100 Hzでは1 tickが10 msになり、§8.6の表の検出時間1 msと合わない）。
   - CONFIG_SPI_MASTER_IN_IRAMを有効にする。
   - **毎回の転送前にrx_dataを0xFFFFFFFFで埋め、esp_err_tを必ず確認する**（転送失敗時に前回の正しいフレームが残り、正常として通るのを防ぐ）。
   - GPIO39・40はJTAGと兼用なので、初期化前にgpio_reset_pin()を呼ぶ（必要との報告がある。§4.2）。
 - Arduino（core 3.x）の場合は、SPIClass(FSPI).begin(39, 38, 40, -1)（sck, miso, mosi, ss）、SPISettings(8 MHz, MSBFIRST, SPI_MODE0)、transfer32を使う。
-- 1 kHzの周期はGPTimerの割込みで作り、loop()に頼らない。ADCのタスクと割込みはコア1に固定する。esp_timerのコールバックは既定でCPU0で動くので、この周期処理に使わない（§12.6）。
+- 1 kHzの周期はGPTimerの割込みで作り、loop()に頼らない。ADCのタスクと割込みはコア1に固定する。esp_timerのコールバックは既定でCPU0で動くので、この周期処理に使わない（§12.6）。FreeRTOSのtickで作る[案](../decisions/records/2027-01-01_adc-firmware.md)があり、Srcはその形で作っている。
 - RC：
   - ワイパ側から見た抵抗は1.9〜5.0 kΩ。C613 10 nFとの時定数は19〜50 µs。
   - C613とCSH（12 pF）の比は833。ch切替時のキックは0.12 %×ΔVで、0.1 %FS以下。値が決まっているので校正で吸収する。
@@ -881,6 +881,8 @@ J601.3 RUD_WIPER ─┬─ D611 ESD321DPYR → GND
 ### 8.8 起動と初期化の手順（ファームウェア）
 
 状態: 未凍結
+
+手順2〜4の起動時だけの確認を、運転中の検査で兼ねる[案](../decisions/records/2027-01-01_adc-firmware.md)があり、Srcはその形で作っている。
 
 アプリの最初期の後始末（§12.6の13）の後、操舵の初期化として次を行う。記録タスクは、手順1〜4（失敗した場合はその判定）、WDIの開始、最初の0x020送信の後に作る（§12.6の10）。
 
@@ -1235,7 +1237,7 @@ PlatformIOとESP-IDF v5.5.3で開発し、コードは [Src](https://github.com/
 | 記録書込み | 250〜500 ms | 0 | 最低 | 対象外 | バッファからmicroSDへ書き込む（§12.6） |
 
 - コア1に操舵系、コア0に非安全系（電源監視・LED・診断）と記録を置く。TWAI・SPI・GPIOの割込みは、コア1に固定したタスクから初期化する（§12.6の2）。
-- 1 kHzの周期はGPTimerの割込みで作る。esp_timerのコールバックは既定でCPU0で動くので、操舵の周期処理に使わない（§8.7、§12.6の2）。
+- 1 kHzの周期はGPTimerの割込みで作る。esp_timerのコールバックは既定でCPU0で動くので、操舵の周期処理に使わない（§8.7、§12.6の2）。FreeRTOSのtickで作る[案](../decisions/records/2027-01-01_adc-firmware.md)がある。
 
 ### 12.3 外部WDT（TPS3823）の扱い
 
@@ -1275,6 +1277,8 @@ GPTimerの1 kHz割込み（コア1）→ ADC・入力タスクへ通知
 【CAN送信タスク：20 ms】
   → 50 HzでCAN送信（0x020）
 ```
+
+最初の行の割込みと、起動時の手順の一部を簡単にする[案](../decisions/records/2027-01-01_adc-firmware.md)がある。
 
 - 判定と保持の規則（値と根拠は§8.5）
   - 窓は校正の最小・最大から±3 %FS、RTNは補間した基準値に対する割合で±5 %（試験後に±3 %へ）。
@@ -1818,6 +1822,7 @@ OPEN-01〜OPEN-11は試作で決めること、OPEN-12〜OPEN-20はファーム�
 | 2027-01-01 | v1.27 | 3つの決定を反映：[接触不良が続いたときの判定](../decisions/records/2027-01-01_loose-wiper.md)（§8.5、§12.4、OPEN-30。VER-315を追加）、[校正を断る範囲](../decisions/records/2027-01-01_calibration-range.md)（§12.4）、[トリムの量が壊れたとき](../decisions/records/2027-01-01_trim-settings-corruption.md)（§12.6）。回路・部品・基板の変更はない |
 | 2027-01-01 | v1.28 | ESD保護の品番を、[在庫による変更](../decisions/records/2027-01-01_esd-stock.md)でESD441DPYRからESD321DPYRとTPD1E05U06DPYRに替えた（§5、§8、§15）。フットプリントと配線の変更はない |
 | 2027-01-01 | v1.29 | [トリムの1回の押下で動く量の上限](../decisions/records/2027-01-01_trim-press-limit.md)を加えた（§8.12、§13、VER-501）。回路・部品・基板の変更はない |
+| 2027-01-01 | v1.30 | ファームウェアの実装で分かったことを反映：SPIの時間切れを付けられるのは終わりを待つ側だけ（§8.7）。[ADCの読み方を簡単にする案](../decisions/records/2027-01-01_adc-firmware.md)へのリンクを加えた（§8.7、§8.8、§12.2、§12.4）。回路・部品・基板の変更はない |
 
 ### 19.1 v0.3からの主な変更
 

@@ -151,7 +151,7 @@ Cockpitが再起動した直後に読み戻すためのフレーム。いつ再�
 
 | 理由 | 根拠の種類 | 根拠 |
 | --- | --- | --- |
-| サーボに位置を指令すると、その時点の角度が返る。追加の部品は要らない | 資料 | [近藤科学 ICS3.5/3.6 ソフトウェアマニュアル 2.9](https://kondo-robot.com/w/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_9.pdf) pp.13〜15 |
+| サーボに位置を指令すると、その時点の角度が返る。追加の部品は要らない | 資料 | [近藤科学 ICS3.5/3.6 ソフトウェアマニュアル 2.9](https://kondo-robot.com/kpc/wp-content/uploads/ICS3.5_3.6_SoftwareManual_2_9.pdf) pp.13〜15 |
 | ICSの送受信は、1台あたり約0.57 ms（応答の待ち時間を除く）で、20 msの周期に収まる見込み | 計算 | 送信3バイト＋受信3バイト、1バイト11ビット、115200 bps |
 | バス負荷は、Tailの分が最大約5.4 %、Cockpitの分と合わせて最大約8.7 % | 計算 | 1フレーム最大135ビット（スタッフビット込み）。Tail 201本/s、Cockpit 120本/s、500 kbps |
 | 電池の電力はuint16のmWに収まらない | 計算 | 12.6 V × 7.8 A ≒ 98 W ＞ 65.5 W（電流は [Tail仕様 §5.9](../../specifications/tail_control_board_spec.md#59-サーボ枝の電流監視ina2262) の想定） |

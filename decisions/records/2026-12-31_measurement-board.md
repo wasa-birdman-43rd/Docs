@@ -71,7 +71,7 @@ summary: いつでも発注できる計測基板を用意する。センサー�
 | --- | --- | --- |
 | [計測基板の設計仕様](../../specifications/measurement_board_spec.md) | 草案を新しく作る | 反映済み |
 | Hard、Src | 回路図、PCB、ファームウェア | 未反映 |
-| Src | 見張るタスク、赤LED、BMI323の設定（DEC-13、DEC-14）。[SrcのPR #12](https://github.com/wasa-birdman-43rd/Src/pull/12) で対応中で、実機では未確認 | 未反映 |
+| Src | 見張るタスク、赤LED、BMI323の設定（DEC-13、DEC-14）。[SrcのPR #12](https://github.com/wasa-birdman-43rd/Src/pull/12) で `main` に反映した。実機では未確認 | 反映済み |
 | [計測基板の設計仕様](../../specifications/measurement_board_spec.md) §6、§8 | 見張るタスク、BMI323の測定範囲 | 反映済み |
 
 ## 未決定のこと

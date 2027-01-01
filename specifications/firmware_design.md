@@ -33,10 +33,10 @@ ADCの読み方と異常の判定は [Cockpit仕様](cockpit_control_board_spec.
 firmware/
   common/            両基板で共有
     board/           GPIO、安全状態、WDI
-    protocol/        CANのIDとペイロード、詰める・取り出す処理
+    protocol/        CANのIDとペイロード、詰める・取り出す処理、USBの1行の形式
     core/            最新値の受け渡し、CRC、変化率の制限、時刻の比較
     settings/        設定の形式、検査、2組の選択
-    platform/        CAN、タスクと内蔵WDT、再起動の記録、INA226、USBの行
+    platform/        CAN、タスクと内蔵WDT、再起動の記録、INA226、USBの要求への応答
   cockpit/src/
     logic/           入力の判定、正規化と操舵感、トリム、再起動後のトリムの採用
     drivers/         ADS7038、microSD

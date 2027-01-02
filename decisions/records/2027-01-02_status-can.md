@@ -139,7 +139,8 @@ summary: サーボへ送った指令（0x248）と実位置（0x249）を0.01°�
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) §7.4、§7.9、§7.10、§17、[Tail仕様](../../specifications/tail_control_board_spec.md) §7.1、§17 | 中身をここに合わせる | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) §4.2、§9、[loggerの要件](../../specifications/logger_requirements.md) §5、§6 | 決まった分を改める | 反映済み |
 | [スマホの表示](../../specifications/pilot_display.md) §8と、その未決定の表 | 実位置が割合でなく角度で届くことを書く。スマホへ送る形は、まだ直していない | 未反映 |
-| Src | `can_messages.hpp` に6本を定義する。定義は [Src PR #23](https://github.com/wasa-birdman-43rd/Src/pull/23)。送る処理と受ける処理は、別に作る | 未反映 |
+| Src（定義） | `can_messages.hpp` に6本を定義する（[Src PR #23](https://github.com/wasa-birdman-43rd/Src/pull/23)） | 反映済み |
+| Src（送受信） | 6本を送る処理と、受ける処理を作る | 未反映 |
 
 ## 未決定のこと
 

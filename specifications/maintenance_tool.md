@@ -528,7 +528,7 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 ```
 
 - 1行は最大1024バイト（改行を除く）。応答が返るまで次の要求を送らない。
-- 測定値は整数とし、単位はキー名に含める（例：`vbat_mv=7850`）。種類や版などの文字は、空白、`$`、`*` を含まない1語とする。
+- 測定値は整数とし、単位はキー名に含める（例：`batt_mv=7850`）。種類や版などの文字は、空白、`$`、`*` を含まない1語とする。
 - CRCはCRC-16/CCITT-FALSE（多項式0x1021、初期値0xFFFF）とし、`$` と `*` の間に対して計算して、16進4桁で書く。Pythonの標準の `binascii.crc_hqx` で計算できる。
 - CRCが合わない要求は実行せず、応答もしない。PCのソフトは、2 s（仮）待って届かなければ送り直す。
 - PCは、要求の前に改行を1つ送り、基板に残った文字と切り離す。受けた行は、最後の `$` から後ろを読む。パニックの表示などが途中で切れて、応答の前に付くことがあるためである。
@@ -543,7 +543,8 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 | コマンド | 内容 | 整備モード | 基板 |
 | --- | --- | --- | --- |
 | `hello` | 種類、MAC、版、USBの形式の版、設定形式の版、通信（CAN）の版 | 不要 | 共通 |
-| `status` | 状態、電圧、電流、カウンタ | 不要 | 共通 |
+| `status` | 状態、カウンタ | 不要 | 共通 |
+| `power` | 電圧と電流。0.1 sごとに測った最新の値（[提案](../decisions/records/2027-01-02_power-over-usb.md)） | 不要 | 共通 |
 | `get` | `axis=` で選んだ組の設定を全部読む。組は `rudder` と `elevator`、Cockpitはほかに `trim` と `self_test`。整備モードで変えた後は、仮の設定を返す | 不要 | 共通 |
 | `adc` | 操縦桿とADCの値を、0.1 s（仮）ごとの平均で返す | 不要 | Cockpit |
 | `maint_enter` | 整備モードに入る。断るときは理由を返す | — | 共通 |
@@ -574,6 +575,7 @@ AIに診断を任せられるようにする（[決定](../decisions/records/202
 | `not_on_battery` | 電池で動いていない（GPIO21がLOW）ので、校正の値を取り込まない |
 | `implausible` | 操縦桿の値が、正常な回路では出ない範囲にある。線の外れや短絡 |
 | `unstable` | 校正の値を測る間に、値が揺れた |
+| `power_stopped` | 電圧と電流の監視を止めてある |
 | `save_failed` | NVSへの書込みか、読み戻しの照合に失敗した。保存し直す |
 
 設定の読み書き（案）：
@@ -609,7 +611,7 @@ Cockpitの設定の項目。操縦桿の値はADCの16 bitのコードで、0〜
 
 - 設定が無いとき、校正の値は0、ほかは§7.4の始める値を返す。両軸の校正がそろうまで保存できない。
 
-`hello` と `status` の項目（案）。Tailの `maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った。Cockpitの操縦桿と整備モードの項目は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で、CANとトリムの項目は [Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19) で作った。電圧と電流は、それを扱う部分を作るときに `status` へ足す。
+`hello`、`status`、`power`、`adc` の項目（案）。Tailの `maintenance` は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った。Cockpitの操縦桿と整備モードの項目は [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で、CANとトリムの項目は [Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19) で作った。電圧と電流は、`status` を変えずに `power` で返す（[提案](../decisions/records/2027-01-02_power-over-usb.md)。[Src PR #20](https://github.com/wasa-birdman-43rd/Src/pull/20)）。
 
 | コマンド | キー | 意味 |
 | --- | --- | --- |
@@ -644,6 +646,11 @@ Cockpitの設定の項目。操縦桿の値はADCの16 bitのコードで、0〜
 | | `steering_count` | 操舵のタスクが仕事を終えた回数。正常なら1 sに約100増える |
 | | `can_count` | Cockpitだけ。CAN・トリムのタスクが仕事を終えた回数。正常なら1 sに約200増える |
 | | `main_stack_free`、`input_stack_free` と `can_stack_free`（Cockpitだけ）、`steering_stack_free`、`monitor_stack_free` | 各タスクのスタックの、これまでで最も少なかった空き（バイト） |
+| `power` | `batt_mv`、`batt_ma` | 電池の電圧 [mV] と電流 [mA]。基板の入口（+BATT）で測るので、電池の端子の電圧とは少し違う |
+| | `buck_mv`、`buck_ma` | 降圧回路の出力（VDD_LiPo） |
+| | `vdd_mv`、`vdd_ma` | USBと切り替えた後の3.3 V（VDD） |
+| | `rudder_mv`、`rudder_ma`、`elevator_mv`、`elevator_ma` | Tailだけ。サーボの枝。電圧は、PTCの後で測る |
+| | `not_read` | 値が得られなかった回数。起動の直後に、INA226の数（Cockpit 3、Tail 5）まで増えるのは正常（設定を書いた回） |
 | `adc` | `valid` | 平均した間に、ADCの異常が1回も無ければ1 |
 | | `rudder`、`rudder_rtn`、`elevator`、`elevator_rtn` | 操縦桿とRTNの値 |
 | | `rudder_spread`、`elevator_spread` | 平均した間の、操縦桿の値の最大と最小の差 |
@@ -651,9 +658,17 @@ Cockpitの設定の項目。操縦桿の値はADCの16 bitのコードで、0〜
 | | `bad_frames` | CRCかチャネルIDが合わなかったSPIフレームの数。正常でも、読み始めに1増える（模型での結果。実機は未確認） |
 | | `begin_count` | ADCを初期化した回数。正常なら1 |
 
+`power` の値の読み方：
+
+- 電流は、電池から負荷へ流れる向きが正。サーボが減速するときなどに、負になり得る。
+- 読めなかったものは、電圧も電流も `none` にする。前に読めた値は返さない。0 Vは、読めた値である（USBだけのときの電池など）。
+- 測れる電流は約±8.19 A、Tailの電池だけは約±16.38 A。この値の近くで止まっていたら、範囲を超えている。
+- 異常（パニック、内蔵WDT）で再起動した後と、監視を止めてビルドした版では、`err code=power_stopped` を返す。
+
 ### 11.3 ファームウェアへの組込み方
 
 - 別のタスクは作らず、`app_main()` の中で10 ms（仮）ごとに受信を調べる（案）。`app_main()` はコア0で動き、優先度は操舵のどのタスクよりも低い。整備モードの要求も、操舵のタスクへ渡して答えを待つだけなので、この形のままにする。
+- 電圧と電流も、同じループで、10 msに1個ずつ読む（[提案](../decisions/records/2027-01-02_power-over-usb.md)）。1個の読み取りは約1.5 ms（計算）である。
 - USBへの送信が詰まったら、最大約50 msで捨てる。
 - コマンドの処理から操舵の変数を直接書き換えない。整備モードへの切替は、操舵側のタスクが判断する。
 - 試験用と飛行用で、同じコマンド処理を組み込む。点検した版と飛ぶ版を同じにするためである。飛行中の誤作動は、USB接続の条件で防ぐ。

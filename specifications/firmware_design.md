@@ -10,7 +10,7 @@
 
 ## 1. この文書の役割
 
-仕様書に分かれている動作を、どのタスク、状態、部品（モジュール）で実現するかをまとめる。判断の処理（§2の1）と設定の保存（§10.1）は、CockpitとTailの分をSrcに書き、PC上で試験している。起動の順序と内蔵・外部のウォッチドッグも組み込み、操舵の判断を10 msごとに動かしている（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)。エミュレーターで確認、実機は未確認）。USBの `hello` と `status` に答え（[Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9)。同じく実機は未確認）、Tailとサーボの通信（§6.5）は [Src PR #10](https://github.com/wasa-birdman-43rd/Src/pull/10) で作った（同じく実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った（同じく実機は未確認）。Tailの設定をUSBで読み書きする部分は [Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15) で作った（同じく実機は未確認）。CockpitのADC、整備モード、校正、設定の読み書きは [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作った（同じく実機は未確認）。操舵のCANとトリムのボタンは [Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19) で作り、CockpitとTailをつなぐと、操縦桿とトリムで舵が動く（PC上の模型で確認。CANの通信と実機は未確認）。
+仕様書に分かれている動作を、どのタスク、状態、部品（モジュール）で実現するかをまとめる。判断の処理（§2の1）と設定の保存（§10.1）は、CockpitとTailの分をSrcに書き、PC上で試験している。起動の順序と内蔵・外部のウォッチドッグも組み込み、操舵の判断を10 msごとに動かしている（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)。エミュレーターで確認、実機は未確認）。USBの `hello` と `status` に答え（[Src PR #9](https://github.com/wasa-birdman-43rd/Src/pull/9)。同じく実機は未確認）、Tailとサーボの通信（§6.5）は [Src PR #10](https://github.com/wasa-birdman-43rd/Src/pull/10) で作った（同じく実機は未確認）。Tailの整備モードとサーボの単独動作は [Src PR #14](https://github.com/wasa-birdman-43rd/Src/pull/14) で作った（同じく実機は未確認）。Tailの設定をUSBで読み書きする部分は [Src PR #15](https://github.com/wasa-birdman-43rd/Src/pull/15) で作った（同じく実機は未確認）。CockpitのADC、整備モード、校正、設定の読み書きは [Src PR #17](https://github.com/wasa-birdman-43rd/Src/pull/17) で作った（同じく実機は未確認）。操舵のCANとトリムのボタンは [Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19) で作り、CockpitとTailをつなぐと、操縦桿とトリムで舵が動く（PC上の模型で確認。CANの通信と実機は未確認）。電圧と電流をUSBで読む部分は [Src PR #20](https://github.com/wasa-birdman-43rd/Src/pull/20) で作った（[提案](../decisions/records/2027-01-02_power-over-usb.md)。同じく実機は未確認）。
 
 - 「既定」は、仕様書か設計判断の記録ですでに決まっている事項を指す。何も付いていないものは案で、数値も含めて決まっていない。
 - 回路、CANのID、故障時の動作の正本は、それぞれの仕様書とする。食い違ったら仕様書を優先する。
@@ -36,7 +36,8 @@ firmware/
     protocol/        CANのIDとペイロード、詰める・取り出す処理、USBの1行の形式
     core/            最新値の受け渡し、CRC、変化率の制限、時刻の比較
     settings/        設定の形式、検査、2組の選択
-    platform/        CAN、タスクと内蔵WDT、再起動の記録、INA226、USBの要求への応答
+    platform/        CAN、タスクと内蔵WDT、再起動の記録、INA226の線、USBの要求への応答
+    power/           電圧と電流の監視（INA226）
   cockpit/src/
     logic/           入力の判定、正規化と操舵感、トリム、再起動後のトリムの採用
     drivers/         ADS7038、microSD
@@ -45,10 +46,10 @@ firmware/
     logic/           状態の遷移、トリムの決定、舵の計算、起動直後の制限
     drivers/         ICS
     tasks/
-tests/host/          logic、core、protocol、settingsの試験
+tests/host/          logic、core、protocol、power、settingsの試験
 ```
 
-- `logic`、`core`、`protocol`、`settings` は、ESP-IDFとFreeRTOSのヘッダを読み込まない。時刻は引数で受け取り、内部で時計を読まない。
+- `logic`、`core`、`protocol`、`power`、`settings` は、ESP-IDFとFreeRTOSのヘッダを読み込まない。時刻は引数で受け取り、内部で時計を読まない。
 - 書き方は、[コーディング規則](../decisions/records/2027-01-01_coding-rules.md) に従う。
 - 起動後はメモリを確保しない。タスクのスタックとバッファは静的に置く。
 - 動作中の処理では `ESP_ERROR_CHECK` を使わない。失敗しただけで再起動してしまうためである。起動の最初にGPIOを設定する所だけは、今のまま使う。
@@ -67,11 +68,12 @@ tests/host/          logic、core、protocol、settingsの試験
 | ADC・入力 | 1 | 22 | 1 ms | 対象 | 対象 | 軸ごとの比と判定 |
 | 操舵制御 | 1 | 20 | 10 ms | 対象 | 対象 | 操舵指令、有効フラグ |
 | CAN・トリム | 1 | 19 | 5 ms | 対象 | 対象 | トリムのボタンの判定。0x020と0x021を20 msごとに送り、0x245を受ける |
-| 電源監視、LED、診断 | 0 | 5 | 50〜1000 ms | 対象外 | 対象外 | 状態 |
-| USB（整備、調整） | 0 | 3 | 受信時 | 対象外 | 対象外 | 要求 |
+| `app_main()`：電圧と電流、LED、USB（整備、調整） | 0 | 1 | 10 ms | 対象外 | 対象外 | 電圧、電流、要求 |
 | 記録の収集、書込み | 0 | 4、2 | 20 ms、250〜500 ms | 対象外 | 対象外 | microSD |
 
 CANの送信、CANの受信、トリム入力は、はじめ別々のタスクにする案だった。受信は割込みで箱に入れれば待つ必要が無く、トリムの判定も短いので、[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19) で1つにまとめた（案）。タスクの間の受け渡しと、見張る相手が減る。
+
+電源の監視、LED、USBも、はじめ別々のタスクにする案だった。どれも短く、遅れても操舵に影響しないので、`app_main()` の1つのループにまとめた（案。[提案](../decisions/records/2027-01-02_power-over-usb.md)）。
 
 ### 4.2 Tail
 
@@ -79,8 +81,7 @@ CANの送信、CANの受信、トリム入力は、はじめ別々のタスク�
 | --- | ---: | ---: | ---: | --- | --- | --- |
 | 異常監視 | 1 | 23 | 50 ms | 対象 | 反転する側 | WDI |
 | 操舵・ICS・CAN | 1 | 20 | 10 ms | 対象 | 対象 | サーボの位置、実位置。0x245を100 msごとに送る |
-| 電源監視、LED | 0 | 5 | 20〜100 ms | 対象外 | 対象外 | 電流、電圧 |
-| USB（整備） | 0 | 3 | 受信時 | 対象外 | 対象外 | 要求 |
+| `app_main()`：電圧と電流、LED、USB（整備） | 0 | 1 | 10 ms | 対象外 | 対象外 | 電圧、電流、要求 |
 
 - CANの受信は割込みが箱に入れ、操舵のタスクが10 msごとに読む。送信は、ドライバに渡すだけで、終わりを待たない。このため、専用のタスクを作らない（案。[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19)）。受信を操舵より優先し、送信で操舵を待たせない、という既定の方針は守っている。
 - 指令が届かなくても、操舵のタスクは動き続ける。Cockpitの電源が切れているだけで、Tailが再起動を繰り返すことは無い。

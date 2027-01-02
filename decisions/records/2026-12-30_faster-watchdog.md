@@ -4,7 +4,7 @@ template_version: 1
 id: 2026-12-30_faster-watchdog
 title: 内蔵WDTを主、外部WDTを予備にして再起動を短くする
 date: 2026-12-30
-updated: 2027-01-01
+updated: 2027-01-02
 status: 採用
 targets: [cockpit, tail]
 decided_by: 電装班
@@ -63,7 +63,7 @@ summary: ESP32-S3の内蔵WDTで操舵の停止を0.2 s程度で見つけて再�
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.15 §6 | 内蔵WDTの対象と時間 | 反映済み |
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.21 §12.3、§17 | 同上 | 反映済み |
 | Src | TWDTとIWDTの設定（[Src PR #8](https://github.com/wasa-birdman-43rd/Src/pull/8)） | 反映済み |
-| Src | パニックの表示を止める、飛行用のビルド設定 | 未反映 |
+| Src | パニックの表示を止める、飛行用のビルド設定（[Src PR #35](https://github.com/wasa-birdman-43rd/Src/pull/35)） | 反映済み |
 
 実装で守ること：
 

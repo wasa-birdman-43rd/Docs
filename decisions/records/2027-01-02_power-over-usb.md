@@ -76,7 +76,7 @@ I2Cの手段：
 | [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) v1.34 | §5.5、§12.2、§12.5、§13 | 反映済み |
 | [Tail仕様](../../specifications/tail_control_board_spec.md) v1.23 | §5.8、§12、§13 | 反映済み |
 | [実機で初めて動かす手順](../../tests/steering_first_run.md) | 電圧と電流の確認 | 反映済み |
-| Src | [Src PR #20](https://github.com/wasa-birdman-43rd/Src/pull/20) | 未反映 |
+| Src | [Src PR #20](https://github.com/wasa-birdman-43rd/Src/pull/20) | 反映済み |
 
 ## 未決定のこと
 

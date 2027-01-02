@@ -107,7 +107,7 @@ Tailの診断（0x242）と、できるだけ同じ並びにする。回数は�
 | [ファームウェア設計](../../specifications/firmware_design.md) §4.1、§9、§12、[loggerの要件](../../specifications/logger_requirements.md) §2 | IDの一覧、入力異常が残る場所 | 反映済み |
 | [整備ソフトの仕様](../../specifications/maintenance_tool.md) §6.3 | Cockpitの整備中の印は「未決定」とあったのを、0x020のビット10にする | 反映済み |
 | [実機で初めて動かす手順](../../tests/steering_first_run.md) | 3枚をつないだままTailの電源を切り、0x020が計測基板の記録に残り続けるかを見る項目を足す。CANの本数の目安（10 sで約3200）も直す | 反映済み |
-| Src | `can_messages.hpp`、Cockpitの送信、PCの変換（`can_steering.csv` の列と、新しい `can_cockpit.csv`）、試験、README（「操舵だけに戻す」を含む）、CHANGELOG。[Src PR #30](https://github.com/wasa-birdman-43rd/Src/pull/30) と [#31](https://github.com/wasa-birdman-43rd/Src/pull/31) が入った後に反映する | 未反映 |
+| Src | `can_messages.hpp`、Cockpitの送信、PCの変換（`can_steering.csv` の列と、新しい `can_cockpit.csv`）、試験、README（「操舵だけに戻す」を含む）、CHANGELOG（[Src PR #33](https://github.com/wasa-birdman-43rd/Src/pull/33)。実機では未確認） | 反映済み |
 
 仕様が0x022か0x222で送るとしていたもののうち、次は送らない。
 

@@ -512,7 +512,7 @@ IDは共有定義ファイル `firmware/common/protocol/can_messages.hpp` にだ
 | 0–1 | int16_t | ラダー操縦桿 −10000〜+10000（異常時0） |
 | 2–3 | int16_t | エレベーター操縦桿 −10000〜+10000（異常時0） |
 | 4–5 | uint16_t | シーケンス番号。送るたびに1進める（[2026-12-28決定](../decisions/records/2026-12-28_trim-resync.md)） |
-| 6–7 | uint16_t | ビット0：ラダー有効、ビット1：エレベーター有効、ビット2〜5：ラダーの状態、ビット6〜9：エレベーターの状態、ビット10：整備モード、ビット11：予約（0）、ビット12〜15：通信の版（1）。ビット2〜10は記録のためのもので、テールは読まない（§7.7。Srcは未反映） |
+| 6–7 | uint16_t | ビット0：ラダー有効、ビット1：エレベーター有効、ビット2〜5：ラダーの状態、ビット6〜9：エレベーターの状態、ビット10：整備モード、ビット11：予約（0）、ビット12〜15：通信の版（1）。ビット2〜10は記録のためのもので、テールは読まない（§7.7。[Src PR #33](https://github.com/wasa-birdman-43rd/Src/pull/33)で実装。実機では未確認） |
 
 ### 7.6 トリム指令（0x021、8バイト）
 
@@ -531,7 +531,7 @@ IDは共有定義ファイル `firmware/common/protocol/can_messages.hpp` にだ
 
 ### 7.7 コックピットの状態
 
-状態: 確定（[2027-01-02決定](../decisions/records/2027-01-02_cockpit-status-can.md)。Srcは未反映）
+状態: 確定（[2027-01-02決定](../decisions/records/2027-01-02_cockpit-status-can.md)。[Src PR #33](https://github.com/wasa-birdman-43rd/Src/pull/33)で実装。実機では未確認）
 
 軸ごとの状態と整備モードは、0x020のビット2〜10で、操舵指令と一緒に50 Hzで送る。値の意味と、読むときの注意の正本は、上の決定である。
 
@@ -575,7 +575,7 @@ IDは共有定義ファイル `firmware/common/protocol/can_messages.hpp` にだ
 
 ### 7.10 診断の強化
 
-状態: 一部確定（0x222は[2027-01-02決定](../decisions/records/2027-01-02_cockpit-status-can.md)。Srcは未反映。ADCの生値は未凍結）
+状態: 一部確定（0x222は[2027-01-02決定](../decisions/records/2027-01-02_cockpit-status-can.md)。[Src PR #33](https://github.com/wasa-birdman-43rd/Src/pull/33)で実装。実機では未確認。ADCの生値は未凍結）
 
 CAN診断は、microSDの有無にかかわらず強化する。計測基板がCANの記録として残せるようにするため（役割分担は§12.6）。
 

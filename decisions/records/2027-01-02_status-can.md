@@ -130,6 +130,7 @@ summary: サーボへ送った指令（0x248）と実位置（0x249）を0.01°�
 
 - Cockpitの0x220、0x22Fは、Tailのフレームより優先順位が高い。同時に送り始めると、Tailのフレームがその回だけ失われる。
 - Tailは、今は10 msに1本しか送らず、毎秒60本を使っている。この4本（毎秒111本）を足すと毎秒171本になり、入らない。そこで、**10 msに2本まで送れるように変える**（[Src PR #27](https://github.com/wasa-birdman-43rd/Src/pull/27)）。どちらもサーボと通信した後に送る。1本目（0x248か0x249）の後に1〜2 ms待ち、2本目（0x242、0x24F、電圧と電流のどれか）を送る。送信の終わりの割込みを、サーボの返信に重ねないためである。サーボが2台とも返信しない最も遅い回でも、約8 msで、10 msの周期に収まる（計算。実機では未確認）。
+- 計測基板の[CANの記録](2027-01-02_can-logging.md)は、この6本（毎秒122本、1本16バイト）で毎秒約2 KB増え、約11 KBになる。記録の置き場は約6 s分、1つのファイル（16 MB）は約25分になる（計算）。
 
 ## 影響
 
@@ -140,7 +141,7 @@ summary: サーボへ送った指令（0x248）と実位置（0x249）を0.01°�
 | [ファームウェア設計](../../specifications/firmware_design.md) §4.2、§9、[loggerの要件](../../specifications/logger_requirements.md) §5、§6 | 決まった分を改める | 反映済み |
 | [スマホの表示](../../specifications/pilot_display.md) §8と、その未決定の表 | 実位置が割合でなく角度で届くことを書く。スマホへ送る形は、まだ直していない | 未反映 |
 | Src（定義） | `can_messages.hpp` に6本を定義する（[Src PR #23](https://github.com/wasa-birdman-43rd/Src/pull/23)） | 反映済み |
-| Src（送信） | 6本を送る（[Src PR #27](https://github.com/wasa-birdman-43rd/Src/pull/27)） | 未反映 |
+| Src（送信） | 6本を送る（[Src PR #27](https://github.com/wasa-birdman-43rd/Src/pull/27)） | 反映済み |
 | Src（受信） | CockpitとTailで、受けて使う処理を作る。使い道（Cockpitの記録など）ができてからでよい | 未反映 |
 
 ## 未決定のこと

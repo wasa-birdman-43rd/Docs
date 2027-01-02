@@ -4,7 +4,7 @@ template_version: 1
 id: tail_control_board_spec
 title: Tail操舵基板 設計仕様
 date: 2026-10-01
-updated: 2027-01-01
+updated: 2027-01-02
 version: v1.23
 status: 確定
 targets: [tail]

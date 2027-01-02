@@ -4,7 +4,7 @@ template_version: 1
 id: cockpit_control_board_spec
 title: Cockpit操舵基板 設計仕様
 date: 2026-10-04
-updated: 2027-01-01
+updated: 2027-01-02
 version: v1.34
 status: 確定
 targets: [cockpit]

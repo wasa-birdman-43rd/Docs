@@ -94,7 +94,7 @@ summary: CockpitとTailの電圧と電流を、測る場所ごとに1本、約10
 | [Tailの状態の提案](2026-12-23_tail-status-can.md) | 0x241、0x243、0x244を、この記録に移す。0x24Aは提案のまま残す | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) §4、§5.3、§9、§12、[整備ソフト](../../specifications/maintenance_tool.md) §6.3、§7、[スマホの表示](../../specifications/pilot_display.md) | 送る順番と、送らない条件。診断のフレームは送り直さない。0x241の参照先 | 反映済み |
 | [実機で初めて動かす手順](../../tests/steering_first_run.md) | CANの確認。受ける基板が無い間は、フレームが出ていることを `status` では確かめられない（`can_not_sent` は、渡せなかった数だけを数える） | 反映済み |
-| Src | `can_messages.hpp` にIDと中身を定義し、両方の基板から送る（[Src PR #22](https://github.com/wasa-birdman-43rd/Src/pull/22)。マージ待ち） | 未反映 |
+| Src | `can_messages.hpp` にIDと中身を定義し、両方の基板から送る（[Src PR #22](https://github.com/wasa-birdman-43rd/Src/pull/22)） | 反映済み |
 
 ## 未決定のこと
 

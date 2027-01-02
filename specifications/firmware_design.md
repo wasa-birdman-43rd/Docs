@@ -38,6 +38,7 @@ firmware/
     settings/        設定の形式、検査、2組の選択
     platform/        CAN、タスクの土台と内蔵WDT、起動後のLEDとUSBの仕事、INA226の線、USBの要求への応答
     power/           電圧と電流の監視（INA226）
+    log/             microSDの記録の形式（書込みのタスクは platform/）
   cockpit/src/
     logic/           入力の判定、正規化と操舵感、トリム、再起動後のトリムの採用
     drivers/         ADS7038、microSD
@@ -52,8 +53,9 @@ tests/host/          logic、core、protocol、power、settingsの試験
 ```
 
 - 基板が違っても同じ仕事は、`common` に置く。タスクは、名前、優先度、周期と、周期ごとの仕事を渡して作る。異常監視のタスクは、見張るタスクだけを渡す（[Src PR #30](https://github.com/wasa-birdman-43rd/Src/pull/30)）。
+- microSDへの書込みも、作るときに優先度、周期、ファイルの大きさ、いっぱいのときの動作、失敗の上限を渡す。今は計測基板だけが使う。Cockpitで使うには、[Cockpit仕様 §12.6](cockpit_control_board_spec.md#126-診断記録microsd) の規則のうち、先に作ったファイルへの上書き、カード検出、パニックの後に記録を始めないことが、まだ足りない。
 - ハートビートには、起動報告（0x22F、0x24F）を使う。基板を渡すとIDが決まる。CANを受け持つタスクから1 sに1回送る。遅いので、操舵の途絶の判定には使わない。
-- `logic`、`core`、`protocol`、`power`、`settings` は、ESP-IDFとFreeRTOSのヘッダを読み込まない。時刻は引数で受け取り、内部で時計を読まない。
+- `logic`、`core`、`protocol`、`power`、`log`、`settings` は、ESP-IDFとFreeRTOSのヘッダを読み込まない。時刻は引数で受け取り、内部で時計を読まない。
 - 書き方は、[コーディング規則](../decisions/records/2027-01-01_coding-rules.md) に従う。
 - 起動後はメモリを確保しない。タスクのスタックとバッファは静的に置く。
 - 動作中の処理では `ESP_ERROR_CHECK` を使わない。失敗しただけで再起動してしまうためである。起動の最初にGPIOを設定する所だけは、今のまま使う。

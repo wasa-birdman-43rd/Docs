@@ -73,7 +73,7 @@ tests/host/          logic、core、protocol、power、settingsの試験
 | 異常監視 | 1 | 23 | 50 ms | 対象 | 反転する側 | WDI |
 | ADC・入力 | 1 | 22 | 1 ms | 対象 | 対象 | 軸ごとの比と判定 |
 | 操舵制御 | 1 | 20 | 10 ms | 対象 | 対象 | 操舵指令、有効フラグ |
-| CAN・トリム | 1 | 19 | 5 ms | 対象 | 対象 | トリムのボタンの判定。0x020と0x021を20 msごとに送り、0x245を受ける。電圧と電流、時刻、起動報告を1本ずつ送る |
+| CAN・トリム | 1 | 19 | 5 ms | 対象 | 対象 | トリムのボタンの判定。0x020と0x021を20 msごとに送り、0x245を受ける。電圧と電流、時刻、起動報告、診断を1本ずつ送る |
 | `app_main()`：電圧と電流、LED、USB（整備、調整） | 0 | 1 | 10 ms | 対象外 | 対象外 | 電圧、電流、要求 |
 | 記録の収集、書込み | 0 | 4、2 | 20 ms、250 ms | 対象外 | 対象外 | microSD。カードがあるときだけ始める |
 
@@ -318,7 +318,7 @@ Cockpitが飛行中に再起動すると、操縦桿を中立へ戻すまで、�
 
 ## 9. CANで先に決めること
 
-操舵に要る3本（0x020、0x021、0x245）は[決定した](../decisions/records/2027-01-01_can-steering-frames.md)（2027-01-01）。電圧と電流の8本も[決定した](../decisions/records/2027-01-02_power-over-can.md)（2027-01-02）。時刻同期、Tailの診断、サーボの指令と実位置、両基板の起動報告の6本も[決定した](../decisions/records/2027-01-02_status-can.md)（同日）。この17本については、決定の方を見る。Cockpitの状態（0x022）、診断（0x222）、サーボの電流の50 Hz送信は決まっていない。下は、その前に書いた、全部を一度に凍結する案である。
+操舵に要る3本（0x020、0x021、0x245）は[決定した](../decisions/records/2027-01-01_can-steering-frames.md)（2027-01-01）。電圧と電流の8本も[決定した](../decisions/records/2027-01-02_power-over-can.md)（2027-01-02）。時刻同期、Tailの診断、サーボの指令と実位置、両基板の起動報告の6本も[決定した](../decisions/records/2027-01-02_status-can.md)（同日）。Cockpitの状態（0x020の空いていたビット）と診断（0x222）も[決定した](../decisions/records/2027-01-02_cockpit-status-can.md)（同日。0x022は使わない）。この18本については、決定の方を見る。サーボの電流の50 Hz送信は決まっていない。下は、その前に書いた、全部を一度に凍結する案である。
 
 - Cockpitの [作業案（0x020〜0x224）](cockpit_control_board_spec.md#74-id案) と、[Tailの状態の提案](../decisions/records/2026-12-23_tail-status-can.md)（リトルエンディアン、測れない値の表し方を含む）
 - 次の3点の追加
@@ -410,7 +410,7 @@ Cockpitが飛行中に再起動すると、操縦桿を中立へ戻すまで、�
 | DES-01 | Cockpitの再起動の後の中立待ち（Cockpit OPEN-15） | **決定済み**：パニックと内蔵WDTのときだけ省く（§7.3） | なし |
 | DES-02 | Tailで、最後の位置とトリムを再起動をまたいで残すか | **決定済み**：残す（§6.4） | なし |
 | DES-03 | 設定の保存場所 | **決定済み**：NVSの区画を2つに分ける。まず試す（§10.1） | なし |
-| DES-04 | Cockpitの状態と診断、サーボの電流の50 Hz送信、調整モードの、CANのIDとペイロード | 2基板で舵が動いた後に決める（[3本](../decisions/records/2027-01-01_can-steering-frames.md)と[8本](../decisions/records/2027-01-02_power-over-can.md)、[状態と時刻の6本](../decisions/records/2027-01-02_status-can.md)は決定済み） | 段階6の後 |
+| DES-04 | サーボの電流の50 Hz送信、調整モードの、CANのIDとペイロード | 2基板で舵が動いた後に決める（[3本](../decisions/records/2027-01-01_can-steering-frames.md)と[8本](../decisions/records/2027-01-02_power-over-can.md)、[状態と時刻の6本](../decisions/records/2027-01-02_status-can.md)、[Cockpitの状態と診断](../decisions/records/2027-01-02_cockpit-status-can.md)は決定済み） | 段階6の後 |
 | DES-05 | 起動時に舵の位置を読めなかったとき | **決定済み**：読めるまで待ち、ERROR LEDで知らせる。読めている舵は待たせない（[理由](../decisions/records/2027-01-01_servo-unreadable.md)） | なし |
 | DES-06 | 入力異常の候補の間の比べ方（Cockpit OPEN-23） | **決定済み**：最後の正常な値との差を、経過時間で割る（DES-10で一部を変更。[理由](../decisions/records/2026-12-31_input-fault-compare.md)） | なし |
 | DES-07 | ADC異常の候補の解除（Cockpit OPEN-24） | **決定済み**：新しい異常が50 ms無ければ解除し、計数を消す（[理由](../decisions/records/2026-12-31_adc-fault-release.md)） | なし |

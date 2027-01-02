@@ -72,7 +72,7 @@ summary: PCで先に作った1つのファイルへ一周しながら上書き�
 
 - 上の案を採用するか
 - 「飛行時は記録無効」の設定（規則10）。今はビルド設定だけで止められる。USBから変えられるようにするには、設定の形式を変える
-- CANの0x222での通知。IDと中身が決まっていない（[OPEN-12](../../specifications/cockpit_control_board_spec.md#17-未確定事項)）
+- CANの0x222での通知。0x222は[決まり](2027-01-02_cockpit-status-can.md)、microSDの状態のために4ビットを空けた。番号と、捨てた数などを送るかは決まっていない（[OPEN-17](../../specifications/cockpit_control_board_spec.md#17-未確定事項)）
 - 外部WDT（TPS3823）による再起動は、電源投入と区別できないので、その後も記録を始める（[OPEN-27](../../specifications/cockpit_control_board_spec.md#17-未確定事項) は未決定のまま）
 - パニックの直前の記録は、最後の約0.25〜0.5 s分が残らない見込み。再起動した後も記録しないので、再起動の理由は、CANの起動報告でしか残らない
 

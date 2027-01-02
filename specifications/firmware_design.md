@@ -54,6 +54,9 @@ tests/host/          logic、core、protocol、power、settingsの試験
 
 - 基板が違っても同じ仕事は、`common` に置く。タスクは、名前、優先度、周期と、周期ごとの仕事を渡して作る。異常監視のタスクは、見張るタスクだけを渡す（[Src PR #30](https://github.com/wasa-birdman-43rd/Src/pull/30)）。
 - microSDへの書込みも、作るときに優先度、周期、ファイルの使い方、失敗したときの動作を渡す。計測基板は、ファイルを分けて古いものから消す。Cockpitは、先に作った1つのファイルへ上書きする（[案](../decisions/records/2027-01-02_cockpit-log.md)）。
+- 届いた値には時刻を付け、古くなったら取り出せないようにする（`core/fresh.hpp`）。高度計、センサー、計測基板のCANに使う。GNSSと、スマホや地上への送信にも使う予定である。操舵の指令の途絶（§6）は、止まり方まで決めてあるので、これを使わない。
+- UARTで受けるだけの相手には、`platform/uart_receiver.hpp` にポート、ピン、速さを渡して使う。サーボとの通信（§6.5）は、向きを切り替えるので別に作る。
+- 全基板に共通のビルド設定は `common/sdkconfig.defaults`、基板ごとの違いは各基板の `sdkconfig.defaults` に書く。共通の設定が読まれなければ、ビルドが止まる。
 - ハートビートには、起動報告（0x22F、0x24F）を使う。基板を渡すとIDが決まる。CANを受け持つタスクから1 sに1回送る。遅いので、操舵の途絶の判定には使わない。
 - `logic`、`core`、`protocol`、`power`、`log`、`settings` は、ESP-IDFとFreeRTOSのヘッダを読み込まない。時刻は引数で受け取り、内部で時計を読まない。
 - 書き方は、[コーディング規則](../decisions/records/2027-01-01_coding-rules.md) に従う。

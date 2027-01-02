@@ -33,23 +33,29 @@ ADCの読み方と異常の判定は [Cockpit仕様](cockpit_control_board_spec.
 firmware/
   common/            両基板で共有
     board/           GPIO、安全状態、WDI
-    protocol/        CANのIDとペイロード、詰める・取り出す処理、USBの1行の形式
+    protocol/        CANのIDとペイロード、詰める・取り出す処理、ハートビート、USBの1行の形式
     core/            最新値の受け渡し、CRC、変化率の制限、時刻の比較
     settings/        設定の形式、検査、2組の選択
-    platform/        CAN、タスクと内蔵WDT、再起動の記録、INA226の線、USBの要求への応答
+    platform/        CAN、タスクの土台と内蔵WDT、起動後のLEDとUSBの仕事、INA226の線、USBの要求への応答
     power/           電圧と電流の監視（INA226）
+    log/             microSDの記録の形式（書込みのタスクは platform/）
   cockpit/src/
     logic/           入力の判定、正規化と操舵感、トリム、再起動後のトリムの採用
     drivers/         ADS7038、microSD
-    tasks/           タスクの起動と周期
+    tasks/           タスクごとの仕事、優先度、周期と、USBの応答
+    main.cpp         起動の順序だけ
   tail/src/
     logic/           状態の遷移、トリムの決定、舵の計算、起動直後の制限
     drivers/         ICS
     tasks/
+    main.cpp
 tests/host/          logic、core、protocol、power、settingsの試験
 ```
 
-- `logic`、`core`、`protocol`、`power`、`settings` は、ESP-IDFとFreeRTOSのヘッダを読み込まない。時刻は引数で受け取り、内部で時計を読まない。
+- 基板が違っても同じ仕事は、`common` に置く。タスクは、名前、優先度、周期と、周期ごとの仕事を渡して作る。異常監視のタスクは、見張るタスクだけを渡す（[Src PR #30](https://github.com/wasa-birdman-43rd/Src/pull/30)）。
+- microSDへの書込みも、作るときに優先度、周期、ファイルの使い方、失敗したときの動作を渡す。計測基板は、ファイルを分けて古いものから消す。Cockpitは、先に作った1つのファイルへ上書きする（[案](../decisions/records/2027-01-02_cockpit-log.md)）。
+- ハートビートには、起動報告（0x22F、0x24F）を使う。基板を渡すとIDが決まる。CANを受け持つタスクから1 sに1回送る。遅いので、操舵の途絶の判定には使わない。
+- `logic`、`core`、`protocol`、`power`、`log`、`settings` は、ESP-IDFとFreeRTOSのヘッダを読み込まない。時刻は引数で受け取り、内部で時計を読まない。
 - 書き方は、[コーディング規則](../decisions/records/2027-01-01_coding-rules.md) に従う。
 - 起動後はメモリを確保しない。タスクのスタックとバッファは静的に置く。
 - 動作中の処理では `ESP_ERROR_CHECK` を使わない。失敗しただけで再起動してしまうためである。起動の最初にGPIOを設定する所だけは、今のまま使う。
@@ -69,7 +75,7 @@ tests/host/          logic、core、protocol、power、settingsの試験
 | 操舵制御 | 1 | 20 | 10 ms | 対象 | 対象 | 操舵指令、有効フラグ |
 | CAN・トリム | 1 | 19 | 5 ms | 対象 | 対象 | トリムのボタンの判定。0x020と0x021を20 msごとに送り、0x245を受ける。電圧と電流、時刻、起動報告を1本ずつ送る |
 | `app_main()`：電圧と電流、LED、USB（整備、調整） | 0 | 1 | 10 ms | 対象外 | 対象外 | 電圧、電流、要求 |
-| 記録の収集、書込み | 0 | 4、2 | 20 ms、250〜500 ms | 対象外 | 対象外 | microSD |
+| 記録の収集、書込み | 0 | 4、2 | 20 ms、250 ms | 対象外 | 対象外 | microSD。カードがあるときだけ始める |
 
 CANの送信、CANの受信、トリム入力は、はじめ別々のタスクにする案だった。受信は割込みで箱に入れれば待つ必要が無く、トリムの判定も短いので、[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19) で1つにまとめた（案）。タスクの間の受け渡しと、見張る相手が減る。
 

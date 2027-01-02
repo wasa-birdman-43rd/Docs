@@ -646,6 +646,8 @@ Cockpitの設定の項目。操縦桿の値はADCの16 bitのコードで、0〜
 | | `steering_count` | 操舵のタスクが仕事を終えた回数。正常なら1 sに約100増える |
 | | `can_count` | Cockpitだけ。CAN・トリムのタスクが仕事を終えた回数。正常なら1 sに約200増える |
 | | `main_stack_free`、`input_stack_free` と `can_stack_free`（Cockpitだけ）、`steering_stack_free`、`monitor_stack_free` | 各タスクのスタックの、これまでで最も少なかった空き（バイト） |
+| | `log` | Cockpitだけ。診断記録の状態。`recording`（記録中）、`starting`（準備中）、`no_card`（カードが無い）、`not_prepared`（書込み先のファイルが無い）、`error`（失敗し、やり直す）、`stopped`（失敗し、やめた）、`stalled`（5 s以上書けていない）、`after_fault`（異常で再起動した後なので、始めない）、`disabled`（ビルド設定で止めた） |
+| | `log_pages`、`log_dropped` | Cockpitだけ。起動してから書いたページ（512バイト）の数と、置き場が満杯で捨てたレコードの数 |
 | `power` | `batt_mv`、`batt_ma` | 電池の電圧 [mV] と電流 [mA]。基板の入口（+BATT）で測るので、電池の端子の電圧とは少し違う |
 | | `buck_mv`、`buck_ma` | 降圧回路の出力（VDD_LiPo） |
 | | `vdd_mv`、`vdd_ma` | USBと切り替えた後の3.3 V（VDD） |

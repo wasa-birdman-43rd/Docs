@@ -41,11 +41,13 @@ firmware/
   cockpit/src/
     logic/           入力の判定、正規化と操舵感、トリム、再起動後のトリムの採用
     drivers/         ADS7038、microSD
-    tasks/           タスクの起動と周期
+    tasks/           タスクごとの仕事、優先度、周期と、USBの応答
+    main.cpp         起動の順序だけ
   tail/src/
     logic/           状態の遷移、トリムの決定、舵の計算、起動直後の制限
     drivers/         ICS
     tasks/
+    main.cpp
 tests/host/          logic、core、protocol、power、settingsの試験
 ```
 

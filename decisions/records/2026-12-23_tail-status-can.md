@@ -5,17 +5,19 @@ id: 2026-12-23_tail-status-can
 title: Tailの状態を送るCANメッセージ（提案）
 date: 2026-12-23
 updated: 2027-01-02
-status: 提案
+status: 置換済み
 targets: [tail, cockpit, measurement]
-decided_by: 未決定
+decided_by: 電装班
 supersedes: []
-superseded_by: []
+superseded_by: [2027-01-02_status-can]
 summary: Tailは適用した指令、実位置、サーボの電流と電圧を50 Hzの3フレームで送り、電源、診断、保持しているトリムを10 Hz、起動報告を1 Hzで送る案
 ---
 
 # Tailの状態を送るCANメッセージ（提案）
 
 ## 決定事項
+
+**この提案は、[2027-01-02の決定](2027-01-02_status-can.md) に置き換えた。位置の単位、フラグの並び、測れない値の表し方が変わっているので、下の中身を実装に使わない。** 決まっていない0x24Aの扱いも、そちらに書いた。下は、当時の提案の記録である。
 
 DEC-03とDEC-06は、[操舵に要る3本の決定](2027-01-01_can-steering-frames.md) に移して決めた（0x245には通信の版を加え、ビット0の意味を変えた）。電源の0x241、0x243、0x244（DEC-02の一部とDEC-04）は、[電圧と電流をCANで送る決定](2027-01-02_power-over-can.md) に移して決めた（予約の2バイトを番号に変えた）。ほかはすべて提案で、まだ決まっていない。IDは凍結するまで [CAN ID台帳](../../interface/can_id_list.md) とSrcへ書かない。
 

@@ -103,7 +103,7 @@ Tailの診断（0x242）と、できるだけ同じ並びにする。回数は�
 | 反映先 | 変える内容 | 状態 |
 | --- | --- | --- |
 | [CAN ID台帳](../../interface/can_id_list.md)、[操舵CAN共通仕様](../../specifications/steering_can_interface.md) §3〜§5 | 0x222を確定として書き、0x022の案を外す | 反映済み |
-| [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) §7.4、§7.5、§7.7、§7.10、§8.6、§8.8、§9、§12、§13、§16のVER-205とVER-605、§17のOPEN-12、OPEN-17、OPEN-18 | 中身をここに合わせる。0x022で送るとしている所を直す | 反映済み |
+| [Cockpit仕様](../../specifications/cockpit_control_board_spec.md) §7.4、§7.5、§7.7、§7.10、§8.6、§8.8、§9、§12、§13、[§16のVER-205、VER-605](../../specifications/cockpit_control_board_spec.md#16-検証項目)、[§17のOPEN-12、OPEN-17、OPEN-18](../../specifications/cockpit_control_board_spec.md#17-未確定事項) | 中身をここに合わせる。0x022で送るとしている所を直す | 反映済み |
 | [ファームウェア設計](../../specifications/firmware_design.md) §4.1、§9、§12、[loggerの要件](../../specifications/logger_requirements.md) §2 | IDの一覧、入力異常が残る場所 | 反映済み |
 | [整備ソフトの仕様](../../specifications/maintenance_tool.md) §6.3 | Cockpitの整備中の印は「未決定」とあったのを、0x020のビット10にする | 反映済み |
 | [実機で初めて動かす手順](../../tests/steering_first_run.md) | 3枚をつないだままTailの電源を切り、0x020が計測基板の記録に残り続けるかを見る項目を足す。CANの本数の目安（10 sで約3200）も直す | 反映済み |

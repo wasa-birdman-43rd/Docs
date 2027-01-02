@@ -94,7 +94,7 @@ CAN ─ U206 ─ 受信の割込み（時刻を付ける）─ 待ち箱（128�
 | [計測基板の仕様](../../specifications/measurement_board_spec.md) §4、§7、§9、§12、§13、§16 | 送信ピンの扱い、赤LEDの条件、記録の中身、検証項目（3枚を10分つなぎ、捨てた数が0、番号の抜けが無い、両基板の `can` が `active`。仮） | 反映済み |
 | [loggerの要件](../../specifications/logger_requirements.md) §6、[CAN ID台帳](../../interface/can_id_list.md) | 計測基板の記録の項目。受信先に計測基板を書く | 反映済み |
 | [実機で初めて動かす手順](../../tests/steering_first_run.md) | 2枚の確認が終わった後に計測基板をつなぎ、CANに何が流れているかを確かめる方法 | 反映済み |
-| Src | 受信、記録の種類と版、変換の道具、試験、README、CHANGELOG。AGENTS.mdに、変換の道具がIDの表の写しを持つ例外を足す（[Src PR #25](https://github.com/wasa-birdman-43rd/Src/pull/25)。マージ待ち） | 未反映 |
+| Src | 受信、記録の種類と版、変換の道具、試験、README、CHANGELOG。AGENTS.mdに、変換の道具がIDの表の写しを持つ例外を足す（[Src PR #25](https://github.com/wasa-birdman-43rd/Src/pull/25)） | 反映済み |
 
 ## 未決定のこと
 

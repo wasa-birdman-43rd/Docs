@@ -568,7 +568,7 @@ J101、J401、J402、USB201、SW501は右辺の近く、J501は下辺の近く�
 | RTOS | FreeRTOS |
 | タスクの優先順位 | CAN受信 > 操舵・ICS > CAN送信 |
 
-基本タスクは、操舵・ICSと、それを見張る異常監視の2つ。CANの受信は割込みで最新値の箱に入れ、操舵のタスクが読む。送信は、操舵のタスクが終わりを待たずに渡す（案。[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19)、[ファームウェア設計 §4.2](firmware_design.md#42-tail)）。INA226は、操舵より優先度の低い `app_main()` のループで読む（[提案](../decisions/records/2027-01-02_power-over-usb.md)）。
+基本タスクは、操舵・ICSと、それを見張る異常監視の2つ。CANの受信は割込みで最新値の箱に入れ、操舵のタスクが読む。送信は、操舵のタスクが終わりを待たずに渡す（案。[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19)、[ファームウェア設計 §4.2](firmware_design.md#42-tail)）。INA226は、操舵より優先度の低い `app_main()` のループで読む（[2027-01-02決定](../decisions/records/2027-01-02_power-over-usb.md)）。
 
 ICSの送受信の切替は§8.4、WDIの更新は§6、CANの起動手順は§7.2、途絶時の動作は§13.1による。
 
@@ -591,7 +591,7 @@ ICSの送受信の切替は§8.4、WDIの更新は§6、CANの起動手順は§7
 | 設定の両方が使えない | 同上 | 起動時 | サーボを駆動せず、異常を知らせる | 設定の保存し直し |
 | RAM上の設定の破損 | 使う前のCRCの検査 | 操舵の1周期 | サーボへ送らず、再起動する（[2027-01-01決定](../decisions/records/2027-01-01_tail-settings-corruption.md)） | ESP32の再起動 |
 | サーボの無応答 | 未定 | 未定 | 未定（案は [ファームウェア設計 §6.6](firmware_design.md#66-サーボの無応答)） | 未定 |
-| INA226の未応答、I2Cの固着 | 応答（ACK）が無いか、線がLOWのまま | 100 ms（一巡） | その値を無効にし、操舵を続ける（[提案](../decisions/records/2027-01-02_power-over-usb.md)） | 応答の回復 |
+| INA226の未応答、I2Cの固着 | 応答（ACK）が無いか、線がLOWのまま | 100 ms（一巡） | その値を無効にし、操舵を続ける（[2027-01-02決定](../decisions/records/2027-01-02_power-over-usb.md)） | 応答の回復 |
 
 ### 13.1 フェイルセーフ
 

@@ -73,7 +73,7 @@ tests/host/          logic、core、protocol、power、settingsの試験
 
 CANの送信、CANの受信、トリム入力は、はじめ別々のタスクにする案だった。受信は割込みで箱に入れれば待つ必要が無く、トリムの判定も短いので、[Src PR #19](https://github.com/wasa-birdman-43rd/Src/pull/19) で1つにまとめた（案）。タスクの間の受け渡しと、見張る相手が減る。
 
-電源の監視、LED、USBも、はじめ別々のタスクにする案だった。どれも短く、遅れても操舵に影響しないので、`app_main()` の1つのループにまとめた（案。[提案](../decisions/records/2027-01-02_power-over-usb.md)）。
+電源の監視、LED、USBも、はじめ別々のタスクにする案だった。どれも短く、遅れても操舵に影響しないので、`app_main()` の1つのループにまとめた（[2027-01-02決定](../decisions/records/2027-01-02_power-over-usb.md)）。
 
 ### 4.2 Tail
 
